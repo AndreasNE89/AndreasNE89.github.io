@@ -117,7 +117,7 @@
   </svg>
   <div>
     <h1>Dioptra — Privacy Policy</h1>
-    <p>Last updated 24 October 2026</p>
+    <p>Last updated 28 November 2026</p>
   </div>
 </header>
 
@@ -151,8 +151,10 @@ through the EEA Agreement and the Norwegian Personal Data Act.</p>
 <h2 id="files">What Dioptra does with your files</h2>
 <p>Dioptra is a file manager, so it reads the folders you point it at in order to
 show you what is inside them. That reading happens entirely on your Mac, and
-what it finds is drawn on your screen. The one thing Dioptra writes down is
-the map history below.</p>
+what it finds is drawn on your screen. Dioptra also writes some things down on
+your Mac, so they are there next time: the map history, and what you set up
+in the app (automation rules and their run log, workspaces, saved searches
+and more). Every one is listed below, with how to delete it.</p>
 <p>Dioptra is sandboxed by macOS and starts with access to nothing. It can only
 read a folder after you have chosen that folder yourself in the standard macOS
 folder picker. macOS records your choice as a security-scoped bookmark, stored in
@@ -199,13 +201,93 @@ written over.</p>
 leaves your Mac and is never sent anywhere. Settings &#9656; General &#9656;
 Forget Map History&hellip; deletes all of it, including anything set aside.</p>
 
+<h2 id="keeps">What Dioptra keeps on your Mac</h2>
+<p>From version 2.0, Dioptra keeps what you set up in it, so that it is there
+the next time you open the app. Everything below is kept in Dioptra&rsquo;s own
+private container on your Mac. None of it is ever sent anywhere, and none of it
+holds the contents of your files. Some of it holds folder paths and file names,
+which are listed here so that you know.</p>
+<ul>
+  <li><strong>Folder automations</strong> (Settings &#9656; Automations): each
+  rule&rsquo;s name, whether it is on, the folder it watches, its conditions
+  (name patterns, kinds, sizes, ages, and the text of a pattern you wrote),
+  what it does, the folder it moves things to, and when it runs. <em>To
+  delete:</em> delete the rule in Settings &#9656; Automations; it is removed
+  from the file.</li>
+  <li><strong>The run log</strong>, beside the rules: for each of the last 500
+  entries, when a rule ran or was previewed, which rule, what started it, how
+  many items it moved or put in the Trash, the names (relative to the watched
+  folder) of up to 100 items it left alone and why, up to 100 error messages,
+  which can name files, and which Undo step the run made. Older entries are
+  replaced by newer ones. <em>To delete:</em> Settings &#9656; Automations
+  &#9656; Clear Run Log&hellip; deletes the whole run log, and deleting a rule
+  deletes that rule&rsquo;s lines from it.</li>
+  <li><strong>What each rule remembers</strong>, so that it never acts twice on
+  one file and does not undo what you put back: for up to 10,000 items per
+  rule, the full path an item was taken from, its disk and file numbers (the
+  numbers macOS gives a file, not anything in it), and two dates; and for the
+  items you put back, the same identity and the date. It is forgotten after a
+  time that runs from one hour to 30 days, or at once when you delete the
+  rule.</li>
+  <li><strong>Saved workspaces</strong> (Window &#9656; Save Workspace&hellip;):
+  a name, the dates it was saved, and for each tab the folders it showed, its
+  view and its sort order, and which tab was active. <em>To delete:</em>
+  Window &#9656; Manage Workspaces&hellip;</li>
+  <li><strong>Saved searches</strong>: a name, the words and filters searched
+  for (sizes, dates, kinds, name patterns), and the folder searched, or that
+  the search covered every location. <em>To delete:</em> choose
+  Delete&hellip; on the search in the sidebar.</li>
+  <li><strong>Folder Compare&rsquo;s saved pairs</strong> (Mirror checks): a
+  name, the two folders&rsquo; paths, the options, and the date and counts of
+  the last check. <em>To delete:</em> choose Delete&hellip; on the pair in the
+  sidebar.</li>
+  <li><strong>The folder dashboard</strong> on Home: the path of each folder you
+  pinned, and when. <em>To delete:</em> Remove from Dashboard on the
+  card.</li>
+  <li><strong>Rename presets</strong>: the name and steps of each
+  advanced-rename recipe you saved (the texts to find and insert, patterns and
+  counters). <em>To delete:</em> Delete Preset in the rename sheet.</li>
+  <li><strong>Alerts and the menu bar</strong>: whether the free space shows in
+  the menu bar, whether the low-space warning and the weekly note are on, the
+  warning&rsquo;s threshold, and when the last warning and the last note went
+  out. Turning an alert off keeps that record, so turning it on again does not
+  repeat itself. <em>To delete:</em> changing a setting changes it; the record
+  stays while Dioptra is installed (see &ldquo;Everything at once&rdquo;
+  below).</li>
+  <li><strong>Backups beside these files</strong>: a file that cannot be read
+  is set aside, once, beside it with &ldquo;.bad&rdquo; on its name rather than
+  written over. <em>To delete:</em> see &ldquo;Everything at once&rdquo;
+  below.</li>
+</ul>
+<p>Dioptra has kept a few things since earlier versions: the folders you
+granted (a bookmark each, which you can revoke in Settings &#9656; Locations),
+the tabs that come back when you reopen the app, recently visited folders, and
+the servers you saved with Connect to Server, which are kept without any
+password.</p>
+<p><strong>Everything at once.</strong> Quit Dioptra and delete its container
+folder, <code>~/Library/Containers/App.andreas.Filefy</code>, or delete the app
+and its container together. Either removes all of the above, the map history
+included.</p>
+
+<h2 id="alerts">Alerts</h2>
+<p>From version 2.0, if you turn them on in Settings &#9656; Alerts, Dioptra can
+warn you when the startup disk is running low and send a weekly note on which
+folders grew. Both are local notifications computed on your Mac, from the
+disk&rsquo;s free space and from the map history above; they are shown by macOS,
+they are sent nowhere, and they work only while Dioptra is open (there is no
+login item and no background helper). Dioptra asks macOS for permission to show
+notifications only when you turn one of them on. A notification&rsquo;s text
+(the disk&rsquo;s name and its figures, and for the weekly note up to three
+folder names) is handed to macOS to show, and stays on your Mac.</p>
+
 <h2 id="purchases">Purchases</h2>
 <p>From version 1.3 Dioptra is free to download, with one optional in-app
 purchase, Dioptra Unlock. Buying it, and Restore Purchases, are handled by
 Apple's App Store on your Mac: Apple shows the payment sheet, takes the payment,
 and tells Dioptra only whether this Apple Account owns the purchase. To decide
 whether someone who installed Dioptra before 1.3 keeps those features, Dioptra
-also asks the App Store which version was first downloaded. Dioptra never sees
+also asks the App Store which version was first downloaded. If the purchase is shared with you
+through Family Sharing, Apple tells Dioptra the same thing. Dioptra never sees
 your payment details or your Apple Account, and the answers stay on your
 Mac.</p>
 
