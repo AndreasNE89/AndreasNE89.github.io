@@ -43,7 +43,7 @@
          Edit here, then run `npm run privacy:sync`, or the hosted policy drifts from
          the one inside the extension. -->
     <h1>Brolly — Privacy Policy</h1>
-    <p class="updated">Last updated: 14 November 2026</p>
+    <p class="updated">Last updated: 28 November 2026</p>
 
     <p class="lede">
       Brolly has no accounts, no advertising, no analytics, and no trackers. Weather
@@ -60,7 +60,9 @@
       ExtensionPay issues a random key for this install, which is kept in your
       browser; if you then buy, the email address you paid with is kept there too.
       Those two are the only identifiers Brolly ever holds, and the email is the only
-      personal information. Both are in the table below.
+      personal information. Both are in the table below. Two optional pages, a feedback
+      form and a short survey after uninstalling, are on a separate server of ours and
+      are described under &ldquo;Feedback and the uninstall survey&rdquo;.
     </p>
     <p>
       Brolly is available for Chrome (and other browsers that install from the Chrome Web
@@ -180,6 +182,15 @@
         were current; so a request that just failed is not repeated every time you open
         the popup; and so a settings change that could not be written to
         <code>storage.sync</code> is kept and written again rather than lost.</td>
+      </tr>
+      <tr>
+        <td>Counters for the one-time rating request: when Brolly was installed, how many
+        times the popup has shown a working forecast (counted at most once every ten
+        minutes) and when it last counted one, and whether you have answered or dismissed
+        the request and, if dismissed, from when it may ask again</td>
+        <td><code>storage.local</code></td>
+        <td>So Brolly asks for a rating only after real use, and at most twice. These
+        counters stay on this device and are never sent anywhere.</td>
       </tr>
     </table>
     <p>
@@ -405,6 +416,32 @@
       clicks, without it.
     </p>
 
+    <h2>Feedback and the uninstall survey</h2>
+    <p>
+      Brolly has an optional feedback page (the &ldquo;Send feedback&rdquo; link in
+      Settings, and &ldquo;Something's off?&rdquo; on the rating request) and an optional
+      short survey that your browser opens after you uninstall the extension. Both are
+      pages on <code>ext-feedback.andreas-nelvik-engebretsen.workers.dev</code>, a server
+      of ours that is separate from the weather server. In Chrome, opening either page
+      tells it that the page is for Brolly, which version of Brolly you had, and the
+      language of your browser's interface as a two-letter code. In Firefox it tells it
+      only that the page is for Brolly. Like any web page, the server also receives your
+      IP address and the standard headers your browser attaches to every request (its
+      name and version, and your preferred languages). The IP address is used only to
+      limit how many answers can be sent in a minute; that count is held by Cloudflare
+      for the minute and is never stored with an answer. When you submit, the server
+      stores what you selected or typed, which product it is for, and in Chrome the
+      version and language above, with the date but not the time. It stores no
+      identifier of any kind: no account, no install identifier, no IP address, no
+      cities, no settings. We keep no logs of these pages either. You can close either
+      page without submitting anything.
+    </p>
+    <p>
+      In Chrome, the rating request's &ldquo;Rate it&rdquo; button opens Brolly's page on
+      the Chrome Web Store, which Google runs under its own privacy policy; Brolly sends
+      nothing to it. Firefox does not show the rating request.
+    </p>
+
     <h2>Who else is involved</h2>
     <p>
       Our server fetches forecasts from the
@@ -481,6 +518,15 @@
       record.
     </p>
     <ul>
+      <li>
+        <strong>28 November 2026</strong> — Brolly gained an optional feedback page, an
+        optional survey your browser opens after you uninstall it, and a one-time request
+        for a rating, shown in Chrome only. The two pages are on a separate server of ours,
+        described under &ldquo;Feedback and the uninstall survey&rdquo;: they receive what
+        you choose to submit and, in Chrome, Brolly's version and your browser's interface
+        language, and store those with the date and no identifier. The rating request's counters are listed in the
+        table and never leave your device.
+      </li>
       <li>
         <strong>14 November 2026</strong> — Brolly is now available for Firefox as well as
         Chrome, and this policy covers both. Nothing Brolly sends from Chrome has changed.
