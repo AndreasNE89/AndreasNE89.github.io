@@ -56,6 +56,8 @@
           <li>Paste the code under <strong>Already paid on another device?</strong> and choose <strong>Restore Plus</strong>.</li>
         </ol>
         <p class="muted">If Plus didn't unlock here, paste the code the same way in this browser.</p>
+        <!-- Rate and feedback always show together: no gating, no incentive. The script swaps in the AMO reviews page on Firefox. -->
+        <p class="muted" id="rate-line">Once Plus is on and Clipwell has saved you a few files, a rating helps others find it: <a id="rate-link" href="https://chromewebstore.google.com/detail/cjbmpaclmclcofabjbolkbdgphjhndfc/reviews" target="_blank" rel="noopener noreferrer">Rate Clipwell</a>. Something's off? <a id="feedback-link" href="https://ext-feedback.andreas-nelvik-engebretsen.workers.dev/feedback?ext=clipwell&amp;lang=en" target="_blank" rel="noopener noreferrer">Tell me</a>.</p>
       </section>
       <section id="no-code" hidden>
         <p>This page shows your Plus code right after checkout. It looks like you opened it without one.</p>
@@ -72,6 +74,10 @@
         document.getElementById(valid ? "with-code" : "no-code").hidden = false;
         if (!valid) return;
         document.getElementById("code").textContent = id;
+        // The page can't ask Clipwell which browser it runs in, so the user agent picks the store.
+        if (/Firefox\//.test(navigator.userAgent)) {
+          document.getElementById("rate-link").href = "https://addons.mozilla.org/firefox/addon/clipwell/reviews/";
+        }
         var status = document.getElementById("copied");
         document.getElementById("copy").addEventListener("click", function () {
           var done = function () { status.textContent = "Copied."; };
