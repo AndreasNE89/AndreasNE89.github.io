@@ -43,7 +43,7 @@
          Edit here, then run `npm run privacy:sync`, or the hosted policy drifts from
          the one inside the extension. -->
     <h1>Brolly — Privacy Policy</h1>
-    <p class="updated">Last updated: 1 December 2026</p>
+    <p class="updated">Last updated: 15 December 2026</p>
 
     <p class="lede">
       Brolly has no accounts, no advertising, no analytics, and no trackers. Weather
@@ -173,15 +173,17 @@
         following, which warnings you have already been notified about and until when
         each was forecast to last, whether the last refresh for a city failed, when the
         last official-warning check for a city failed, when the last geomagnetic-forecast
-        request failed, and whether a settings change is still waiting to be copied to
-        <code>storage.sync</code></td>
+        request failed, whether a settings change is still waiting to be copied to
+        <code>storage.sync</code>, and whether Settings has already mentioned, once, that
+        Brolly Pro can keep more cities</td>
         <td><code>storage.local</code></td>
         <td>So a change of home city is noticed and refetched, rather than left showing
         the previous city's temperature; so a notification is not repeated; so the popup
         can tell you when a check failed instead of showing an old reading as though it
         were current; so a request that just failed is not repeated every time you open
         the popup; and so a settings change that could not be written to
-        <code>storage.sync</code> is kept and written again rather than lost.</td>
+        <code>storage.sync</code> is kept and written again rather than lost; and so that
+        mention is made at most once.</td>
       </tr>
       <tr>
         <td>Counters for the one-time rating request: when Brolly was installed, how many
@@ -521,6 +523,14 @@
       record.
     </p>
     <ul>
+      <li>
+        <strong>15 December 2026</strong> — The first time a user without Brolly Pro
+        replaces their home city with another, Settings mentions once that Pro can keep
+        more cities. Brolly remembers on this device that it has said so, listed in the
+        table under bookkeeping. Settings also links Brolly's sister extensions by name;
+        those are ordinary links, and following one sends nothing from Brolly. Nothing new
+        leaves your browser.
+      </li>
       <li>
         <strong>1 December 2026</strong> — The rating request is now shown in Firefox too,
         where &ldquo;Rate it&rdquo; opens Brolly's page on addons.mozilla.org, and a copy

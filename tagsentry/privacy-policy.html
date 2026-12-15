@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TagSentry — Privacy Policy</title>
+    <style>
+      body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; color: #1a1d24; line-height: 1.6; }
+      h1 { font-size: 24px; } h2 { font-size: 17px; margin-top: 28px; }
+      code { background: #f4f6fb; padding: 1px 5px; border-radius: 4px; }
+      .muted { color: #5a6472; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <h1>TagSentry Privacy Policy</h1>
+    <p class="muted">Last updated: 15 December 2026</p>
+
+    <p>
+      TagSentry is a developer QA tool that inspects analytics tags (Google
+      Analytics 4, Google Tag Manager, Google Ads conversion measurement, Meta
+      Pixel, TikTok Pixel) and their Google
+      Consent Mode signals on pages you open.
+    </p>
+
+    <h2>What it accesses</h2>
+    <p>
+      TagSentry observes network requests <strong>only</strong> to the analytics
+      endpoints it is scoped to (Google Analytics, Google Tag Manager, Google Ads
+      conversion measurement on google.com/ccm, Meta, and
+      TikTok domains). It does not read, inject into, or observe any other website
+      content or requests.
+    </p>
+    <p>
+      <strong>Optional vendors.</strong> You can choose to also inspect LinkedIn
+      Insight Tag, Microsoft Advertising (UET), Pinterest Tag and Snap Pixel
+      requests. Each is off until you switch it on in the settings, at which
+      point Chrome asks you to allow access to that vendor's tracking domains
+      (ads.linkedin.com and snap.licdn.com; bat.bing.com; ct.pinterest.com and
+      s.pinimg.com/ct; tr.snapchat.com and sc-static.net). Switching a vendor
+      off returns the access. Requests to these domains are handled exactly like
+      the built-in ones: decoded and shown to you, and never sent anywhere.
+    </p>
+    <p>
+      <strong>Saved captures.</strong> If you choose “Save capture” or “Save
+      hits”, the current capture is written to a file on your own computer, in
+      a location you pick. TagSentry does not upload it; who you share that
+      file with is up to you. Measurement Protocol API secrets are removed from
+      it first.
+    </p>
+
+    <h2>What it stores</h2>
+    <p>
+      <strong>The live capture.</strong> Captured analytics request metadata (URLs,
+      event names, measurement IDs, Consent Mode parameters, and other decoded
+      query/body fields) is held in your browser's session storage, tied to the tab,
+      and discarded when the tab closes or navigates — TagSentry audits one page at a
+      time. Session storage is also cleared when you close the browser. That metadata
+      can include page URLs and other values the site put on the beacon; TagSentry
+      does not upload it.
+    </p>
+    <p>
+      <strong>Exported reports.</strong> When you export a report, a frozen snapshot
+      of that capture is written to <code>chrome.storage.local</code> so the report
+      tab can be reloaded. Unlike the live capture, this snapshot persists across
+      browser restarts: it contains the audited page's URL and each captured beacon's
+      full URL and decoded parameters. Only the five most recent snapshots are kept —
+      a sixth export evicts the oldest — and removing the extension deletes them all.
+      Known secrets such as Measurement Protocol <code>api_secret</code> values are
+      redacted before a snapshot is stored.
+    </p>
+    <p>
+      <strong>Settings.</strong> Your white-label report settings (agency name, logo,
+      contact, accent colour) and the cached paid flag are stored in
+      <code>chrome.storage.local</code>.
+    </p>
+
+    <h2>What it sends</h2>
+    <p>
+      There is no TagSentry server. Captured beacons, verdicts, and reports are
+      generated and kept in your browser, and the extension has no analytics of its
+      own. The only outbound requests TagSentry makes are to
+      <code>extensionpay.com</code>, for the optional paid upgrade described below.
+    </p>
+    <p>
+      <strong>Uninstall survey (only if you use it).</strong> When you remove
+      TagSentry, Chrome opens a short optional survey on
+      <code>ext-feedback.andreas-nelvik-engebretsen.workers.dev</code>, run by the
+      developer. It receives only what you choose to submit there, plus the
+      extension name, its version and the language of your browser&rsquo;s
+      interface, which are part of the page address. Like any web page, it also
+      receives your IP address and the standard headers your browser sends; the IP
+      address is used only to limit how many answers can be sent per minute and is
+      never stored with an answer. You can close the page without sending anything.
+    </p>
+    <p>
+      <strong>On-device counters.</strong> TagSentry counts how many reports you
+      have exported, and remembers whether you opened the review link, in
+      <code>chrome.storage.local</code>. It uses them only to show a one-line review
+      request on the 3rd to 5th exported report. They are never sent anywhere.
+    </p>
+
+    <h2>Payments (TagSentry Pro)</h2>
+    <p>
+      White-label report branding is an optional one-time purchase. Payments are
+      handled by <a href="https://extensionpay.com">ExtensionPay</a>
+      (which uses <a href="https://stripe.com">Stripe</a> for card processing).
+      If you choose to buy Pro, ExtensionPay and Stripe collect your email and
+      payment details to process and verify the purchase — TagSentry never sees or
+      stores your card details.
+    </p>
+    <p>
+      The ExtensionPay library is bundled into the extension and is active for all
+      users, not only buyers. On load it records an ExtensionPay install identifier;
+      when you open the options page or a report, TagSentry asks it whether this
+      installation is paid, and once an ExtensionPay API key exists for you (created
+      the first time you start a purchase or use "Already paid? Restore") that check
+      is an HTTPS request to <code>extensionpay.com</code>. The library stores the
+      install identifier, the API key, and the ExtensionPay user record — which
+      includes the email address you paid with — in Chrome's <em>synced</em> extension
+      storage (<code>chrome.storage.sync</code>), so those entries replicate to the
+      Chrome profiles you are signed in to, the same way your other Chrome data does.
+      See ExtensionPay's and Stripe's privacy policies for how they handle that data.
+    </p>
+
+    <h2>Permissions</h2>
+    <p>
+      <code>webRequest</code> and the analytics host permissions are used to read
+      the analytics beacons for decoding. <code>storage</code> covers all three
+      extension stores described above: session storage for the live capture,
+      <code>chrome.storage.local</code> for settings, the cached paid flag and the
+      five retained report snapshots, and <code>chrome.storage.sync</code> for the
+      ExtensionPay entries. <code>activeTab</code> reads the current page URL for the
+      report. No additional permissions are required for payments.
+    </p>
+
+    <h2>Contact</h2>
+    <p class="muted">Questions: <a href="mailto:hakka_kanon@live.no">hakka_kanon@live.no</a></p>
+  </body>
+</html>
