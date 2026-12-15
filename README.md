@@ -10,6 +10,7 @@ Public privacy, support and contact pages for all apps, served at <https://andre
 | Clipwell | `/clipwell/` (privacy, generated from the clipwell repo), `/clipwell/plus.html` |
 | StampStack | `/quell/privacy-policy.html`, `/quell/attributions.html` |
 | Brolly | `/brolly-privacy/` |
+| TagSentry | `/tagsentry/privacy-policy.html` (from the tagsentry repo's `docs/privacy-policy.html`, added 2026-12-15) |
 | X Country Block | `/x-country-block/privacy.html` |
 | Kinglet | `/kinglet/support.html`, `/kinglet/privacy.html`; source text in the Kinglet (Wren) repo, `docs/support.md` and `docs/privacy-policy.md`. They load nothing: a `Content-Security-Policy` of `default-src 'none'` and the icon inline |
 
