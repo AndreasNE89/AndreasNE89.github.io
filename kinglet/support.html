@@ -105,6 +105,15 @@
 <p class="q">A connection doesn't work.</p>
 <p>Check its address and token in Settings &gt; Connections. Kinglet supports remote MCP servers over HTTPS (Streamable HTTP). Mention the connection in your message, like @weather.</p>
 
+<p class="q">A connection asks me to sign in.</p>
+<p>When you add a service that needs a sign-in in Settings &gt; Connections, Kinglet says so. Click Sign In, and its sign-in page opens in your browser (macOS asks first; if you're already signed in to that service in your browser, it can take one click). Sign in there and come back; Kinglet keeps you signed in, and the sign-in stays in your Mac's Keychain. If it ends, click Sign In Again next to the connection. Sign Out removes the sign-in but keeps the connection; to sign in again, add it again. Some services only let apps they already know sign in; Kinglet can't connect to those. A sign-in not finished within 5 minutes stops; click Sign In to try again.</p>
+
+<p class="q">A Code task asks for my project's files.</p>
+<p>It already has the project folder: it can search and read the files in it, and Kinglet tells it so. If it still asks, tell it to look in the project. If it repeats the question it just asked, Kinglet tells it to use the files instead.</p>
+
+<p class="q">I don't want this plan after all.</p>
+<p>On a first plan, before any step has run, click Delete Plan. It asks once, then removes the plan, its goal and the whole task. Nothing has been changed, so there is nothing to undo.</p>
+
 <p class="q">A shortcut doesn't run.</p>
 <p>Its name in Settings &gt; Shortcuts must match the name in the Shortcuts app exactly.</p>
 
@@ -145,7 +154,7 @@
 <p>Under a reply to the Proofread chip, Kinglet marks the words that changed from your text, and says when a number, date, name or link changed, for example "Changed: 14 March to 15 March." Kinglet compares the two texts itself, on your Mac. It doesn't check whether the reply is right, and it shows nothing when the reply isn't a proofread of your text.</p>
 
 <p class="q">Ask about your calendar or add a reminder.</p>
-<p>In a chat outside a project, ask something like "What do I have on Friday?" or "Remind me to call Sam at 5 tomorrow". It works with Apple's model and with models that can use tools. The first time, macOS asks whether Kinglet may use your calendar or reminders. Kinglet reads only the days you asked about, or the next week or two when you don't name a day. A reminder is added only after you click Allow on its card. To change your answer later, open System Settings &gt; Privacy &amp; Security &gt; Calendars or Reminders.</p>
+<p>In a chat outside a project, ask something like "What do I have on Friday?" or "Remind me to call Sam at 5 tomorrow". It works with Apple's model and with models that can use tools, in your own chats on the Mac and iPhone. In a chat with your Mac through Your Macs, it reads the Mac's calendar. The first time, your device asks whether Kinglet may use your calendar or reminders. Kinglet reads only the days you asked about, or the next week or two when you don't name a day. A reminder is added only after you allow it on its card. To change your answer later, open System Settings on the Mac, or Settings on iPhone, then Privacy &amp; Security &gt; Calendars or Reminders.</p>
 
 <p class="q">Make your own chip.</p>
 <p>Under the last message you sent, once its reply is done, click Save as Chip…, check its name and what it asks, and click Save Chip. It shows after Translate in a new chat outside a project, and puts its words in the message box. You can keep 3. To remove one, right-click it, or choose File &gt; Remove Chip.</p>
@@ -158,10 +167,11 @@
 <p>Kinglet Plus is optional. It adds:</p>
 <ul>
   <li><strong>Quick Prompt</strong> on the Mac: a shortcut and a menu bar item that open Kinglet over any app.</li>
+  <li><strong>Routines</strong> on the Mac: ask a prompt at a set time on chosen days, saved as a chat, with a notification on the Mac and on your paired iPhone.</li>
   <li><strong>Test Models</strong> on the Mac: run your own prompts on several models and compare the replies.</li>
-  <li><strong>Your Macs</strong> on iPhone: ask, watch and approve work on your own Mac, through your own iCloud. The Mac must be awake and online, with Kinglet 1.1 or later open.</li>
+  <li><strong>Your Macs</strong> on iPhone: ask, watch and approve work on your own Mac, through your own iCloud. The Mac must be awake and online, with Kinglet 1.1 or later open; editing a plan and routine notices need 1.2.</li>
 </ul>
-<p>Everything else stays free, with no limits: every model, chats, styles, Compare Models, projects and the Code tab on the Mac, and chats, models and styles on iPhone.</p>
+<p>Everything else stays free, with no limits: every model, chats, styles, Compare Models, projects and the Code tab on the Mac, and chats, models, styles and Compare Models on iPhone.</p>
 <p>Plus is monthly or yearly, or Lifetime, one purchase. New subscribers can get 2 weeks free, once per Apple Account. The App Store shows whether you can, and the price for your country, before you buy. One purchase covers your Mac and iPhone on the same Apple Account. Get it in Kinglet &gt; Settings &gt; Kinglet Plus on the Mac, or Settings &gt; Kinglet Plus on iPhone.</p>
 <p class="q">Restoring a purchase.</p>
 <p>Sign in to the App Store with the Apple Account that bought Plus, then open Settings &gt; Kinglet Plus and press Restore Purchases.</p>
@@ -170,7 +180,7 @@
 <p>On the Mac, open Kinglet &gt; Settings &gt; Kinglet Plus and click Manage Subscription…. On iPhone, open Settings &gt; Apple Account &gt; Subscriptions. Cancel at least a day before it renews. If you have Lifetime and a subscription, cancel the subscription: Apple keeps billing it. Billing and refunds are handled by Apple.</p>
 
 <p class="q">When Plus ends.</p>
-<p>Quick Prompt, running tests and Your Macs stop until Plus is back. Nothing is deleted: Test Models' lists and History stay readable, exportable and deletable.</p>
+<p>Quick Prompt, running tests, routines and Your Macs stop until Plus is back. Nothing is deleted: Test Models' lists and History stay readable, exportable and deletable, and your routines are kept for when Plus is back. Chats routines made stay in the sidebar like any chat.</p>
 
 <p class="q">Family Sharing.</p>
 <p>The monthly and yearly subscriptions can be shared with your family. Lifetime can't. Each person uses Your Macs with their own Macs and Apple Account; a family member can't see or use yours.</p>
@@ -183,12 +193,17 @@
 <p>Another app may use it. Pick another shortcut in Settings &gt; Quick Prompt.</p>
 
 
+<h2>Routines</h2>
+<p>Choose File &gt; Routines… (Plus) and add a routine: a name, the prompt, a time and the days you want it. While Kinglet is open on the Mac, it starts a new chat named after the routine at that time and asks the prompt with the model you chose (or the model picked in Chat, or another ready model). It runs one routine at a time, and notifies you when the reply is ready or if it didn't finish. Run Now runs one straight away, and turning a routine off pauses it. A routine needs a downloaded model, or Apple Intelligence, to run. If the Mac is asleep or Kinglet is closed, it runs when it next can, up to two hours late; after that it waits for its next day. A time that had already passed when you saved, retimed or turned on a routine waits for the next chosen day.</p>
+<p>With Apple's model or a model that can use tools, routines can read your calendar and use read-only tools, but they never change files, reminders or other data: a change they ask for is declined. They run as plain chats on the Mac, with no project or attachments; a connection the prompt names can be read if its tools are on, but changes are declined. While Use from iPhone &amp; iPad is on, a paired iPhone gets a generic “Routine done” notification when a routine finishes, and can open the new chat; the notification itself names nothing. Kinglet asks to send notifications the first time you save a routine that's on, or turn one on. Without permission, routines still run and their chats are in the sidebar.</p>
+
+
 <h2>Test Models</h2>
 <p>Choose File &gt; Test Models… (Plus). Write a message, or save a list of prompts, pick up to four models (or one model twice, with different styles) and click Run. Models answer one after another, with one model in memory at a time. You can hide model names until you've picked the better reply, add checks a reply must pass, and see words per second and memory. A test from a prompt list is always kept in History. A one-message test is kept once you pick a reply, ask a follow-up or export it. Any test can be exported. Kinglet never scores or ranks models.</p>
 <p>Replies differ from run to run, so run a test more than once before you decide. For one quick question, File &gt; Compare Models… is free.</p>
 
 <h2>Kinglet on iPhone</h2>
-<p>Free. Chat with models that run on the iPhone itself: Apple's model where Apple Intelligence is on, or a model you download in Settings &gt; Models. Chats are saved on that device, and Kinglet doesn't send them anywhere, but the device's own backup can include them. There is no Code tab, Compare, Calendar or Reminders there, and no model search: Settings &gt; Models lists the models that fit the device.</p>
+<p>Free. Chat with models that run on the iPhone itself: Apple's model where Apple Intelligence is on, or a model you download in Settings &gt; Models. Chats are saved on that device, and Kinglet doesn't send them anywhere, but the device's own backup can include them. There is no Code tab there. Compare Models is in the main list, your calendar and reminders work in your own chats there too, and Settings &gt; Models searches Hugging Face as well as listing the models that fit the device. With a hardware keyboard, ⌘Return sends, Escape stops a reply, and ⌘N starts a new chat. When Kinglet asks you to allow something, ⌘Return allows and Escape doesn't.</p>
 <p class="q">Search inside chats.</p>
 <p>The search box finds words inside your chats as well as their titles, ignoring case and accents. Opening a chat it found shows the message with those words. It doesn't look inside a Mac's chats in Your Macs.</p>
 
@@ -235,6 +250,12 @@
   <li>Check that both show the same six digits, then click Allow on the Mac. The request can take up to a minute to reach the Mac, most often the first time.</li>
 </ol>
 <p>Both devices must be signed in to iCloud with the same Apple Account. The Mac must be awake and online, with Kinglet open. It works best on a desktop Mac, or a laptop on power with the lid open. Open at Login in Settings &gt; iPhone &amp; iPad starts Kinglet when you log in. Keep This Mac Awake in Settings &gt; iPhone &amp; iPad stops it going to sleep on its own while remote access is on and it's plugged in. The display still turns off, and a MacBook still sleeps when you close its lid. Disconnect Remote in Kinglet's menu bar item turns remote access off without quitting.</p>
+<p class="q">A message waits for a sleeping Mac.</p>
+<p>You can cancel it while the Mac is away: tap Cancel beside the waiting line. Its words go back in the box, in front of anything typed since, and it won't be sent when the Mac wakes. If the Mac comes back just as you cancel, it may still take the message; the chat then shows it, and Stop is there.</p>
+
+<p class="q">Edit a task's plan from the iPhone.</p>
+<p>While a plan waits to Start, or a task is paused or waiting for you, tap Edit Plan in the task's Plan section. It isn't offered for a review, or while a change waits for your answer. Finished steps stay; change, add or remove the steps still to do, confirm, then use Face ID or your passcode. Start runs the changed plan. If the task changed on the Mac meanwhile, the edit is turned away and the task is shown again. It needs Kinglet 1.2 or later on the Mac.</p>
+
 <p class="q">My Mac shows as asleep, closed or disconnected.</p>
 <p>Wake the Mac and open Kinglet. If you chose Disconnect Remote, turn on Use from iPhone &amp; iPad in Settings &gt; iPhone &amp; iPad. Your iPhone can't wake it.</p>
 
@@ -251,7 +272,7 @@
 <p>Allowing a change, answering a task and starting or undoing work ask for Face ID or your passcode first. Stop and Pause don't.</p>
 
 <p class="q">Notifications don't say what changed.</p>
-<p>On purpose: they never name a prompt, file or project. You're told when a change, a plan or a question is waiting, when a task is done, when a reply you asked for is ready ("Your Mac replied"), and when a message you sent stopped partway, unless you stopped it from that iPhone ("Your Mac stopped"; not for Retry). Tap one to open what it's about.</p>
+<p>On purpose: they never name a prompt, file or project. You're told when a change, a plan or a question is waiting, when a task is done, when a reply you asked for is ready ("Your Mac replied"), when a routine on your Mac finishes ("Routine done"), and when a message you sent stopped partway, unless you stopped it from that iPhone ("Your Mac stopped"; not for Retry). Tap one to open what it's about.</p>
 
 <p class="q">A line under a Mac's reply says what Kinglet did.</p>
 <p>When a reply on your Mac changed files, or a change, shortcut or connection's tool didn't go as asked (you said no, it failed, it was turned off), a line under it says so, like "Not changed: notes.txt (you said no)". A shortcut or connection that worked gets no line. It's the Mac's own record, not the model's words.</p>
