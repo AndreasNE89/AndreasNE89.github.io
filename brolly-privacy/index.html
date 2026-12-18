@@ -43,7 +43,7 @@
          Edit here, then run `npm run privacy:sync`, or the hosted policy drifts from
          the one inside the extension. -->
     <h1>Brolly — Privacy Policy</h1>
-    <p class="updated">Last updated: 15 December 2026</p>
+    <p class="updated">Last updated: 18 December 2026</p>
 
     <p class="lede">
       Brolly has no accounts, no advertising, no analytics, and no trackers. Weather
@@ -243,7 +243,9 @@
     <h2>The requests it makes</h2>
     <p>
       To show a forecast, the extension asks our own server for the weather at the
-      coordinates of the city you picked. That request contains:
+      coordinates of the city you picked (or, when you type after the <code>brolly</code>
+      address-bar keyword, searches the city list and asks for forecasts at up to three
+      matching cities to display inline suggestions). That request contains:
     </p>
     <ul>
       <li>
@@ -391,9 +393,10 @@
       <li>
         <strong>Location, required.</strong> Firefox asks for this when you install Brolly.
         It covers the two things described under &ldquo;The requests it makes&rdquo;: the
-        rounded coordinates of the city you chose, which every weather request carries, and
-        the city name you type into the search. Brolly cannot show weather without them,
-        which is why this one is required.
+        rounded coordinates of the city you chose (or candidate cities matched while typing
+        after the <code>brolly</code> address-bar keyword), which every weather request
+        carries, and the city name you type into the search. Brolly cannot show weather
+        without them, which is why this one is required.
       </li>
       <li>
         <strong>Personally identifying information, and financial and payment information,
@@ -523,6 +526,12 @@
       record.
     </p>
     <ul>
+      <li>
+        <strong>18 December 2026</strong> — Clarified that typing Brolly&rsquo;s address-bar
+        keyword performs suggestion lookups against the weather server, and added TagSentry to
+        the sister-extensions list in Settings (and linked this policy there). Nothing new is
+        stored or sent when you follow those links.
+      </li>
       <li>
         <strong>15 December 2026</strong> — The first time a user without Brolly Pro
         replaces their home city with another, Settings mentions once that Pro can keep
