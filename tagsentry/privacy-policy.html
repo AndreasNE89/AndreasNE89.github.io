@@ -13,7 +13,7 @@
   </head>
   <body>
     <h1>TagSentry Privacy Policy</h1>
-    <p class="muted">Last updated: 15 December 2026</p>
+    <p class="muted">Last updated: 21 December 2026</p>
 
     <p>
       TagSentry is a developer QA tool that inspects analytics tags (Google
@@ -94,9 +94,11 @@
     </p>
     <p>
       <strong>On-device counters.</strong> TagSentry counts how many reports you
-      have exported, and remembers whether you opened the review link, in
+      have exported, and remembers whether you opened the review link and whether you
+      closed the Pro prompt in the DevTools panel, in
       <code>chrome.storage.local</code>. It uses them only to show a one-line review
-      request on the 3rd to 5th exported report. They are never sent anywhere.
+      request on the 3rd to 5th exported report, and to not repeat the Pro prompt.
+      They are never sent anywhere.
     </p>
 
     <h2>Payments (TagSentry Pro)</h2>
@@ -111,7 +113,8 @@
     <p>
       The ExtensionPay library is bundled into the extension and is active for all
       users, not only buyers. On load it records an ExtensionPay install identifier;
-      when you open the options page or a report, TagSentry asks it whether this
+      when you open the options page or a report, or when you copy or save data in the
+      DevTools panel (until you close the Pro prompt there), TagSentry asks it whether this
       installation is paid, and once an ExtensionPay API key exists for you (created
       the first time you start a purchase or use "Already paid? Restore") that check
       is an HTTPS request to <code>extensionpay.com</code>. The library stores the

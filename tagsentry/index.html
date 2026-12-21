@@ -199,7 +199,7 @@
     <header class="band">
       <div class="wrap">
         <h1>Consent Mode v2 (<code>gcs</code> / <code>gcd</code>) Decoder</h1>
-        <p>Instant, 100% browser-local GA4 &amp; Google Ads consent parameter validator—powered by TagSentry's exact decoding rules.</p>
+        <p>Instant, 100% browser-local GA4 &amp; Google Ads consent parameter validator—using the same decoding and per-hit rules as TagSentry.</p>
         <div class="cta">
           <a class="button" href="https://chromewebstore.google.com/detail/okhpllfgdakpjmdmgeejdeljdhfgdknp?utm_source=minitool&amp;utm_medium=web&amp;utm_campaign=consent_decoder">Install TagSentry for Chrome</a>
           <a class="button ghost" href="consent-mode-v2-guide.html">Read Consent Mode v2 Guide</a>
@@ -250,8 +250,8 @@
       <section class="cta-panel" aria-labelledby="extension-cta">
         <h2 id="extension-cta" style="margin-top:0">Tired of copying <code>/g/collect</code> URLs by hand?</h2>
         <p>
-          <strong>TagSentry</strong> decodes every live GA4, Google Ads, Meta Pixel, TikTok, and LinkedIn beacon
-          directly inside Chrome DevTools, verifies whether your CMP actually blocks tags on Reject, and exports a
+          <strong>TagSentry</strong> decodes live GA4, Google Ads, Meta Pixel, and TikTok beacons (plus LinkedIn once you
+          enable it) directly inside Chrome DevTools, verifies whether your CMP actually blocks tags on Reject, and exports a
           client-ready audit PDF in one click. Free to use forever; optional one-time <strong>$29 Pro</strong>
           white-labels PDFs with your agency logo and colours—no subscription.
         </p>
@@ -281,6 +281,20 @@
         </section>
       </div>
 
+      <h2 id="faq">Common questions</h2>
+      <details>
+        <summary>What is the difference between gcs and gcd in Google Consent Mode v2?</summary>
+        <p>gcs encodes only the two Consent Mode v1 storage signals (ad_storage and analytics_storage) as a 4-character token like G111 or G100. gcd carries all four Consent Mode v2 signals (ad_storage, analytics_storage, ad_user_data, ad_personalization) and encodes both the default state and the updated state using a single letter per signal (l, m, n, p, q, r, t, u, v).</p>
+      </details>
+      <details>
+        <summary>What does gcd=13r3r3r3r5 mean vs gcd=13t3t3t3t5?</summary>
+        <p>Both have an effective state of granted across all four signals, so gcs is G111 for both. However, r means default denied then updated to granted (healthy EEA consent banner flow), while t means default granted with no update (a silent Consent Mode misconfiguration where tags fire as granted before the user interacts with the CMP).</p>
+      </details>
+      <details>
+        <summary>Does this gcs/gcd decoder send my pasted GA4 URLs to a server?</summary>
+        <p>No. All parsing and decoding runs entirely in client-side JavaScript inside your browser tab. Nothing is uploaded, logged, or tracked.</p>
+      </details>
+
       <h2 id="safari">Testing privacy &amp; trackers in Safari on iPhone, iPad, or Mac?</h2>
       <p>
         Try <a href="/pryglass/">Pryglass</a>—our local-first Safari extension that inspects cookies, storage,
@@ -296,7 +310,8 @@
     </footer>
 
     <script id="decoder-logic">
-      // Mirrors TagSentry src/shared/consent.ts exact decoding rules.
+      // Mirrors TagSentry src/shared/consent.ts: the decoding, and in hitVerdict() the order and
+      // severity of beaconVerdict(). Keep them in step.
       const GCD_STATE = {
         l: 'unknown',
         m: 'denied',
@@ -377,38 +392,83 @@
         });
       }
 
-      function parseInput(raw) {
-        const text = String(raw || '').trim();
+      const PARAM_KEYS = ['gcs', 'gcd', 'dma', 'dma_cps', 'tid', 'en'];
+
+      /** Consent parameters of one pasted piece: a URL, a query string, or a bare token. */
+      function parsePiece(piece) {
         const params = new Map();
-        if (!text) return params;
-
-        // 1. Try URL or query string extraction
-        let query = '';
-        if (text.includes('?')) {
-          query = text.slice(text.indexOf('?') + 1).split('#')[0];
-        } else if (text.includes('=')) {
-          query = text.split('#')[0];
-        }
-        if (query) {
-          const sp = new URLSearchParams(query);
-          for (const key of ['gcs', 'gcd', 'dma', 'dma_cps', 'tid', 'en']) {
-            const val = sp.get(key);
-            if (val !== null && val !== '') params.set(key, val.trim());
+        const text = piece.split('#')[0];
+        if (text.includes('=')) {
+          const sp = new URLSearchParams(text.slice(text.indexOf('?') + 1));
+          for (const key of PARAM_KEYS) {
+            const val = (sp.get(key) || '').trim();
+            if (val) params.set(key, val);
           }
-        }
-
-        // 2. Fallback: raw whitespace/comma-separated tokens like "G111" or "13r3r3r3r5"
-        if (!params.has('gcs') && !params.has('gcd')) {
-          const tokens = text.split(/[\s,;]+/).filter(Boolean);
-          for (const tok of tokens) {
-            if (/^G\d[01a-z-]{2,}$/i.test(tok) && !params.has('gcs')) {
-              params.set('gcs', tok);
-            } else if (/^\d{1,2}[a-z]\d[a-z]\d[a-z]\d[a-z]/i.test(tok) && !params.has('gcd')) {
-              params.set('gcd', tok);
-            }
+        } else {
+          for (const tok of text.split(/[,;]+/)) {
+            // Two letter pairs, or two characters after the digit: "4K" and "G7" in a page title are not consent values.
+            if (/^G\d[01a-z-]{2,}$/i.test(tok) && !params.has('gcs')) params.set('gcs', tok);
+            else if (/^\d{2}[a-z](\d[a-z])+\d*$/i.test(tok) && !params.has('gcd')) params.set('gcd', tok);
           }
         }
         return params;
+      }
+
+      /**
+       * The first hit in the pasted text. Pieces on separate lines (a URL and its POST body, or
+       * DevTools "gcs: G111" rows) belong to that hit until a parameter repeats or a second
+       * URL starts, which means a second hit began: two hits must never be merged into one verdict.
+       */
+      function parseInput(raw) {
+        const text = String(raw || '')
+          .replace(/\^/g, '') // "Copy as cURL (cmd)" writes & as ^&
+          .replace(/['"]/g, ' ')
+          // "gcs: G111" rows and JSON
+          .replace(/(^|[\s{,])(gcs|gcd|dma_cps|dma|tid|en)[ \t]*:[ \t]*(?=\S)/g, '$1$2=')
+          // DevTools rows: the name, then a tab or a new line, then the value (never the next name)
+          .replace(/^([ \t]*)(gcs|gcd|dma_cps|dma|tid)[ \t]*:?(?:\t[ \t]*|\r?\n[ \t]*)(?!(?:gcs|gcd|dma_cps|dma|tid|en)[ \t]*(?:[:=\t]|\r?$))(?=\S)/gm, '$1$2=')
+          .replace(/[,;]+(?=\s|$)/g, ' ');
+        const params = new Map();
+        let sawUrl = false;
+        for (const piece of text.split(/\s+/).filter(Boolean)) {
+          const found = parsePiece(piece);
+          const keys = [...found.keys()].filter((k) => k !== 'en');
+          const isUrl = /^https?:\/\//i.test(piece);
+          const nextHit = keys.some((k) => params.has(k)) || (isUrl && sawUrl && params.size > 0 && keys.length > 0);
+          sawUrl = sawUrl || isUrl;
+          if (nextHit) {
+            params.set('more', '1');
+            break;
+          }
+          for (const [k, v] of found) if (!params.has(k)) params.set(k, v);
+        }
+        return params;
+      }
+
+      /** Same order and severity as beaconVerdict() in the extension. */
+      function hitVerdict(c) {
+        const letters = gcdLetters(c.gcd);
+        const cpsDenied = !c.dmaCps || c.dmaCps === '-';
+        const cpsMismatch = c.dma === '1'
+          && ((c.signals.ad_user_data === 'granted' && cpsDenied) || (c.signals.ad_user_data === 'denied' && !cpsDenied));
+        if (letters.includes('l')) return { level: 'err', badge: 'v2 unset', headline: 'Broken: no consent default was registered when this hit fired.' };
+        if (c.version === 'v1') return { level: 'err', badge: 'Consent Mode v1', headline: 'Broken: gcd was never sent, so two of the four signals are missing.' };
+        if (gcdUnknownLetters(c.gcd).length) return { level: 'warn', badge: 'Unconfirmed', headline: 'The gcd value has letters this decoder does not know.' };
+        if (c.gcd && letters.length !== 4) return { level: 'warn', badge: 'Unconfirmed', headline: 'The gcd value does not have four signal letters. It may be cut off.' };
+        if (gcsMalformed(c.gcs)) return { level: 'warn', badge: 'Unconfirmed', headline: 'The gcs value is not a recognised G1xx form. It may be cut off.' };
+        if (c.disagree.length) return { level: 'warn', badge: 'Conflict', headline: 'gcs and gcd disagree: partial or double-wired consent.' };
+        if (letters.some((x) => x === 'm' || x === 'n')) return { level: 'warn', badge: 'No default', headline: 'A consent update arrived with no default before it.' };
+        if (cpsMismatch) return { level: 'warn', badge: 'dma_cps', headline: 'dma_cps disagrees with ad_user_data.' };
+        if (c.dma === '1' && letters.length === 4 && letters.every((x) => x === 'p' || x === 't')) {
+          return { level: 'warn', badge: 'No update yet', headline: letters.includes('t')
+            ? 'At least one signal is granted by default with no update, so this hit went out as granted before any choice was recorded.'
+            : 'Defaults only. Expected before the visitor answers the banner; a later hit should carry the update.' };
+        }
+        if (c.gcs === 'G1--' && !c.gcd) return { level: 'neutral', badge: 'Not applied', headline: 'Consent Mode not applied on this hit (G1--).' };
+        if (c.signals.analytics_storage === 'denied') return { level: 'warn', badge: 'Denied', headline: 'analytics_storage is denied. Correct if the visitor declined.' };
+        return { level: 'ok', badge: 'Consent Mode v2', headline: letters.includes('t')
+          ? 'Signals are readable, but at least one is granted by default with no update. Check this for EEA visitors.'
+          : 'Consent Mode v2 signals present and readable.' };
       }
 
       function analyzeConsentInput(raw) {
@@ -437,13 +497,21 @@
         const unknown = gcdUnknownLetters(gcd);
         const version = gcd ? 'v2' : gcsApplied(gcs) ? 'v1' : 'none';
         const diagnostics = [];
+        const disagree = [];
 
         if (!gcs && !gcd) {
+          // First rule of beaconVerdict(): a GA4 or Google Ads hit with no signal. /mp/collect never carries one.
+          const bareHit = /\/collect\?/i.test(raw) && !/\/mp\/collect/i.test(raw) && /^(G|AW|DC)-/i.test(tid || '');
+          if (params.has('more')) {
+            diagnostics.push({ level: 'info', text: 'More than one hit was pasted. Only the first is decoded.' });
+          }
           return {
-            empty: true,
-            level: 'neutral',
-            badge: 'No consent params found',
-            headline: 'Paste a GA4 /g/collect URL or a gcs / gcd token to decode it.',
+            empty: !bareHit,
+            level: bareHit ? 'err' : 'neutral',
+            badge: bareHit ? 'No consent' : 'No consent params found',
+            headline: bareHit
+              ? 'Broken: this hit carries no gcs or gcd, so it was sent without a Consent Mode signal.'
+              : 'Paste a GA4 /g/collect URL or a gcs / gcd token to decode it.',
             version: 'none',
             gcs, gcd, dma, dmaCps, tid, en,
             signals, transitions, diagnostics,
@@ -459,9 +527,16 @@
         if (gcd && gcsApplied(gcs)) {
           for (const key of ['ad_storage', 'analytics_storage']) {
             if (gcsMap[key] && gcsMap[key] !== 'unknown' && gcdMap[key] && gcdMap[key] !== 'unknown' && gcsMap[key] !== gcdMap[key]) {
-              diagnostics.push({ level: 'err', text: 'gcs and gcd disagree on ' + key + ' (gcs=' + gcsMap[key] + ', gcd=' + gcdMap[key] + ').' });
+              disagree.push(key);
+              diagnostics.push({ level: 'warn', text: 'gcs and gcd disagree on ' + key + ' (gcs=' + gcsMap[key] + ', gcd=' + gcdMap[key] + ').' });
             }
           }
+        }
+        if (gcd && gcdLetters(gcd).length !== 4) {
+          diagnostics.push({ level: 'warn', text: 'gcd "' + gcd + '" has ' + gcdLetters(gcd).length + ' signal letter(s) instead of four, so the missing signals are unknown.' });
+        }
+        if (params.has('more')) {
+          diagnostics.push({ level: 'info', text: 'More than one hit was pasted. Only the first is decoded.' });
         }
         const unset = transitions.filter((t) => t.letter === 'l');
         if (unset.length > 0) {
@@ -499,21 +574,7 @@
           diagnostics.push({ level: 'warn', text: 'Only gcs (v1) is present without gcd — ad_user_data and ad_personalization cannot be verified.' });
         }
 
-        let level = 'ok';
-        let badge = version === 'v2' ? 'Consent Mode v2' : version === 'v1' ? 'Consent Mode v1' : 'Not applied';
-        let headline = 'Valid Consent Mode v2 payload decoded.';
-        if (diagnostics.some((d) => d.level === 'err')) {
-          level = 'err';
-          badge = 'Issue detected';
-          headline = 'Consent Mode payload has a configuration or decoding error.';
-        } else if (diagnostics.some((d) => d.level === 'warn')) {
-          level = 'warn';
-          badge = 'Needs attention';
-          headline = 'Decoded with warnings worth checking against your CMP setup.';
-        } else if (gcs === 'G1--' && !gcd) {
-          level = 'neutral';
-          headline = 'Consent Mode not applied on this hit (G1--).';
-        }
+        const { level, badge, headline } = hitVerdict({ gcs, gcd, dma, dmaCps, signals, version, disagree });
 
         return {
           empty: false,

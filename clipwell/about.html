@@ -7,7 +7,7 @@
     <title>Clipwell — Local-First Video &amp; Media Downloader for Chrome and Firefox</title>
     <meta
       name="description"
-      content="Detect and save videos, HLS/DASH streams, audio, and images directly in your browser with smart filename recipes, queue controls, and local remuxing. No servers, no watermarks."
+      content="Detect and save videos, HLS/DASH streams, and audio directly in your browser with smart filename recipes, queue controls, and local remuxing. No servers, no watermarks."
     />
     <link rel="canonical" href="https://andreasne89.github.io/clipwell/about.html" />
     <link rel="stylesheet" href="/pryglass/style.css" />
@@ -20,7 +20,7 @@
         "operatingSystem": "Chrome, Edge, Brave, Firefox",
         "url": "https://andreasne89.github.io/clipwell/about.html",
         "downloadUrl": "https://chromewebstore.google.com/detail/cjbmpaclmclcofabjbolkbdgphjhndfc?utm_source=hub&utm_medium=web&utm_campaign=clipwell",
-        "description": "Local-first browser extension that detects and downloads videos, HLS/DASH streams, audio, and images with profiles, filename recipes, and local MP4/TS muxing. No third-party servers.",
+        "description": "Local-first browser extension that detects and downloads videos, HLS/DASH streams, and audio with profiles, filename recipes, and local MP4/TS muxing. No third-party servers.",
         "author": {
           "@type": "Person",
           "name": "Andreas Nelvik Engebretsen"
@@ -30,13 +30,13 @@
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "USD",
-            "description": "Free video, stream, audio, and image downloading with local muxing"
+            "description": "Free video, stream, and audio downloading with local muxing"
           },
           {
             "@type": "Offer",
             "price": "3.99",
             "priceCurrency": "USD",
-            "description": "Optional one-time Clipwell Plus unlock for batch rules, recipes, and workflow automation"
+            "description": "Optional one-time Clipwell Plus unlock for unlimited downloads at once, your own profiles, and unlimited site rules"
           }
         ]
       }
@@ -71,9 +71,10 @@
     <header class="band">
       <div class="wrap">
         <h1>Clipwell</h1>
-        <p>Local-first video, stream, audio, and image downloader for Chrome and Firefox.</p>
+        <p>Local-first video, stream, and audio downloader for Chrome and Firefox.</p>
         <div class="cta">
           <a class="button" href="https://chromewebstore.google.com/detail/cjbmpaclmclcofabjbolkbdgphjhndfc?utm_source=hub&amp;utm_medium=web&amp;utm_campaign=clipwell">Add to Chrome</a>
+          <a class="button ghost" href="https://addons.mozilla.org/firefox/addon/clipwell/">Add to Firefox</a>
           <a class="button ghost" href="/clipwell/">Privacy policy</a>
         </div>
       </div>
@@ -90,7 +91,7 @@
 
     <main id="main">
       <p class="lede">
-        Clipwell detects downloadable videos, HLS and DASH streams, audio tracks, and images on the page you are viewing
+        Clipwell detects downloadable videos, HLS and DASH streams, and audio tracks on the page you are viewing
         and saves them locally with custom filename recipes, per-site rules, and clean in-browser MP4/TS muxing—no
         companion binary, no account, and no cloud conversion server.
       </p>
@@ -111,9 +112,19 @@
         </section>
         <section class="card">
           <h3>Clear scope</h3>
-          <p>Works on standard web videos, audio, and images. Does not bypass DRM or download YouTube streams.</p>
+          <p>Works on standard web videos and audio. Does not bypass DRM or download YouTube streams.</p>
         </section>
       </div>
+
+      <h2 id="faq">Common questions</h2>
+      <details>
+        <summary>Does Clipwell upload my videos or browsing history to a server?</summary>
+        <p>No. Clipwell inspects and downloads media entirely inside your browser. Stream assembly, fMP4/TS remuxing, and trimming run locally on your machine with no companion app and no remote conversion server.</p>
+      </details>
+      <details>
+        <summary>Does Clipwell work on YouTube or DRM-protected streaming services?</summary>
+        <p>No. Clipwell respects Chrome Web Store policies and copyright protections: it does not download DRM-encrypted streams or YouTube videos.</p>
+      </details>
 
       <h2 id="more">More local-first tools</h2>
       <p>

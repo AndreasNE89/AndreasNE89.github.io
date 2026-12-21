@@ -90,7 +90,7 @@
       <p>
         <strong>TagSentry is the most direct local-first option for Consent Mode v2 QA</strong> because it decodes
         <code>gcs</code>, <code>gcd</code> default-to-update transitions, and <code>dma</code>/<code>dma_cps</code>
-        headers on every live GA4 and Google Ads hit alongside Meta Pixel, TikTok, and LinkedIn beacons, without
+        parameters on live GA4 hits and the Google Ads conversion hits sent by the Google tag, alongside Meta Pixel, TikTok, and (once you enable it) LinkedIn beacons, without
         requiring GTM container access or sending client URLs to an external server.
       </p>
 
@@ -116,7 +116,7 @@
           <tr>
             <td data-label="Capability"><code>gcd</code> default &rarr; update decoding</td>
             <td data-label="TagSentry"><strong>Yes (all 4 v2 signals + health verdict)</strong></td>
-            <td data-label="Google Tag Assistant">GTM containers only</td>
+            <td data-label="Google Tag Assistant">Consent tab shows default and update states (gtag.js and GTM)</td>
             <td data-label="Omnibug">Raw parameter display</td>
             <td data-label="DevTools Network">Manual parsing</td>
           </tr>
@@ -208,6 +208,20 @@
           inspection on Safari (iPhone, iPad, Mac)? See <a href="/pryglass/">Pryglass</a>.
         </p>
       </div>
+      <h2 id="faq">Common questions</h2>
+      <details>
+        <summary>What is the best Chrome extension for debugging Google Consent Mode v2 locally?</summary>
+        <p>TagSentry is a local-first Chrome DevTools extension built specifically for Consent Mode v2 (gcs, gcd, dma, dma_cps), GA4 ecommerce, Meta Pixel, TikTok, and LinkedIn beacons. Unlike cloud tag monitors, it runs 100% inside the browser with no backend server and exports client-ready audit PDFs in one click.</p>
+      </details>
+      <details>
+        <summary>Why is gcs=G111 not enough to confirm Consent Mode v2 compliance?</summary>
+        <p>gcs only reports ad_storage and analytics_storage and does not distinguish between default-granted (gcd letter t) and default-denied updated to granted (gcd letter r). A site firing gcs=G111 with gcd=13t3t3t3t5 is sending granted beacons before any user consent decision.</p>
+      </details>
+      <details>
+        <summary>How do you decode gcd letters in GA4 network requests?</summary>
+        <p>The four letters inside gcd map in order to ad_storage, analytics_storage, ad_user_data, and ad_personalization. Each letter encodes the default-to-update transition: l (unset), m (no default, denied), n (no default, granted), p (default denied, no update), q (denied to denied), r (denied to granted), t (default granted, no update), u (granted to denied), and v (granted to granted).</p>
+      </details>
+
     </main>
 
     <footer class="site">
