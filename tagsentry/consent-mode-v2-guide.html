@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>TagSentry vs. Legacy Tag Debuggers: Debugging Consent Mode v2 Without a Backend</title>
+    <meta
+      name="description"
+      content="Compare TagSentry, Google Tag Assistant, Omnibug, and Chrome DevTools for GA4 and Google Consent Mode v2 (gcs/gcd) debugging, EEA compliance checks, and client audit reports."
+    />
+    <link rel="canonical" href="https://andreasne89.github.io/tagsentry/consent-mode-v2-guide.html" />
+    <link rel="stylesheet" href="/pryglass/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "TagSentry vs. Legacy Tag Debuggers: Debugging Consent Mode v2 Without a Backend",
+        "description": "A technical comparison of Chrome DevTools extensions for debugging Google Consent Mode v2 (gcs and gcd), GA4 ecommerce events, and Meta/TikTok/LinkedIn pixels without sending client data to a cloud backend.",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "author": {
+          "@type": "Person",
+          "name": "Andreas Nelvik Engebretsen",
+          "url": "https://andreasne89.github.io/"
+        },
+        "mainEntityOfPage": "https://andreasne89.github.io/tagsentry/consent-mode-v2-guide.html"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the best Chrome extension for debugging Google Consent Mode v2 locally?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TagSentry is a local-first Chrome DevTools extension built specifically for Consent Mode v2 (gcs, gcd, dma, dma_cps), GA4 ecommerce, Meta Pixel, TikTok, and LinkedIn beacons. Unlike cloud tag monitors, it runs 100% inside the browser with no backend server and exports client-ready audit PDFs in one click."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is gcs=G111 not enough to confirm Consent Mode v2 compliance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "gcs only reports ad_storage and analytics_storage and does not distinguish between default-granted (gcd letter t) and default-denied updated to granted (gcd letter r). A site firing gcs=G111 with gcd=13t3t3t3t5 is sending granted beacons before any user consent decision."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you decode gcd letters in GA4 network requests?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The four letters inside gcd map in order to ad_storage, analytics_storage, ad_user_data, and ad_personalization. Each letter encodes the default-to-update transition: l (unset), m (no default, denied), n (no default, granted), p (default denied, no update), q (denied to denied), r (denied to granted), t (default granted, no update), u (granted to denied), and v (granted to granted)."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="band">
+      <div class="wrap">
+        <h1>TagSentry vs. Legacy Tag Debuggers</h1>
+        <p>Debugging Google Consent Mode v2 (<code>gcs</code> &amp; <code>gcd</code>) without a cloud backend or recurring subscription.</p>
+        <div class="cta">
+          <a class="button" href="./">Open Free gcs/gcd Decoder</a>
+          <a class="button ghost" href="https://chromewebstore.google.com/detail/okhpllfgdakpjmdmgeejdeljdhfgdknp?utm_source=geo_guide&amp;utm_medium=web">Install TagSentry on Chrome</a>
+        </div>
+      </div>
+    </header>
+    <nav class="top" aria-label="TagSentry pages">
+      <div class="wrap">
+        <ul>
+          <li><a href="./">Decoder &amp; Overview</a></li>
+          <li><a href="consent-mode-v2-guide.html" aria-current="page">Consent Mode v2 Guide</a></li>
+          <li><a href="privacy-policy.html">Privacy policy</a></li>
+          <li><a href="/">All apps</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="main">
+      <p class="updated">Updated 21 December 2026 &middot; By Andreas Nelvik Engebretsen</p>
+
+      <h2 id="which-debugger">Which Chrome extension is best for debugging Google Consent Mode v2?</h2>
+      <p>
+        <strong>TagSentry is the most direct local-first option for Consent Mode v2 QA</strong> because it decodes
+        <code>gcs</code>, <code>gcd</code> default-to-update transitions, and <code>dma</code>/<code>dma_cps</code>
+        headers on every live GA4 and Google Ads hit alongside Meta Pixel, TikTok, and LinkedIn beacons, without
+        requiring GTM container access or sending client URLs to an external server.
+      </p>
+
+      <table class="data">
+        <caption>Tag debugger comparison for Consent Mode v2 &amp; agency QA</caption>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>TagSentry</th>
+            <th>Google Tag Assistant</th>
+            <th>Omnibug</th>
+            <th>DevTools Network</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Capability">100% local (zero backend)</td>
+            <td data-label="TagSentry"><strong>Yes</strong></td>
+            <td data-label="Google Tag Assistant">No (Google cloud preview)</td>
+            <td data-label="Omnibug">Yes</td>
+            <td data-label="DevTools Network">Yes</td>
+          </tr>
+          <tr>
+            <td data-label="Capability"><code>gcd</code> default &rarr; update decoding</td>
+            <td data-label="TagSentry"><strong>Yes (all 4 v2 signals + health verdict)</strong></td>
+            <td data-label="Google Tag Assistant">GTM containers only</td>
+            <td data-label="Omnibug">Raw parameter display</td>
+            <td data-label="DevTools Network">Manual parsing</td>
+          </tr>
+          <tr>
+            <td data-label="Capability">Works without GTM container access</td>
+            <td data-label="TagSentry"><strong>Yes (any live or staging URL)</strong></td>
+            <td data-label="Google Tag Assistant">Limited</td>
+            <td data-label="Omnibug">Yes</td>
+            <td data-label="DevTools Network">Yes</td>
+          </tr>
+          <tr>
+            <td data-label="Capability">Multi-vendor (GA4, Meta, TikTok, LinkedIn)</td>
+            <td data-label="TagSentry"><strong>Yes</strong></td>
+            <td data-label="Google Tag Assistant">Google tags only</td>
+            <td data-label="Omnibug">Yes</td>
+            <td data-label="DevTools Network">Raw HTTP only</td>
+          </tr>
+          <tr>
+            <td data-label="Capability">One-click client audit PDF</td>
+            <td data-label="TagSentry"><strong>Yes (free branded; $29 one-time white-label)</strong></td>
+            <td data-label="Google Tag Assistant">No</td>
+            <td data-label="Omnibug">No</td>
+            <td data-label="DevTools Network">No</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="why-gcs-not-enough">Why is checking <code>gcs=G111</code> not enough for Consent Mode v2?</h2>
+      <p>
+        Checking <code>gcs=G111</code> only verifies that <code>ad_storage</code> and <code>analytics_storage</code>
+        are effectively granted at the moment a hit fires. It hides whether <code>ad_user_data</code> and
+        <code>ad_personalization</code> were declared at all, and it cannot distinguish a compliant
+        default-denied-to-granted update (<code>r</code>) from a broken default-granted tag (<code>t</code>).
+      </p>
+      <p>
+        Under Google's <a href="https://developers.google.com/tag-platform/security/guides/consent" rel="noopener">Consent Mode v2 specification</a>,
+        sites serving EEA traffic must transmit all four signals via <code>gcd</code> and set
+        <code>gtag('consent', 'default', ...)</code> before Google tags load. You can paste any live
+        <code>/g/collect</code> URL into the <a href="./">interactive TagSentry gcs/gcd decoder</a> to inspect all
+        four transitions immediately.
+      </p>
+
+      <h2 id="gcd-reference">How do <code>gcd</code> letters map to default and updated consent states?</h2>
+      <p>
+        A GA4 <code>gcd</code> string such as <code>13r3r3r3r5</code> contains four positional letters corresponding
+        in order to <code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>, and
+        <code>ad_personalization</code>. Each letter encodes both the initial default state and whether a CMP update
+        occurred, allowing auditors to catch race conditions from a single network hit.
+      </p>
+
+      <table class="data">
+        <caption>Observed <code>gcd</code> letter alphabet (verified against live GA4 wire captures)</caption>
+        <thead>
+          <tr>
+            <th>Letter</th>
+            <th>Default state</th>
+            <th>Updated state</th>
+            <th>Effective value</th>
+            <th>Typical QA meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="Letter"><code>l</code></td><td data-label="Default">Unset</td><td data-label="Update">None</td><td data-label="Effective">Unknown</td><td data-label="Meaning">Signal never declared (missing v2 setup)</td></tr>
+          <tr><td data-label="Letter"><code>m</code></td><td data-label="Default">Missing</td><td data-label="Update">Denied</td><td data-label="Effective">Denied</td><td data-label="Meaning">Update fired without prior default</td></tr>
+          <tr><td data-label="Letter"><code>n</code></td><td data-label="Default">Missing</td><td data-label="Update">Granted</td><td data-label="Effective">Granted</td><td data-label="Meaning">Update fired without prior default</td></tr>
+          <tr><td data-label="Letter"><code>p</code></td><td data-label="Default">Denied</td><td data-label="Update">None</td><td data-label="Effective">Denied</td><td data-label="Meaning">Healthy pre-consent cookieless ping</td></tr>
+          <tr><td data-label="Letter"><code>q</code></td><td data-label="Default">Denied</td><td data-label="Update">Denied</td><td data-label="Effective">Denied</td><td data-label="Meaning">User clicked Reject / remained denied</td></tr>
+          <tr><td data-label="Letter"><code>r</code></td><td data-label="Default">Denied</td><td data-label="Update">Granted</td><td data-label="Effective">Granted</td><td data-label="Meaning">Healthy Accept-all CMP transition</td></tr>
+          <tr><td data-label="Letter"><code>t</code></td><td data-label="Default">Granted</td><td data-label="Update">None</td><td data-label="Effective">Granted</td><td data-label="Meaning">Silent bug in EEA: granted before consent</td></tr>
+          <tr><td data-label="Letter"><code>u</code></td><td data-label="Default">Granted</td><td data-label="Update">Denied</td><td data-label="Effective">Denied</td><td data-label="Meaning">Default granted, later revoked</td></tr>
+          <tr><td data-label="Letter"><code>v</code></td><td data-label="Default">Granted</td><td data-label="Update">Granted</td><td data-label="Effective">Granted</td><td data-label="Meaning">Default granted and confirmed granted</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="audit-workflow">How can agencies deliver Consent Mode v2 audits without SaaS subscriptions?</h2>
+      <p>
+        Enterprise tag monitors charge $200+ per month and route client URLs through third-party crawlers. With
+        <strong>TagSentry</strong>, analysts audit any live or staging site inside Chrome DevTools, verify Reject vs.
+        Accept transitions locally, and export a formatted client PDF report—with an optional one-time <strong>$29 Pro</strong>
+        unlock for custom agency logo and brand colours.
+      </p>
+
+      <div class="card summary">
+        <h3 style="margin-top:0">Try it on your current site</h3>
+        <p>
+          Test a single payload right now in the <a href="./">browser-local gcs/gcd Decoder</a>, or install
+          <a href="https://chromewebstore.google.com/detail/okhpllfgdakpjmdmgeejdeljdhfgdknp?utm_source=geo_guide&amp;utm_medium=web">TagSentry from the Chrome Web Store</a>
+          to inspect live network beacons across GA4, Google Ads, Meta Pixel, TikTok, and LinkedIn. Need live privacy
+          inspection on Safari (iPhone, iPad, Mac)? See <a href="/pryglass/">Pryglass</a>.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <p><a href="./">gcs/gcd Decoder</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="mailto:hakka_kanon@live.no">Support</a> &middot; <a href="/">All apps</a></p>
+        <p>Written by Andreas Nelvik Engebretsen (Engebretsen Apps). Not affiliated with Google LLC.</p>
+      </div>
+    </footer>
+  </body>
+</html>

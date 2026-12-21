@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Google Consent Mode v2 (gcs &amp; gcd) Decoder &amp; Validator — TagSentry</title>
+    <meta
+      name="description"
+      content="Free browser-local Google Consent Mode v2 decoder. Paste any GA4 /g/collect URL or gcs/gcd string to decode ad_storage, analytics_storage, ad_user_data, ad_personalization, default-to-update transitions, and DMA signals."
+    />
+    <link rel="canonical" href="https://andreasne89.github.io/tagsentry/" />
+    <link rel="stylesheet" href="/pryglass/style.css" />
+    <style>
+      .decoder-box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1.15rem;
+        margin: 1.25rem 0;
+      }
+      .decoder-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.45rem;
+      }
+      .decoder-input {
+        width: 100%;
+        min-height: 4.5rem;
+        padding: 0.7rem 0.85rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+        color: var(--ink);
+        font: 0.92rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        resize: vertical;
+      }
+      .decoder-input:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 0.75rem;
+      }
+      .preset-btn {
+        appearance: none;
+        background: var(--soft);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.35rem 0.75rem;
+        font: 0.84rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+        cursor: pointer;
+      }
+      .preset-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .verdict-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+        margin: 1rem 0 0.75rem;
+      }
+      .pill {
+        display: inline-block;
+        padding: 0.22rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+      .pill-ok { background: #dcfce7; color: #166534; }
+      .pill-warn { background: #fef3c7; color: #92400e; }
+      .pill-err { background: #fee2e2; color: #991b1b; }
+      .pill-neutral { background: var(--soft); color: var(--muted); }
+      @media (prefers-color-scheme: dark) {
+        .pill-ok { background: #14532d; color: #bbf7d0; }
+        .pill-warn { background: #78350f; color: #fde68a; }
+        .pill-err { background: #7f1d1d; color: #fecaca; }
+      }
+      .state-granted { color: #15803d; font-weight: 600; }
+      .state-denied { color: #b91c1c; font-weight: 600; }
+      .state-unknown { color: var(--muted); font-weight: 600; }
+      @media (prefers-color-scheme: dark) {
+        .state-granted { color: #86efac; }
+        .state-denied { color: #fca5a5; }
+      }
+      .kv-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        font-size: 0.9rem;
+        margin: 0.5rem 0 0.9rem;
+      }
+      .diag-list { margin: 0.75rem 0 0; }
+      .diag-list li { margin: 0.35rem 0; }
+      .cta-panel {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1.15rem 1.25rem;
+        margin: 1.5rem 0;
+      }
+      .cta-panel .button {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "TagSentry Google Consent Mode v2 (gcs & gcd) Decoder",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "url": "https://andreasne89.github.io/tagsentry/",
+        "description": "Free client-side decoder and validator for Google Analytics 4 Consent Mode v2 gcs, gcd, dma, and dma_cps parameters. Runs 100% locally in your browser with zero network requests.",
+        "author": {
+          "@type": "Person",
+          "name": "Andreas Nelvik Engebretsen"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "TagSentry — Analytics & Consent Mode v2 Debugger",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Chrome, Edge, Brave",
+        "url": "https://andreasne89.github.io/tagsentry/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/okhpllfgdakpjmdmgeejdeljdhfgdknp?utm_source=minitool&utm_medium=web&utm_campaign=consent_decoder",
+        "description": "Local-first Chrome DevTools extension for debugging GA4, Google Ads, Meta Pixel, TikTok, LinkedIn, and Google Consent Mode v2 (gcs/gcd) with one-click client-ready PDF audit reports.",
+        "author": {
+          "@type": "Person",
+          "name": "Andreas Nelvik Engebretsen"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Free DevTools live tag inspector, Consent Mode v2 decoder, JSON/CSV export, and TagSentry-branded PDF reports"
+          },
+          {
+            "@type": "Offer",
+            "price": "29",
+            "priceCurrency": "USD",
+            "description": "Optional one-time TagSentry Pro unlock for white-label PDF reports with custom agency logo, name, and brand colour"
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between gcs and gcd in Google Consent Mode v2?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "gcs encodes only the two Consent Mode v1 storage signals (ad_storage and analytics_storage) as a 4-character token like G111 or G100. gcd carries all four Consent Mode v2 signals (ad_storage, analytics_storage, ad_user_data, ad_personalization) and encodes both the default state and the updated state using a single letter per signal (l, m, n, p, q, r, t, u, v)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does gcd=13r3r3r3r5 mean vs gcd=13t3t3t3t5?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both have an effective state of granted across all four signals, so gcs is G111 for both. However, r means default denied then updated to granted (healthy EEA consent banner flow), while t means default granted with no update (a silent Consent Mode misconfiguration where tags fire as granted before the user interacts with the CMP)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this gcs/gcd decoder send my pasted GA4 URLs to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All parsing and decoding runs entirely in client-side JavaScript inside your browser tab. Nothing is uploaded, logged, or tracked."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="band">
+      <div class="wrap">
+        <h1>Consent Mode v2 (<code>gcs</code> / <code>gcd</code>) Decoder</h1>
+        <p>Instant, 100% browser-local GA4 &amp; Google Ads consent parameter validator—powered by TagSentry's exact decoding rules.</p>
+        <div class="cta">
+          <a class="button" href="https://chromewebstore.google.com/detail/okhpllfgdakpjmdmgeejdeljdhfgdknp?utm_source=minitool&amp;utm_medium=web&amp;utm_campaign=consent_decoder">Install TagSentry for Chrome</a>
+          <a class="button ghost" href="consent-mode-v2-guide.html">Read Consent Mode v2 Guide</a>
+        </div>
+      </div>
+    </header>
+    <nav class="top" aria-label="TagSentry pages">
+      <div class="wrap">
+        <ul>
+          <li><a href="./" aria-current="page">Decoder &amp; Overview</a></li>
+          <li><a href="consent-mode-v2-guide.html">Consent Mode v2 Guide</a></li>
+          <li><a href="privacy-policy.html">Privacy policy</a></li>
+          <li><a href="/">All apps</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="main">
+      <p class="lede">
+        Paste a full GA4 <code>/g/collect?...</code> request URL, a query string, or raw <code>gcs</code> /
+        <code>gcd</code> values below. Everything decodes locally in your browser with zero network calls and never
+        guesses unrecognised <code>gcd</code> letters.
+      </p>
+
+      <section class="decoder-box" aria-labelledby="decoder-heading">
+        <h2 id="decoder-heading" style="margin-top:0">Decode <code>gcs</code>, <code>gcd</code>, and <code>dma</code></h2>
+        <label class="decoder-label" for="consent-input">GA4 / Google Ads URL, query string, or raw <code>gcs</code> / <code>gcd</code> token</label>
+        <textarea
+          id="consent-input"
+          class="decoder-input"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="e.g. https://region1.google-analytics.com/g/collect?v=2&tid=G-XXXX&gcs=G111&gcd=13r3r3r3r5&dma=1&dma_cps=syphamo"
+        >gcs=G111&amp;gcd=13r3r3r3r5&amp;dma=1&amp;dma_cps=syphamo</textarea>
+
+        <div class="presets" aria-label="Example payloads">
+          <button type="button" class="preset-btn" data-sample="gcs=G111&amp;gcd=13r3r3r3r5&amp;dma=1&amp;dma_cps=syphamo">Accept all (13r3r3r3r5)</button>
+          <button type="button" class="preset-btn" data-sample="gcs=G100&amp;gcd=13p3p3p3p5&amp;dma=1&amp;dma_cps=-">Denied before click (13p3p3p3p5)</button>
+          <button type="button" class="preset-btn" data-sample="gcs=G111&amp;gcd=13t3t3t3t5&amp;dma=1&amp;dma_cps=syphamo">Silent default-granted bug (13t3t3t3t5)</button>
+          <button type="button" class="preset-btn" data-sample="gcd=13l3l3l3l5">Unset signals (13l3l3l3l5)</button>
+          <button type="button" class="preset-btn" data-sample="gcs=G1--">Non-EEA not applied (G1--)</button>
+          <button type="button" class="preset-btn" data-sample="https://region1.google-analytics.com/g/collect?v=2&amp;tid=G-TEST1234&amp;en=page_view&amp;gcs=G101&amp;gcd=13q3r3q3q5&amp;dma=1&amp;dma_cps=-">Full /g/collect URL</button>
+        </div>
+
+        <div id="decoder-output" aria-live="polite"></div>
+      </section>
+
+      <section class="cta-panel" aria-labelledby="extension-cta">
+        <h2 id="extension-cta" style="margin-top:0">Tired of copying <code>/g/collect</code> URLs by hand?</h2>
+        <p>
+          <strong>TagSentry</strong> decodes every live GA4, Google Ads, Meta Pixel, TikTok, and LinkedIn beacon
+          directly inside Chrome DevTools, verifies whether your CMP actually blocks tags on Reject, and exports a
+          client-ready audit PDF in one click. Free to use forever; optional one-time <strong>$29 Pro</strong>
+          white-labels PDFs with your agency logo and colours—no subscription.
+        </p>
+        <div class="cta">
+          <a class="button" href="https://chromewebstore.google.com/detail/okhpllfgdakpjmdmgeejdeljdhfgdknp?utm_source=minitool&amp;utm_medium=web&amp;utm_campaign=consent_decoder">Add TagSentry to Chrome</a>
+          <a class="button ghost" style="color:var(--ink);border-color:var(--line)" href="consent-mode-v2-guide.html">Compare TagSentry vs. Tag Assistant &amp; Omnibug</a>
+        </div>
+      </section>
+
+      <h2 id="why-tagsentry">Why TagSentry instead of cloud tag monitors?</h2>
+      <div class="grid two">
+        <section class="card">
+          <h3>100% local-first</h3>
+          <p>Runs completely inside Chrome DevTools. Zero backend servers, zero client URLs sent to third parties, and safe for NDAs and staging environments behind VPNs.</p>
+        </section>
+        <section class="card">
+          <h3>Never fabricates unknown letters</h3>
+          <p><code>gcs</code> is Google-documented; <code>gcd</code> is observed wire format. Unrecognised letters outside <code>l, m, n, p, q, r, t, u, v</code> are explicitly flagged as unreadable instead of guessed.</p>
+        </section>
+        <section class="card">
+          <h3>Multi-vendor + ecommerce QA</h3>
+          <p>Inspects GA4 ecommerce items (<code>pr1</code>–<code>prN</code> including custom <code>k0</code>/<code>v0</code> parameters), Meta Pixel, TikTok, LinkedIn, and Consent Mode v2 side by side.</p>
+        </section>
+        <section class="card">
+          <h3>Client-ready PDF reports</h3>
+          <p>Export a structured audit report in one click. Preview your agency logo on any report before deciding on the one-time $29 white-label unlock.</p>
+        </section>
+      </div>
+
+      <h2 id="safari">Testing privacy &amp; trackers in Safari on iPhone, iPad, or Mac?</h2>
+      <p>
+        Try <a href="/pryglass/">Pryglass</a>—our local-first Safari extension that inspects cookies, storage,
+        third-party trackers, and fingerprinting live on Apple devices.
+      </p>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <p><a href="consent-mode-v2-guide.html">Consent Mode v2 Guide</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="mailto:hakka_kanon@live.no">Support</a> &middot; <a href="/">All apps</a></p>
+        <p>TagSentry is made by Andreas Nelvik Engebretsen (Engebretsen Apps), an independent developer in Norway.</p>
+      </div>
+    </footer>
+
+    <script id="decoder-logic">
+      // Mirrors TagSentry src/shared/consent.ts exact decoding rules.
+      const GCD_STATE = {
+        l: 'unknown',
+        m: 'denied',
+        n: 'granted',
+        p: 'denied',
+        q: 'denied',
+        r: 'granted',
+        t: 'granted',
+        u: 'denied',
+        v: 'granted',
+      };
+
+      const GCD_ORDER = ['ad_storage', 'analytics_storage', 'ad_user_data', 'ad_personalization'];
+
+      const GCD_TRANSITION = {
+        l: { initial: 'unset', update: 'none' },
+        m: { initial: 'missing', update: 'denied' },
+        n: { initial: 'missing', update: 'granted' },
+        p: { initial: 'denied', update: 'none' },
+        q: { initial: 'denied', update: 'denied' },
+        r: { initial: 'denied', update: 'granted' },
+        t: { initial: 'granted', update: 'none' },
+        u: { initial: 'granted', update: 'denied' },
+        v: { initial: 'granted', update: 'granted' },
+      };
+
+      function bit(ch) {
+        if (ch === '1') return 'granted';
+        if (ch === '0') return 'denied';
+        return 'unknown';
+      }
+
+      function decodeGcs(gcs) {
+        if (!gcs || gcs.length < 4 || gcs[0] !== 'G' || gcs[1] !== '1') return {};
+        return { ad_storage: bit(gcs[2]), analytics_storage: bit(gcs[3]) };
+      }
+
+      function gcsApplied(gcs) {
+        const g = gcs || '';
+        if (!/^G1[01-]{2}/.test(g)) return false;
+        return g[2] !== '-' || g[3] !== '-';
+      }
+
+      function gcsMalformed(gcs) {
+        return Boolean(gcs && gcs !== 'G1--' && !gcsApplied(gcs));
+      }
+
+      function gcdLetters(gcd) {
+        if (!gcd) return [];
+        return (gcd.match(/[a-z]/gi) || []).slice(0, 4).map((c) => c.toLowerCase());
+      }
+
+      function gcdUnknownLetters(gcd) {
+        return gcdLetters(gcd).filter((c) => !(c in GCD_STATE));
+      }
+
+      function decodeGcd(gcd) {
+        const letters = gcdLetters(gcd);
+        const out = {};
+        for (let i = 0; i < letters.length && i < GCD_ORDER.length; i++) {
+          const state = GCD_STATE[letters[i]];
+          if (state) out[GCD_ORDER[i]] = state;
+        }
+        return out;
+      }
+
+      function decodeGcdTransitions(gcd) {
+        return gcdLetters(gcd).slice(0, GCD_ORDER.length).map((letter, i) => {
+          const phases = GCD_TRANSITION[letter];
+          return {
+            signal: GCD_ORDER[i],
+            letter,
+            known: Boolean(phases),
+            initial: phases ? phases.initial : 'unreadable',
+            update: phases ? phases.update : 'unreadable',
+            effective: GCD_STATE[letter] || 'unknown',
+          };
+        });
+      }
+
+      function parseInput(raw) {
+        const text = String(raw || '').trim();
+        const params = new Map();
+        if (!text) return params;
+
+        // 1. Try URL or query string extraction
+        let query = '';
+        if (text.includes('?')) {
+          query = text.slice(text.indexOf('?') + 1).split('#')[0];
+        } else if (text.includes('=')) {
+          query = text.split('#')[0];
+        }
+        if (query) {
+          const sp = new URLSearchParams(query);
+          for (const key of ['gcs', 'gcd', 'dma', 'dma_cps', 'tid', 'en']) {
+            const val = sp.get(key);
+            if (val !== null && val !== '') params.set(key, val.trim());
+          }
+        }
+
+        // 2. Fallback: raw whitespace/comma-separated tokens like "G111" or "13r3r3r3r5"
+        if (!params.has('gcs') && !params.has('gcd')) {
+          const tokens = text.split(/[\s,;]+/).filter(Boolean);
+          for (const tok of tokens) {
+            if (/^G\d[01a-z-]{2,}$/i.test(tok) && !params.has('gcs')) {
+              params.set('gcs', tok);
+            } else if (/^\d{1,2}[a-z]\d[a-z]\d[a-z]\d[a-z]/i.test(tok) && !params.has('gcd')) {
+              params.set('gcd', tok);
+            }
+          }
+        }
+        return params;
+      }
+
+      function analyzeConsentInput(raw) {
+        const params = parseInput(raw);
+        const gcs = params.get('gcs');
+        const gcd = params.get('gcd');
+        const dma = params.get('dma');
+        const dmaCps = params.get('dma_cps');
+        const tid = params.get('tid');
+        const en = params.get('en');
+
+        const gcsMap = decodeGcs(gcs);
+        const gcdMap = decodeGcd(gcd);
+        const signals = {
+          ad_storage: 'unknown',
+          analytics_storage: 'unknown',
+          ad_user_data: 'unknown',
+          ad_personalization: 'unknown',
+        };
+        const mergedGcd = { ...gcdMap };
+        if (gcsMap.ad_storage && gcsMap.ad_storage !== 'unknown') delete mergedGcd.ad_storage;
+        if (gcsMap.analytics_storage && gcsMap.analytics_storage !== 'unknown') delete mergedGcd.analytics_storage;
+        Object.assign(signals, gcsMap, mergedGcd);
+
+        const transitions = decodeGcdTransitions(gcd);
+        const unknown = gcdUnknownLetters(gcd);
+        const version = gcd ? 'v2' : gcsApplied(gcs) ? 'v1' : 'none';
+        const diagnostics = [];
+
+        if (!gcs && !gcd) {
+          return {
+            empty: true,
+            level: 'neutral',
+            badge: 'No consent params found',
+            headline: 'Paste a GA4 /g/collect URL or a gcs / gcd token to decode it.',
+            version: 'none',
+            gcs, gcd, dma, dmaCps, tid, en,
+            signals, transitions, diagnostics,
+          };
+        }
+
+        if (gcsMalformed(gcs)) {
+          diagnostics.push({ level: 'err', text: 'Malformed gcs value "' + gcs + '" — expected G1 plus two 0/1/- characters (never guessed).' });
+        }
+        if (unknown.length > 0) {
+          diagnostics.push({ level: 'warn', text: 'Unrecognised gcd letter(s): ' + unknown.join(', ') + '. Reported as unknown rather than fabricated.' });
+        }
+        if (gcd && gcsApplied(gcs)) {
+          for (const key of ['ad_storage', 'analytics_storage']) {
+            if (gcsMap[key] && gcsMap[key] !== 'unknown' && gcdMap[key] && gcdMap[key] !== 'unknown' && gcsMap[key] !== gcdMap[key]) {
+              diagnostics.push({ level: 'err', text: 'gcs and gcd disagree on ' + key + ' (gcs=' + gcsMap[key] + ', gcd=' + gcdMap[key] + ').' });
+            }
+          }
+        }
+        const unset = transitions.filter((t) => t.letter === 'l');
+        if (unset.length > 0) {
+          diagnostics.push({
+            level: 'err',
+            text: 'Unset gcd signal(s) ("l"): ' + unset.map((t) => t.signal).join(', ') + '. Consent Mode v2 default/update was never declared for these signals.',
+          });
+        }
+        const defaultGrantedOnly = transitions.filter((t) => t.letter === 't');
+        if (defaultGrantedOnly.length > 0) {
+          diagnostics.push({
+            level: 'warn',
+            text: 'Default granted with no update ("t") on ' + defaultGrantedOnly.map((t) => t.signal).join(', ') + '. In EEA regions this usually means tags fire granted before the CMP asks.',
+          });
+        }
+        const noDefault = transitions.filter((t) => t.letter === 'm' || t.letter === 'n');
+        if (noDefault.length > 0) {
+          diagnostics.push({
+            level: 'warn',
+            text: 'Consent update arrived without a prior default ("m"/"n") on ' + noDefault.map((t) => t.signal).join(', ') + '. Move gtag("consent","default",...) above the Google tag.',
+          });
+        }
+        if (dma === '1') {
+          const cpsDenied = !dmaCps || dmaCps === '-';
+          if (signals.ad_user_data === 'granted' && cpsDenied) {
+            diagnostics.push({ level: 'warn', text: 'dma=1 with ad_user_data=granted, but dma_cps is missing or "-". Check Core Platform Services consent parameters.' });
+          } else if (signals.ad_user_data === 'denied' && dmaCps && dmaCps !== '-') {
+            diagnostics.push({ level: 'warn', text: 'dma=1 with ad_user_data=denied, yet dma_cps="' + dmaCps + '" is non-empty.' });
+          }
+        }
+        if (gcs === 'G1--' && !gcd) {
+          diagnostics.push({ level: 'ok', text: 'gcs=G1-- means Consent Mode is not applied on this hit (normal outside regulated regions).' });
+        }
+        if (version === 'v1') {
+          diagnostics.push({ level: 'warn', text: 'Only gcs (v1) is present without gcd — ad_user_data and ad_personalization cannot be verified.' });
+        }
+
+        let level = 'ok';
+        let badge = version === 'v2' ? 'Consent Mode v2' : version === 'v1' ? 'Consent Mode v1' : 'Not applied';
+        let headline = 'Valid Consent Mode v2 payload decoded.';
+        if (diagnostics.some((d) => d.level === 'err')) {
+          level = 'err';
+          badge = 'Issue detected';
+          headline = 'Consent Mode payload has a configuration or decoding error.';
+        } else if (diagnostics.some((d) => d.level === 'warn')) {
+          level = 'warn';
+          badge = 'Needs attention';
+          headline = 'Decoded with warnings worth checking against your CMP setup.';
+        } else if (gcs === 'G1--' && !gcd) {
+          level = 'neutral';
+          headline = 'Consent Mode not applied on this hit (G1--).';
+        }
+
+        return {
+          empty: false,
+          level,
+          badge,
+          headline,
+          version,
+          gcs, gcd, dma, dmaCps, tid, en,
+          signals,
+          transitions,
+          diagnostics,
+        };
+      }
+
+      if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+        const inputEl = document.getElementById('consent-input');
+        const outEl = document.getElementById('decoder-output');
+
+        function esc(s) {
+          return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function stateSpan(val) {
+          const cls = val === 'granted' ? 'state-granted' : val === 'denied' ? 'state-denied' : 'state-unknown';
+          return '<span class="' + cls + '">' + esc(val) + '</span>';
+        }
+
+        function render() {
+          const res = analyzeConsentInput(inputEl.value);
+          const pillCls = res.level === 'ok' ? 'pill-ok' : res.level === 'warn' ? 'pill-warn' : res.level === 'err' ? 'pill-err' : 'pill-neutral';
+          let html = '<div class="verdict-row"><span class="pill ' + pillCls + '">' + esc(res.badge) + '</span><strong>' + esc(res.headline) + '</strong></div>';
+
+          if (!res.empty) {
+            const kvs = [];
+            if (res.gcs) kvs.push('<span><code>gcs=' + esc(res.gcs) + '</code></span>');
+            if (res.gcd) kvs.push('<span><code>gcd=' + esc(res.gcd) + '</code></span>');
+            if (res.dma) kvs.push('<span><code>dma=' + esc(res.dma) + '</code></span>');
+            if (res.dmaCps) kvs.push('<span><code>dma_cps=' + esc(res.dmaCps) + '</code></span>');
+            if (res.tid) kvs.push('<span><code>tid=' + esc(res.tid) + '</code></span>');
+            if (res.en) kvs.push('<span><code>en=' + esc(res.en) + '</code></span>');
+            if (kvs.length) html += '<div class="kv-bar">' + kvs.join('') + '</div>';
+
+            const bySignal = Object.fromEntries(res.transitions.map((t) => [t.signal, t]));
+            html += '<table class="data"><thead><tr><th>Signal</th><th>Effective state</th><th>gcd letter</th><th>Default &rarr; Update</th></tr></thead><tbody>';
+            for (const sig of GCD_ORDER) {
+              const t = bySignal[sig];
+              const letterCell = t ? '<code>' + esc(t.letter) + '</code>' : '&mdash;';
+              const transCell = t
+                ? (t.known ? (t.update === 'none' ? 'default ' + esc(t.initial) + ', no update' : 'default ' + esc(t.initial) + ' &rarr; updated ' + esc(t.update)) : 'unrecognised')
+                : (sig === 'ad_storage' || sig === 'analytics_storage') && res.gcs ? 'from gcs only' : 'not present';
+              html += '<tr>'
+                + '<td data-label="Signal"><code>' + esc(sig) + '</code></td>'
+                + '<td data-label="Effective state">' + stateSpan(res.signals[sig]) + '</td>'
+                + '<td data-label="gcd letter">' + letterCell + '</td>'
+                + '<td data-label="Default -> Update">' + transCell + '</td>'
+                + '</tr>';
+            }
+            html += '</tbody></table>';
+
+            if (res.diagnostics.length) {
+              html += '<ul class="diag-list">';
+              for (const d of res.diagnostics) {
+                html += '<li>' + esc(d.text) + '</li>';
+              }
+              html += '</ul>';
+            }
+          }
+          outEl.innerHTML = html;
+        }
+
+        inputEl.addEventListener('input', render);
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            inputEl.value = btn.getAttribute('data-sample') || '';
+            render();
+          });
+        });
+        render();
+      }
+    </script>
+  </body>
+</html>
