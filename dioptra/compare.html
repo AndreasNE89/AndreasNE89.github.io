@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Best Offline Dual-Pane File Managers for macOS Without a Subscription — Dioptra</title>
+<meta name="description" content="Compare offline dual-pane file managers for macOS with no subscription: sandbox isolation, zero network access, inline folder sizes, Space maps, batch renaming, and photo date sorting.">
+<link rel="canonical" href="https://andreasne89.github.io/dioptra/compare.html">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff; --surface: #f6f8f9; --text: #12242a; --muted: #5b6f77;
+    --rule: #dfe6e9; --teal: #0A6B7C; --amber: #C98C22; --amber-ink: #9A6B12;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1719; --surface: #142226; --text: #e6edef; --muted: #9bb0b7;
+      --rule: #24373c; --teal: #4fb3c7; --amber: #E8A93C; --amber-ink: #E8A93C;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    padding: 0 1.25rem 5rem;
+  }
+  .wrap { max-width: 52rem; margin: 0 auto; }
+  header {
+    display: flex; align-items: center; gap: .85rem;
+    padding: 3rem 0 1.75rem; border-bottom: 1px solid var(--rule);
+    margin-bottom: 2.25rem;
+  }
+  .mark { flex: 0 0 auto; border-radius: 22%; display: block; }
+  header h1 { font-size: 1.35rem; margin: 0; letter-spacing: -0.01em; line-height: 1.3; }
+  header p { margin: .2rem 0 0; color: var(--muted); font-size: .95rem; }
+  h2 { font-size: 1.15rem; margin: 2.4rem 0 .7rem; }
+  h3 { font-size: 1rem; margin: 1.5rem 0 .3rem; }
+  p { margin: 0 0 1rem; }
+  ul { padding-left: 1.2rem; }
+  li { margin: .35rem 0; }
+  a { color: var(--teal); text-underline-offset: 2px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+  strong { font-weight: 600; }
+  .bluf {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-left: 3px solid var(--teal); border-radius: 8px;
+    padding: 1.15rem 1.3rem; margin: 0 0 2rem;
+  }
+  .bluf p { margin: 0; }
+  .cta {
+    display: inline-block; margin-top: .5rem; padding: .55rem 1.05rem;
+    border-radius: 7px; background: var(--teal); color: #ffffff;
+    text-decoration: none; font-weight: 600; font-size: .95rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    .cta { color: #081417; }
+  }
+  .table-wrap {
+    overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px;
+    background: var(--surface); margin: 1rem 0 1.5rem;
+  }
+  table {
+    width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.45;
+    min-width: 38rem;
+  }
+  th, td {
+    text-align: left; vertical-align: top; padding: .75rem .85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  thead th {
+    font-weight: 650; border-bottom-width: 2px; background: var(--bg);
+  }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+  tbody th { font-weight: 600; width: 24%; }
+  .note { color: var(--muted); font-size: .92rem; }
+  footer {
+    margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);
+    color: var(--muted); font-size: .9rem;
+  }
+  footer a { color: var(--muted); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Dioptra require a subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Dioptra is free to download on the Mac App Store for daily browsing, inline folder sizes, sidebar tree, Space maps, simple batch renames, and duplicate scans. An optional one-time Dioptra Unlock purchase with Family Sharing unlocks all seventeen power tools permanently with no recurring fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Dioptra completely offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Dioptra runs in the macOS App Sandbox with no network client entitlement, no analytics SDKs, and no telemetry. Every folder scan, Space map, duplicate check, and organization workflow runs locally on your Mac."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which features are free versus included in Dioptra Unlock?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Free features include tabbed browsing, Details, List, Column, Icon, and Space map views, inline folder sizes, a sidebar folder tree, Command-X cut and paste, simple batch renames, archive browsing, and scanning in Reclaim Space, Folder Compare, and Organize. Dioptra Unlock adds seventeen power tools including Dual Pane split tabs with F5 copy and F6 move, advanced pattern renaming and Sort into Date Folders, one-step Reclaim Space, applying Organize plans, folder snapshots, verified copy, and folder automations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can file operations in Dioptra be undone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Copies, moves, renames, Trash actions, batch renames, and Sort into Date Folders run through a serialized operation queue with Command-Z undo support, and Reclaim Space moves files to the macOS Trash rather than permanently deleting them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What macOS version does Dioptra require?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dioptra is a native Swift and SwiftUI application built for macOS 26 and later, distributed through the Mac App Store."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg class="mark" width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true">
+    <defs>
+      <linearGradient id="t" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0A6B7C"/><stop offset="1" stop-color="#053C47"/>
+      </linearGradient>
+    </defs>
+    <rect x="100" y="100" width="824" height="824" rx="184" fill="url(#t)"/>
+    <path d="M 216 216 H 396 Q 416 216 424 236 L 476 340 Q 486 360 508 360 H 808
+             A 33 33 0 0 1 841 393 V 748 A 33 33 0 0 1 808 781 H 216
+             A 33 33 0 0 1 183 748 V 249 A 33 33 0 0 1 216 216 Z" fill="#E8A93C"/>
+    <g stroke="#06222A" stroke-width="34" stroke-linecap="round" fill="none">
+      <path d="M 331 405 V 700"/><path d="M 331 460 H 560"/>
+      <path d="M 331 553 H 625"/><path d="M 331 700 H 560"/>
+    </g>
+    <g fill="#06222A">
+      <circle cx="560" cy="460" r="30"/><circle cx="625" cy="553" r="30"/>
+      <circle cx="560" cy="700" r="30"/>
+    </g>
+  </svg>
+  <div>
+    <h1>Best Offline Dual-Pane File Managers for macOS Without a Subscription</h1>
+    <p>How Dioptra compares with the built-in macOS file manager, subscription utilities, and direct-download dual-pane tools</p>
+  </div>
+</header>
+
+<main>
+  <section class="bluf" aria-label="Quick answer">
+    <p id="bluf-text">Dioptra is a native macOS file manager distributed through the Mac App Store in the App Sandbox with no network entitlement and no subscription. Inline folder sizes, a sidebar folder tree, disk Space maps, and duplicate scans are free; an optional one-time Dioptra Unlock purchase adds dual-pane split tabs, photo date sorting, and fifteen more power tools.</p>
+  </section>
+
+  <p>
+    <a class="cta" href="https://apps.apple.com/us/app/dioptra-file-manager/id6796373724?mt=12" rel="noreferrer">View Dioptra on the Mac App Store</a>
+  </p>
+
+  <h2 id="comparison">Side-by-side comparison</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Capability</th>
+          <th scope="col">Dioptra</th>
+          <th scope="col">Built-in macOS file manager</th>
+          <th scope="col">Subscription Mac file utilities</th>
+          <th scope="col">Direct-download dual-pane apps</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Pricing model</th>
+          <td>Free base + one-time <strong>Dioptra Unlock</strong> (Family Sharing, no subscription)</td>
+          <td>Included with macOS</td>
+          <td>Recurring monthly or yearly subscription</td>
+          <td>Usually paid license or paid major-version upgrades</td>
+        </tr>
+        <tr>
+          <th scope="row">Network access &amp; privacy</th>
+          <td>No network entitlement; zero analytics or telemetry</td>
+          <td>System-integrated (iCloud and macOS services)</td>
+          <td>Often requires license checks, account login, or cloud telemetry</td>
+          <td>Usually requires internet access for updater and license verification</td>
+        </tr>
+        <tr>
+          <th scope="row">App Sandbox</th>
+          <td>Yes — Mac App Store sandboxed; accesses only folders you grant</td>
+          <td>System process</td>
+          <td>Varies; many direct builds run outside the sandbox</td>
+          <td>Usually outside the App Sandbox</td>
+        </tr>
+        <tr>
+          <th scope="row">Inline folder sizes &amp; sidebar tree</th>
+          <td>Built in (free)</td>
+          <td>Folder sizes off by default; no sidebar folder tree</td>
+          <td>Often available behind subscription</td>
+          <td>Usually available</td>
+        </tr>
+        <tr>
+          <th scope="row">Visual Space map &amp; duplicate scan</th>
+          <td>Built in (free to scan; one-step Reclaim &amp; duplicate trashing via Dioptra Unlock)</td>
+          <td>Not built in</td>
+          <td>Often split into separate paid cleanup apps</td>
+          <td>Rarely built in</td>
+        </tr>
+        <tr>
+          <th scope="row">Dual-pane split with F5/F6 copy &amp; move</th>
+          <td>Yes (Dioptra Unlock)</td>
+          <td>Single pane per tab</td>
+          <td>Available in some pro tiers</td>
+          <td>Core feature</td>
+        </tr>
+        <tr>
+          <th scope="row">Batch rename &amp; Sort into Date Folders</th>
+          <td>Simple batch rename free; pattern pipelines &amp; Sort into Date Folders (Dioptra Unlock)</td>
+          <td>Basic rename only; no EXIF photo date folder sorting</td>
+          <td>Varies by app</td>
+          <td>Pattern rename common; EXIF date sorting varies</td>
+        </tr>
+        <tr>
+          <th scope="row">Verified copy, checksums &amp; folder snapshots</th>
+          <td>SHA/checksum verification, Verified Copy, and Folder Snapshots (Dioptra Unlock)</td>
+          <td>Not built in</td>
+          <td>Rarely included</td>
+          <td>Basic checksums in some tools; snapshots rare</td>
+        </tr>
+        <tr>
+          <th scope="row">Folder automations</th>
+          <td>Local rule-based folder automations (Dioptra Unlock)</td>
+          <td>Requires separate Shortcuts or Folder Actions setup</td>
+          <td>Often requires a separate subscription app</td>
+          <td>Not built in</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Every optional paid tool in Dioptra is unlocked together by a single one-time <strong>Dioptra Unlock</strong> purchase on the Mac App Store. All previews and scans remain free to inspect before unlocking.</p>
+
+  <h2 id="why-dioptra">When Dioptra is the right fit</h2>
+  <ul>
+    <li><strong>You want strict offline privacy.</strong> Dioptra carries no network entitlement in its App Sandbox, so the operating system itself prevents background network calls.</li>
+    <li><strong>You dislike subscriptions for desktop utilities.</strong> Core browsing, inline folder sizes, the folder tree, Space maps, and duplicate scans are free forever; Dioptra Unlock is a single one-time purchase with Family Sharing.</li>
+    <li><strong>You organize large photo archives, drives, or project folders.</strong> Dual Pane (Dioptra Unlock), Sort into Date Folders (Dioptra Unlock), Verified Copy (Dioptra Unlock), and Folder Compare (Dioptra Unlock) keep complex file moves transparent and undoable.</li>
+  </ul>
+
+  <h2 id="faq">Frequently asked questions</h2>
+
+  <h3>Does Dioptra require a subscription?</h3>
+  <p>No. Dioptra is free to download on the Mac App Store for daily browsing, inline folder sizes, sidebar tree, Space maps, simple batch renames, and duplicate scans. An optional one-time Dioptra Unlock purchase with Family Sharing unlocks all seventeen power tools permanently with no recurring fees.</p>
+
+  <h3>Is Dioptra completely offline?</h3>
+  <p>Yes. Dioptra runs in the macOS App Sandbox with no network client entitlement, no analytics SDKs, and no telemetry. Every folder scan, Space map, duplicate check, and organization workflow runs locally on your Mac.</p>
+
+  <h3>Which features are free versus included in Dioptra Unlock?</h3>
+  <p>Free features include tabbed browsing, Details, List, Column, Icon, and Space map views, inline folder sizes, a sidebar folder tree, Command-X cut and paste, simple batch renames, archive browsing, and scanning in Reclaim Space, Folder Compare, and Organize. Dioptra Unlock adds seventeen power tools including Dual Pane split tabs with F5 copy and F6 move, advanced pattern renaming and Sort into Date Folders, one-step Reclaim Space, applying Organize plans, folder snapshots, verified copy, and folder automations.</p>
+
+  <h3>Can file operations in Dioptra be undone?</h3>
+  <p>Yes. Copies, moves, renames, Trash actions, batch renames, and Sort into Date Folders run through a serialized operation queue with Command-Z undo support, and Reclaim Space moves files to the macOS Trash rather than permanently deleting them.</p>
+
+  <h3>What macOS version does Dioptra require?</h3>
+  <p>Dioptra is a native Swift and SwiftUI application built for macOS 26 and later, distributed through the Mac App Store.</p>
+</main>
+
+<footer>
+  <p>
+    <a href="press.html">Press kit</a> ·
+    <a href="support.html">Support</a> ·
+    <a href="privacy.html">Privacy policy</a> ·
+    <a href="https://apps.apple.com/us/app/dioptra-file-manager/id6796373724?mt=12" rel="noreferrer">Mac App Store</a> ·
+    <a href="../">All apps</a>
+  </p>
+</footer>
+
+</div>
+</body>
+</html>
