@@ -13,7 +13,7 @@
   </head>
   <body>
     <h1>TagSentry Privacy Policy</h1>
-    <p class="muted">Last updated: 21 December 2026</p>
+    <p class="muted">Last updated: 27 December 2026</p>
 
     <p>
       TagSentry is a developer QA tool that inspects analytics tags (Google
@@ -39,6 +39,24 @@
       s.pinimg.com/ct; tr.snapchat.com and sc-static.net). Switching a vendor
       off returns the access. Requests to these domains are handled exactly like
       the built-in ones: decoded and shown to you, and never sent anywhere.
+    </p>
+    <p>
+      <strong>Optional Server-Side GTM (first-party) domains.</strong> If a site
+      routes GA4, Google Ads, or GTM requests through its own custom hostname
+      (for example, <code>metrics.example.com</code>), you can optionally add
+      that domain in Settings. Your browser asks for access to that single
+      <code>https://</code> hostname at the moment you add it; nothing is
+      requested at install, and removing the domain revokes the permission.
+      TagSentry observes only GA4/GTM collection and script paths on that host
+      and never sends the data anywhere.
+    </p>
+    <p>
+      <strong>On-demand <code>dataLayer</code> inspection.</strong> While the
+      TagSentry DevTools panel is open, clicking the <em>dataLayer</em> view
+      runs a read-only DevTools inspection (<code>devtools.inspectedWindow.eval</code>)
+      to snapshot <code>window.dataLayer</code> on the active tab so you can
+      verify consent commands and ecommerce pushes alongside network hits. It
+      never runs automatically in the background and never leaves your browser.
     </p>
     <p>
       <strong>Saved captures.</strong> If you choose “Save capture” or “Save
@@ -119,10 +137,14 @@
       the first time you start a purchase or use "Already paid? Restore") that check
       is an HTTPS request to <code>extensionpay.com</code>. The library stores the
       install identifier, the API key, and the ExtensionPay user record — which
-      includes the email address you paid with — in Chrome's <em>synced</em> extension
-      storage (<code>chrome.storage.sync</code>), so those entries replicate to the
-      Chrome profiles you are signed in to, the same way your other Chrome data does.
-      See ExtensionPay's and Stripe's privacy policies for how they handle that data.
+      includes the email address you paid with — in your browser&rsquo;s
+      <em>synced</em> extension storage (<code>chrome.storage.sync</code> in
+      Chrome, Microsoft Edge, and Firefox), so those entries replicate across
+      profiles signed in to the same browser account, the same way your other
+      synced browser data does. On Firefox, ExtensionPay is never contacted
+      until you grant Firefox&rsquo;s optional payment data-collection consent
+      when clicking Unlock or Restore. See ExtensionPay&rsquo;s and
+      Stripe&rsquo;s privacy policies for how they handle that data.
     </p>
 
     <h2>Permissions</h2>

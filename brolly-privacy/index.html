@@ -43,7 +43,7 @@
          Edit here, then run `npm run privacy:sync`, or the hosted policy drifts from
          the one inside the extension. -->
     <h1>Brolly — Privacy Policy</h1>
-    <p class="updated">Last updated: 18 December 2026</p>
+    <p class="updated">Last updated: 27 December 2026</p>
 
     <p class="lede">
       Brolly has no accounts, no advertising, no analytics, and no trackers. Weather
@@ -86,7 +86,9 @@
       <code>storage.sync</code> leaves this device is decided by your browser's own sync
       feature, not by Brolly. In Chrome, if Chrome Sync is on, Chrome copies whatever is in
       <code>storage.sync</code> to your Google account so your other computers receive it;
-      that copy is handled by Google under its own privacy policy. In Firefox, the same
+      that copy is handled by Google under its own privacy policy. In Microsoft Edge, if
+      Edge Sync is on for extensions, Edge copies <code>storage.sync</code> to your
+      Microsoft account under Microsoft's privacy policy. In Firefox, the same
       happens only if you are signed in to Firefox Sync with a Mozilla account and have
       ticked Add-ons among the things it syncs; that copy is handled by Mozilla under its own
       privacy policy. If sync is off, <code>storage.sync</code> stays on this device. Either
@@ -101,7 +103,7 @@
         features are unlocked</td>
         <td><code>storage.sync</code>, mirrored to <code>storage.local</code></td>
         <td>So your settings survive a browser restart or a profile move. If your
-        browser's sync is on for extensions (Chrome Sync, or Firefox Sync with Add-ons
+        browser's sync is on for extensions (Chrome Sync, Microsoft Edge Sync, or Firefox Sync with Add-ons
         ticked), your browser — not us — may sync this between your own devices.</td>
       </tr>
       <tr>
@@ -210,7 +212,8 @@
       a position of yours. Brolly never sends them to us or to any weather service:
       every request rounds to two decimals first, as described below. If your browser's
       sync is on for extensions, your browser copies your settings, including these
-      coordinates, to your Google account (Chrome Sync) or your Mozilla account (Firefox
+      coordinates, to your Google account (Chrome Sync), your Microsoft account
+      (Microsoft Edge Sync), or your Mozilla account (Firefox
       Sync), as described above.
     </p>
 
