@@ -148,7 +148,7 @@
 <p>Attach a PDF and press Find Dates and Links. Kinglet lists the dates, links and phone numbers written in it, with their pages, without the model. It can miss some, such as "within 30 days" or "March 2026", and it doesn't list email addresses. When a file is too long or has many scanned pages, the list says which pages it didn't look in.</p>
 
 <p class="q">Keep a copy of a chat.</p>
-<p>Choose File &gt; Save Chat As… (⇧⌘S), or Control-click the chat in the sidebar and choose Save Chat As…. Then pick PDF or Markdown in the save panel. The file has the chat's messages and replies; files and pictures you attached are named, not included.</p>
+<p>Choose File &gt; Save Chat As… (⇧⌘S), or Control-click the chat in the sidebar and choose Save Chat As…. Then pick PDF, Word or Markdown in the save panel. The file has the chat's messages and replies; files and pictures you attached are named, not included.</p>
 
 <p class="q">See what Proofread changed.</p>
 <p>Under a reply to the Proofread chip, Kinglet marks the words that changed from your text, and says when a number, date, name or link changed, for example "Changed: 14 March to 15 March." Kinglet compares the two texts itself, on your Mac. It doesn't check whether the reply is right, and it shows nothing when the reply isn't a proofread of your text.</p>
@@ -159,6 +159,30 @@
 <p class="q">Make your own chip.</p>
 <p>Under the last message you sent, once its reply is done, click Save as Chip…, check its name and what it asks, and click Save Chip. It shows after Translate in a new chat outside a project, and puts its words in the message box. You can keep 3. To remove one, right-click it, or choose File &gt; Remove Chip.</p>
 
+<p class="q">Run my tests after a Code task.</p>
+<p>In Project Info, open Check Command and type the command you'd run in Terminal, like <code>npm test</code>. The first time, Kinglet shows you a small script to save, which is what lets it run your command outside its sandbox; it runs only the command you typed, never one a model wrote. If the command fails after a task, the task works on what it reported. Remove the command to stop it.</p>
+
+<p class="q">Try a task without touching my project.</p>
+<p>Choose New Task in a Copy. The task works in a copy, and Apply to Project puts its changes in your project. A file you changed meanwhile is left alone.</p>
+
+<p class="q">Ask about my own folders.</p>
+<p>Add folders in Kinglet &gt; Settings &gt; Library (Plus), then write @library in a message with the words to look for. The reply names the files.</p>
+
+<p class="q">Have Kinglet remember something.</p>
+<p>Start a message with “Remember that…” (Plus). Read, change or delete what it kept in Settings &gt; Your Kinglet.</p>
+
+<p class="q">Show chats in Spotlight.</p>
+<p>It's off until you turn on Show Chats in Spotlight in Settings &gt; Privacy on the Mac. Turning it off takes the chats out again.</p>
+
+<p class="q">Talk to Kinglet.</p>
+<p>On iPhone, tap the waveform button above the list of chats. On the Mac, open Hands-Free Talk from a chat. Your words are turned into text on your device, and no sound is kept.</p>
+
+<p class="q">Meeting notes.</p>
+<p>Live Meeting Notes (Plus, on the Mac) listens until you stop it and then puts the notes in the chat. Ask the others before you start.</p>
+
+<p class="q">Use the same styles and prompts on every device.</p>
+<p>Turn on Sync My Setup Across Devices on each device (Plus). It covers styles, chips, saved prompts, Helpers and what Your Kinglet keeps, never chats or files.</p>
+
 <p class="q">Open-source licences.</p>
 <p>Kinglet uses open-source code. Its licences are in Kinglet &gt; Acknowledgements on the Mac, and in Settings &gt; About Kinglet &gt; Acknowledgements on iPhone.</p>
 
@@ -168,7 +192,10 @@
 <ul>
   <li><strong>Quick Prompt</strong> on the Mac: a shortcut and a menu bar item that open Kinglet over any app.</li>
   <li><strong>Routines</strong> on the Mac: ask a prompt at a set time on chosen days, saved as a chat, with a notification on the Mac and on your paired iPhone.</li>
-  <li><strong>Test Models</strong> on the Mac: run your own prompts on several models and compare the replies.</li>
+  <li><strong>Testing in Compare</strong> on the Mac: run your own prompts on several models and compare the replies.</li>
+  <li><strong>My Library, Transcribe &amp; Summarize, Tidy a Folder, Read Every Page and Live Meeting Notes</strong> on the Mac.</li>
+  <li><strong>Web Research, Your Kinglet and Chat Looks</strong> on the Mac and iPhone.</li>
+  <li><strong>Sync My Setup Across Devices</strong>, through your own iCloud.</li>
   <li><strong>Your Macs</strong> on iPhone: ask, watch and approve work on your own Mac, through your own iCloud. The Mac must be awake and online, with Kinglet 1.1 or later open; editing a plan and routine notices need 1.2.</li>
 </ul>
 <p>Everything else stays free, with no limits: every model, chats, styles, Compare Models, projects and the Code tab on the Mac, and chats, models, styles and Compare Models on iPhone.</p>
@@ -180,7 +207,7 @@
 <p>On the Mac, open Kinglet &gt; Settings &gt; Kinglet Plus and click Manage Subscription…. On iPhone, open Settings &gt; Apple Account &gt; Subscriptions. Cancel at least a day before it renews. If you have Lifetime and a subscription, cancel the subscription: Apple keeps billing it. Billing and refunds are handled by Apple.</p>
 
 <p class="q">When Plus ends.</p>
-<p>Quick Prompt, running tests, routines and Your Macs stop until Plus is back. Nothing is deleted: Test Models' lists and History stay readable, exportable and deletable, and your routines are kept for when Plus is back. Chats routines made stay in the sidebar like any chat.</p>
+<p>Quick Prompt, running tests, routines and Your Macs stop until Plus is back. Nothing is deleted: your tests and prompt lists in Compare stay readable, exportable and deletable, and your routines are kept for when Plus is back. Chats routines made stay in the sidebar like any chat.</p>
 
 <p class="q">Family Sharing.</p>
 <p>The monthly and yearly subscriptions can be shared with your family. Lifetime can't. Each person uses Your Macs with their own Macs and Apple Account; a family member can't see or use yours.</p>
@@ -198,17 +225,17 @@
 <p>With Apple's model or a model that can use tools, routines can read your calendar and use read-only tools, but they never change files, reminders or other data: a change they ask for is declined. They run as plain chats on the Mac, with no project or attachments; a connection the prompt names can be read if its tools are on, but changes are declined. While Use from iPhone &amp; iPad is on, a paired iPhone gets a generic “Routine done” notification when a routine finishes, and can open the new chat; the notification itself names nothing. Kinglet asks to send notifications the first time you save a routine that's on, or turn one on. Without permission, routines still run and their chats are in the sidebar.</p>
 
 
-<h2>Test Models</h2>
-<p>Choose File &gt; Test Models… (Plus). Write a message, or save a list of prompts, pick up to four models (or one model twice, with different styles) and click Run. Models answer one after another, with one model in memory at a time. You can hide model names until you've picked the better reply, add checks a reply must pass, and see words per second and memory. A test from a prompt list is always kept in History. A one-message test is kept once you pick a reply, ask a follow-up or export it. Any test can be exported. Kinglet never scores or ranks models.</p>
+<h2>Testing in Compare</h2>
+<p>Open Compare and turn on its test options, or choose File &gt; Test Models… (Plus). Write a message, or save a list of prompts, pick up to four models (or one model twice, with different styles) and click Run. Models answer one after another, with one model in memory at a time. You can hide model names until you've picked the better reply, add checks a reply must pass, and see words per second and memory. A test from a prompt list is always kept in History. A one-message test is kept once you pick a reply, ask a follow-up or export it. Any test can be exported. Kinglet never scores or ranks models.</p>
 <p>Replies differ from run to run, so run a test more than once before you decide. For one quick question, File &gt; Compare Models… is free.</p>
 
-<h2>Kinglet on iPhone</h2>
-<p>Free. Chat with models that run on the iPhone itself: Apple's model where Apple Intelligence is on, or a model you download in Settings &gt; Models. Chats are saved on that device, and Kinglet doesn't send them anywhere, but the device's own backup can include them. There is no Code tab there. Compare Models is in the main list, your calendar and reminders work in your own chats there too, and Settings &gt; Models searches Hugging Face as well as listing the models that fit the device. With a hardware keyboard, ⌘Return sends, Escape stops a reply, and ⌘N starts a new chat. When Kinglet asks you to allow something, ⌘Return allows and Escape doesn't.</p>
+<h2>Kinglet on iPhone and iPad</h2>
+<p>Free. Chat with models that run on the iPhone itself: Apple's model where Apple Intelligence is on, or a model you download in Settings &gt; Models. Chats are saved on that device, and Kinglet sends them nowhere unless you use Ask My Mac, a connection you add or a web page address you paste. The device's own backup can include them. There is no Code tab there. Compare Models is in the main list, your calendar and reminders work in your own chats there too, and Settings &gt; Models searches Hugging Face as well as listing the models that fit the device. With a hardware keyboard, ⌘Return sends, Escape stops a reply, and ⌘N starts a new chat. When Kinglet asks you to allow something, ⌘Return allows and Escape doesn't.</p>
 <p class="q">Search inside chats.</p>
-<p>The search box finds words inside your chats as well as their titles, ignoring case and accents. Opening a chat it found shows the message with those words. It doesn't look inside a Mac's chats in Your Macs.</p>
+<p>The search box finds words inside your chats as well as their titles, ignoring case and accents. Opening a chat it found shows the message with those words. With Kinglet Plus it also searches your paired Macs that can be reached, and lists what each one found under its name.</p>
 
 <p class="q">Attach a photo or file.</p>
-<p>Tap the paperclip left of the message box, then Photos or Files, or Paste for a picture or PDF you copied. A message can have up to 10. Kinglet reads PDFs (scanned pages too, the first 20), text and code files, RTF documents and pictures; Word documents aren't read on iPhone, and a Pages file needs exporting to PDF first. Apple's model sees pictures where it can; other models get the text Kinglet reads in a picture, and a line above the box says so. Tap an attached file in the chat to open it. What you attach is kept on the device with the chat and deleted with it. A Mac's chat in Your Macs can't take attachments.</p>
+<p>Tap the paperclip left of the message box, then Photos or Files, or Paste for a picture or PDF you copied. A message can have up to 10. Kinglet reads PDFs (scanned pages too, the first 20), text and code files, RTF documents, pictures, and Word, Excel, PowerPoint, OpenDocument, EPUB and ZIP files. A Pages file needs exporting to PDF first. Apple's model sees pictures where it can; other models get the text Kinglet reads in a picture, and a line above the box says so. Tap an attached file in the chat to open it. What you attach is kept on the device with the chat and deleted with it. A chat with your Mac, a new one too, takes up to 4 photos, and files. Pictures in it show small on your iPhone. Both need Kinglet 1.5 on the Mac and the iPhone.</p>
 
 <p class="q">List the dates and links in a PDF.</p>
 <p>Attach a PDF and tap Find Dates and Links under it, or touch and hold a PDF you sent and tap Find Dates and Links. Kinglet lists the dates, links and phone numbers written in it, with their pages, without the model, as on the Mac. Copy List copies the whole list.</p>
@@ -217,7 +244,10 @@
 <p>Touch and hold it, then tap Edit Message. Your words and attachments go back in the box. Change them and send: the new message and its reply take the old ones' place. If the new reply stops or fails before it has any words, the old ones come back and your new words stay in the box. Cancel leaves the chat as it was. Only your last message can be changed, and not while a reply is being written. A Mac's chat in Your Macs can't be changed this way.</p>
 
 <p class="q">Keep a copy of a chat.</p>
-<p>Touch and hold the chat, then tap Share. It gives the chat as a Markdown file. A Mac's chat in Your Macs doesn't have Share.</p>
+<p>Touch and hold the chat, then tap Share. It can give the chat as a PDF, Word or Markdown file. A Mac's chat in Your Macs doesn't have Share.</p>
+
+<p class="q">Share to Kinglet from another app.</p>
+<p>Tap Share in the other app and pick Kinglet. What you shared waits in a new chat.</p>
 
 <p class="q">A reply stopped when I left Kinglet.</p>
 <p>Models can't run in the background on iPhone, so a reply stops when Kinglet goes to the background. Press Retry under it.</p>
@@ -236,7 +266,7 @@
 <p>When your message is clearly in one language and the reply looks like another, a short line under the reply says so, like "This reply looks like Danish." It's Kinglet's guess from the words. It stays quiet when you asked for a language or a translation, sent files, or wrote in that language yourself. Tap Retry to ask again. A Mac's chat in Your Macs doesn't show it.</p>
 
 <p class="q">Make your own chip.</p>
-<p>Once its reply is done, touch and hold the last message you sent, then tap Save as Chip. It shows after Translate in a new chat. You can keep 3. To remove one, touch and hold it and tap Remove Chip. Chips are kept on each device, not shared with your Mac.</p>
+<p>Once its reply is done, touch and hold the last message you sent, then tap Save as Chip. It shows after Translate in a new chat. You can keep 3. To remove one, touch and hold it and tap Remove Chip. Chips are kept on each device, unless you turn on Sync My Setup Across Devices (Plus).</p>
 
 <p class="q">See what Proofread changed.</p>
 <p>Under a reply to the Proofread chip, Kinglet marks what changed from your text, and says when a number, date, name or link changed. A Mac's chat in Your Macs doesn't show this.</p>
@@ -272,7 +302,7 @@
 <p>Allowing a change, answering a task and starting or undoing work ask for Face ID or your passcode first. Stop and Pause don't.</p>
 
 <p class="q">Notifications don't say what changed.</p>
-<p>On purpose: they never name a prompt, file or project. You're told when a change, a plan or a question is waiting, when a task is done, when a reply you asked for is ready ("Your Mac replied"), when a routine on your Mac finishes ("Routine done"), and when a message you sent stopped partway, unless you stopped it from that iPhone ("Your Mac stopped"; not for Retry). Tap one to open what it's about.</p>
+<p>Turn on Show Details in Alerts in Settings &gt; Notifications to see names, like the chat, task, project or file. With it off they stay generic. You're told when a change, a plan or a question is waiting, when a task is done, when a reply you asked for is ready ("Your Mac replied"), when a routine on your Mac finishes ("Routine done"), and when a message you sent stopped partway, unless you stopped it from that iPhone ("Your Mac stopped"; not for Retry). Tap one to open what it's about.</p>
 
 <p class="q">A line under a Mac's reply says what Kinglet did.</p>
 <p>When a reply on your Mac changed files, or a change, shortcut or connection's tool didn't go as asked (you said no, it failed, it was turned off), a line under it says so, like "Not changed: notes.txt (you said no)". A shortcut or connection that worked gets no line. It's the Mac's own record, not the model's words.</p>
