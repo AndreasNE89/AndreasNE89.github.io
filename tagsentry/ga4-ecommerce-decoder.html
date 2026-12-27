@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>GA4 Ecommerce (pr1–prN &amp; k0/v0) Payload Decoder &amp; Validator — TagSentry</title>
+    <meta
+      name="description"
+      content="Free browser-local GA4 ecommerce payload decoder. Paste any /g/collect purchase URL or raw pr1~prN string to decode items, custom k0/v0 parameters, value, currency, and transaction_id checks."
+    />
+    <link rel="canonical" href="https://andreasne89.github.io/tagsentry/ga4-ecommerce-decoder.html" />
+    <link rel="icon" type="image/png" href="/assets/extensions/tagsentry-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="GA4 Ecommerce (pr1–prN &amp; k0/v0) Payload Decoder — TagSentry" />
+    <meta property="og:description" content="Decode tilde-packed GA4 ecommerce items (pr1–prN), custom k0–k9/v0–v9 item parameters, and validate purchase revenue fields locally in your browser." />
+    <meta property="og:url" content="https://andreasne89.github.io/tagsentry/ga4-ecommerce-decoder.html" />
+    <meta property="og:image" content="https://andreasne89.github.io/assets/extensions/tagsentry-og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/pryglass/style.css" />
+    <link rel="stylesheet" href="/assets/extensions/ext.css" />
+    <style>
+      .decoder-box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1.15rem;
+        margin: 1.25rem 0;
+      }
+      .decoder-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.45rem;
+      }
+      .decoder-input {
+        width: 100%;
+        min-height: 5.2rem;
+        padding: 0.7rem 0.85rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+        color: var(--ink);
+        font: 0.9rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        resize: vertical;
+      }
+      .decoder-input:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 0.75rem;
+      }
+      .preset-btn {
+        appearance: none;
+        background: var(--soft);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.35rem 0.75rem;
+        font: 0.84rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+        cursor: pointer;
+      }
+      .preset-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .verdict-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+        margin: 1rem 0 0.75rem;
+      }
+      .pill {
+        display: inline-block;
+        padding: 0.22rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      .pill-ok { background: #dcfce7; color: #166534; }
+      .pill-warn { background: #fef3c7; color: #92400e; }
+      .pill-err { background: #fee2e2; color: #991b1b; }
+      .pill-neutral { background: var(--soft); color: var(--muted); }
+      @media (prefers-color-scheme: dark) {
+        .pill-ok { background: #14532d; color: #bbf7d0; }
+        .pill-warn { background: #78350f; color: #fde68a; }
+        .pill-err { background: #7f1d1d; color: #fecaca; }
+      }
+      .kv-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        font-size: 0.9rem;
+        margin: 0.5rem 0 0.9rem;
+      }
+      .item-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0.85rem 1rem;
+        margin: 0.85rem 0;
+      }
+      .item-card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 0.98rem;
+      }
+      .diag-list { margin: 0.75rem 0 0; }
+      .diag-list li { margin: 0.35rem 0; }
+      .cta-panel {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1.15rem 1.25rem;
+        margin: 1.5rem 0;
+      }
+      .cta-panel .button {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "TagSentry GA4 Ecommerce (pr1–prN & k0/v0) Payload Decoder",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "url": "https://andreasne89.github.io/tagsentry/ga4-ecommerce-decoder.html",
+        "description": "Free client-side decoder and validator for Google Analytics 4 ecommerce pr1–prN item strings, custom k0–k9/v0–v9 item parameters, and purchase revenue fields. Runs 100% locally in your browser.",
+        "author": {
+          "@type": "Person",
+          "name": "Andreas Nelvik Engebretsen"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does GA4 encode ecommerce items inside pr1, pr2, and prN query parameters?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GA4 packs each item in the items array into a tilde-delimited parameter named pr1, pr2, etc. Each segment starts with a two-letter field code followed directly by its value, such as idSKU1~nmOslo Chair~pr5490~qt2, plus optional custom item parameters numbered k0–k9 (key) and v0–v9 (value)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do some GA4 parsers misread numeric custom item values like v05 or v012.99?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GA4 numbers custom item parameters with a single digit (k0–k9 and v0–v9). Parsers that use a greedy multi-digit regex like [kv]\\d+ swallow leading digits of numeric values into the parameter code, turning v012.99 into code v012 with value .99. This decoder uses exact single-digit [kv]\\d matching."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What makes GA4 drop purchase revenue or item reports?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GA4 requires transaction_id on purchase events for deduplication, a plain numeric value (no currency symbols or decimal commas) paired with a 3-letter ISO 4217 currency code (cu), and at least item_id (id) or item_name (nm) on every item in pr1–prN."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="band">
+      <div class="wrap">
+        <div class="brand-head">
+          <img src="/assets/extensions/tagsentry-icon.png" alt="" width="52" height="52" />
+          <div>
+            <h1>GA4 Ecommerce (<code>pr1</code>–<code>prN</code>) Decoder</h1>
+            <p>Browser-local validator for GA4 purchase payloads, packed item strings, and custom <code>k0</code>/<code>v0</code> parameters.</p>
+          </div>
+        </div>
+        <div class="cta">
+          <a class="button" href="https://chromewebstore.google.com/detail/okhpllfgdakpjmdmgeejdeljdhfgdknp?utm_source=minitool&amp;utm_medium=web&amp;utm_campaign=ecom_decoder">Install TagSentry for Chrome</a>
+          <a class="button ghost" href="./">Open Consent Mode v2 Decoder</a>
+        </div>
+      </div>
+    </header>
+    <nav class="top" aria-label="TagSentry pages">
+      <div class="wrap">
+        <ul>
+          <li><a href="./">Consent Mode Decoder</a></li>
+          <li><a href="ga4-ecommerce-decoder.html" aria-current="page">GA4 Ecommerce Decoder</a></li>
+          <li><a href="consent-mode-v2-guide.html">Consent Mode v2 Guide</a></li>
+          <li><a href="privacy-policy.html">Privacy policy</a></li>
+          <li><a href="/">All apps</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="main">
+      <p class="lede">
+        Paste a GA4 <code>/g/collect?...</code> request URL, a query string, or a raw <code>pr1</code> tilde-delimited
+        item string below. Everything parses locally inside your browser using TagSentry's exact
+        <code>parseGa4Item</code> and ecommerce validation rules—zero data leaves your machine.
+      </p>
+
+      <section class="decoder-box" aria-labelledby="ecom-heading">
+        <h2 id="ecom-heading" style="margin-top:0">Decode <code>pr1</code>–<code>prN</code> items &amp; purchase fields</h2>
+        <label class="decoder-label" for="ecom-input">GA4 URL, query string, or raw <code>pr1</code> value</label>
+        <textarea
+          id="ecom-input"
+          class="decoder-input"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="e.g. https://region1.google-analytics.com/g/collect?v=2&tid=G-XXXX&en=purchase&cu=USD&ep.transaction_id=ORD-1042&epn.value=129.90&pr1=idSKU1~nmOslo%20Chair~pr129.90~qt1"
+        >https://region1.google-analytics.com/g/collect?v=2&amp;tid=G-SHOP1234&amp;en=purchase&amp;cu=EUR&amp;ep.transaction_id=ORD-8492&amp;epn.value=147.98&amp;pr1=idSKU-01~nmNordic%20Wool%20Hat~brFjord~caApparel~c2Hats~vaCharcoal~pr49.00~qt2~k0margin_pct~v042.5&amp;pr2=idSKU-09~nmMerino%20Scarf~brFjord~caApparel~c2Accessories~pr49.98~qt1~k0stock_tier~v05</textarea>
+
+        <div class="presets" aria-label="Example GA4 ecommerce payloads">
+          <button type="button" class="preset-btn" data-sample="https://region1.google-analytics.com/g/collect?v=2&amp;tid=G-SHOP1234&amp;en=purchase&amp;cu=EUR&amp;ep.transaction_id=ORD-8492&amp;epn.value=147.98&amp;pr1=idSKU-01~nmNordic%20Wool%20Hat~brFjord~caApparel~c2Hats~vaCharcoal~pr49.00~qt2~k0margin_pct~v042.5&amp;pr2=idSKU-09~nmMerino%20Scarf~brFjord~caApparel~c2Accessories~pr49.98~qt1~k0stock_tier~v05">Healthy purchase (2 items + k0/v0)</button>
+          <button type="button" class="preset-btn" data-sample="en=purchase&amp;cu=USD$&amp;ep.value=$49,90&amp;pr1=brFjord~pr49.90~qt1">Broken purchase (missing ID + bad value/currency)</button>
+          <button type="button" class="preset-btn" data-sample="en=add_to_cart&amp;cu=USD&amp;epn.value=89&amp;pr1=idVTG-7~nmLeather%20Bag~ca2nd%20Hand~pr89~qt1">Category starting with digit (ca2nd Hand)</button>
+          <button type="button" class="preset-btn" data-sample="idSKU-99~nmOslo%20Lamp~brNord~caHome~c2Lighting~pr199.00~qt1~cpWELCOME10~ds19.90~k0warehouse~v0NO-OSL~k1weight_kg~v12.4">Raw pr1 item string</button>
+        </div>
+
+        <div id="ecom-output" aria-live="polite"></div>
+      </section>
+
+      <section class="cta-panel" aria-labelledby="extension-cta">
+        <h2 id="extension-cta" style="margin-top:0">Inspect every checkout event live in Chrome DevTools</h2>
+        <p>
+          <strong>TagSentry</strong> automatically decodes GA4 ecommerce items, catches duplicate
+          <code>transaction_id</code> fires, validates Google Consent Mode v2 (<code>gcs</code>/<code>gcd</code>),
+          and inspects Meta, TikTok, LinkedIn, Bing, Pinterest, and Snap beacons with zero backend—then exports a
+          client-ready audit PDF in one click.
+        </p>
+        <div class="cta">
+          <a class="button" href="https://chromewebstore.google.com/detail/okhpllfgdakpjmdmgeejdeljdhfgdknp?utm_source=minitool&amp;utm_medium=web&amp;utm_campaign=ecom_decoder">Add TagSentry to Chrome</a>
+          <a class="button ghost" style="color:var(--ink);border-color:var(--line)" href="./">Try Consent Mode v2 Decoder</a>
+        </div>
+      </section>
+
+      <h2 id="faq">Common questions</h2>
+      <details>
+        <summary>How does GA4 encode ecommerce items inside <code>pr1</code>, <code>pr2</code>, and <code>prN</code>?</summary>
+        <p>GA4 packs each item into a tilde-delimited parameter named <code>pr1</code>, <code>pr2</code>, etc. Each token starts with a two-letter code followed directly by its value (<code>idSKU1~nmOslo Chair~pr5490~qt2</code>), plus optional custom item parameters numbered <code>k0</code>–<code>k9</code> and <code>v0</code>–<code>v9</code>.</p>
+      </details>
+      <details>
+        <summary>Why do some GA4 parsers misread numeric custom item values like <code>v05</code> or <code>v012.99</code>?</summary>
+        <p>Custom item parameters use a single index digit (<code>0</code>–<code>9</code>). Greedy multi-digit regexes (<code>[kv]\d+</code>) swallow the leading digits of numeric values into the key code. This decoder uses exact single-digit <code>[kv]\d</code> matching so <code>v012.99</code> decodes cleanly as custom value <code>0</code> = <code>12.99</code>.</p>
+      </details>
+      <details>
+        <summary>What makes GA4 drop purchase revenue or item reports?</summary>
+        <p>GA4 requires <code>transaction_id</code> on <code>purchase</code> events for deduplication, a plain numeric <code>value</code> (no currency symbols or decimal commas) paired with a 3-letter ISO 4217 <code>cu</code> currency code, and at least <code>item_id</code> (<code>id</code>) or <code>item_name</code> (<code>nm</code>) on every item.</p>
+      </details>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <p><a href="./">Consent Mode Decoder</a> &middot; <a href="consent-mode-v2-guide.html">Consent Mode v2 Guide</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="/">All apps</a></p>
+        <p>TagSentry is made by Andreas Nelvik Engebretsen (Engebretsen Apps), an independent developer in Norway.</p>
+      </div>
+    </footer>
+
+    <script id="ecom-decoder-logic">
+      // Mirrors TagSentry src/shared/params.ts & src/shared/ecommerce.ts exact rules.
+      const ITEM_FIELDS = {
+        id: 'Item ID',
+        nm: 'Item name',
+        br: 'Brand',
+        ca: 'Category',
+        va: 'Variant',
+        pr: 'Price',
+        qt: 'Quantity',
+        cp: 'Coupon',
+        ds: 'Discount',
+        af: 'Affiliation',
+        li: 'List ID',
+        ln: 'List name',
+        lp: 'List position',
+        lo: 'Location ID',
+        pi: 'Promotion ID',
+        pn: 'Promotion name',
+        cn: 'Creative name',
+        cs: 'Creative slot',
+      };
+
+      const ECOMMERCE_EVENTS = new Set([
+        'view_item_list', 'select_item', 'view_item', 'add_to_wishlist',
+        'add_to_cart', 'remove_from_cart', 'view_cart', 'begin_checkout',
+        'add_shipping_info', 'add_payment_info', 'purchase', 'refund',
+      ]);
+
+      const ITEMS_EXPECTED = new Set(['view_item', 'add_to_cart', 'begin_checkout', 'purchase']);
+
+      function parseGa4Item(raw) {
+        if (!raw) return null;
+        const parts = raw.split('~').filter(Boolean);
+        if (!parts.length) return null;
+        const hasBareCategory = parts.some((p) => /^ca(?![2-5])/.test(p));
+        const fields = [];
+        const seenCodes = new Set();
+        let recognised = 0;
+
+        for (const part of parts) {
+          const m = hasBareCategory
+            ? /^(ca[2-5]|c[2-5]|[kv]\d|[a-z]{2})(.*)$/.exec(part)
+            : /^(c[2-5]|[kv]\d|[a-z]{2})(.*)$/.exec(part);
+          if (!m) return null;
+          const [, code, value] = m;
+          let label;
+          if (/^c([2-5])$/.test(code)) {
+            label = ITEM_FIELDS.ca + ' ' + code.slice(-1);
+          } else if (/^k(\d)$/.test(code)) {
+            label = 'Custom key ' + code.slice(1);
+          } else if (/^v(\d)$/.test(code)) {
+            label = 'Custom value ' + code.slice(1);
+          } else {
+            const base = code.startsWith('ca') ? 'ca' : code;
+            const known = ITEM_FIELDS[base];
+            if (!known) return null;
+            const level = code.length === 3 ? ' ' + code.slice(-1) : '';
+            label = known + level;
+          }
+          if (seenCodes.has(code)) return null;
+          seenCodes.add(code);
+          recognised++;
+          fields.push({ code, label, value });
+        }
+        return recognised ? fields : null;
+      }
+
+      function pairCustomFields(fields) {
+        const keys = new Map();
+        const vals = new Map();
+        const standard = [];
+        for (const f of fields) {
+          if (/^k(\d)$/.test(f.code)) keys.set(f.code.slice(1), f.value);
+          else if (/^v(\d)$/.test(f.code)) vals.set(f.code.slice(1), f.value);
+          else standard.push(f);
+        }
+        const indices = [...new Set([...keys.keys(), ...vals.keys()])].sort();
+        const custom = indices.map((i) => ({
+          index: i,
+          key: keys.get(i) ?? '(missing k' + i + ')',
+          value: vals.get(i) ?? '(missing v' + i + ')',
+        }));
+        return { standard, custom };
+      }
+
+      function parseEcommerceInput(raw) {
+        const text = String(raw || '').trim();
+        const params = new Map();
+        const itemEntries = [];
+        if (!text) return { params, itemEntries };
+
+        let query = '';
+        if (text.includes('?')) {
+          query = text.slice(text.indexOf('?') + 1).split('#')[0];
+        } else if (text.includes('=') && (text.includes('&') || /^(en|tid|cu|pr\d+|ep\.|epn\.)=/i.test(text))) {
+          query = text.split('#')[0];
+        }
+
+        if (query) {
+          const sp = new URLSearchParams(query);
+          for (const [k, v] of sp.entries()) {
+            params.set(k, v);
+            if (/^pr\d+$/.test(k)) itemEntries.push([k, v]);
+          }
+        } else {
+          // Raw pr1 string (percent-decode if encoded)
+          let decoded = text;
+          try { decoded = decodeURIComponent(text.replace(/\+/g, ' ')); } catch {}
+          itemEntries.push(['pr1', decoded]);
+        }
+        itemEntries.sort((a, b) => Number(a[0].slice(2)) - Number(b[0].slice(2)));
+        return { params, itemEntries };
+      }
+
+      function analyzeEcommerceInput(raw) {
+        const { params, itemEntries } = parseEcommerceInput(raw);
+        if (!params.size && !itemEntries.length) {
+          return { empty: true, level: 'neutral', badge: 'No payload', headline: 'Paste a GA4 /g/collect URL or raw pr1 item string.', checks: [], items: [] };
+        }
+
+        const en = params.get('en') || '';
+        const tid = params.get('tid') || '';
+        const cu = params.get('cu') || '';
+        const value = params.get('epn.value') ?? params.get('ep.value');
+        const transactionId = (params.get('epn.transaction_id') ?? params.get('ep.transaction_id') ?? '').trim();
+
+        const items = itemEntries.map(([key, val]) => {
+          const parsed = parseGa4Item(val);
+          return {
+            key,
+            raw: val,
+            parsed,
+            paired: parsed ? pairCustomFields(parsed) : null,
+          };
+        });
+
+        const checks = [];
+        const isEcom = ECOMMERCE_EVENTS.has(en);
+        const isPurchase = en === 'purchase';
+
+        if (isPurchase && !transactionId) {
+          checks.push({ level: 'err', code: 'ecom-no-transaction-id', text: 'purchase sent without transaction_id — GA4 cannot de-duplicate it, and refunds cannot be matched to it.' });
+        }
+        if (value === undefined || value.trim() === '') {
+          if (isPurchase) checks.push({ level: 'warn', code: 'ecom-no-value', text: 'purchase sent without value — the order is counted but reports no revenue.' });
+        } else {
+          if (!Number.isFinite(Number(value))) {
+            checks.push({ level: 'warn', code: 'ecom-value-not-number', text: 'value ("' + value + '") is not a plain number — a currency symbol or decimal comma makes GA4 drop it.' });
+          }
+          if (!cu) {
+            checks.push({ level: 'warn', code: 'ecom-no-currency', text: 'value sent without currency (cu) — GA4 needs both to compute revenue.' });
+          }
+        }
+        if (cu && !/^[A-Za-z]{3}$/.test(cu.trim())) {
+          checks.push({ level: 'warn', code: 'ecom-bad-currency', text: 'currency ("' + cu + '") is not a 3-letter ISO 4217 code (e.g. USD, EUR) — GA4 will not recognise it.' });
+        }
+        if (!items.length && ITEMS_EXPECTED.has(en)) {
+          checks.push({ level: 'warn', code: 'ecom-no-items', text: 'Ecommerce event "' + en + '" sent without pr1–prN items — item-level reports stay empty.' });
+        }
+        for (const it of items) {
+          if (!it.parsed) {
+            checks.push({ level: 'warn', code: 'ecom-item-unparseable', text: it.key + ' could not be split cleanly into known GA4 item tokens (kept raw below rather than guessed).' });
+          } else {
+            const hasId = it.parsed.some((f) => f.code === 'id' && f.value.trim() !== '');
+            const hasNm = it.parsed.some((f) => f.code === 'nm' && f.value.trim() !== '');
+            if (!hasId && !hasNm) {
+              checks.push({ level: 'warn', code: 'ecom-item-no-id', text: it.key + ' has neither item_id (id) nor item_name (nm) — GA4 requires one of them.' });
+            }
+          }
+        }
+
+        let level = 'ok';
+        let badge = isEcom ? 'GA4 ' + en : items.length ? 'Item decoded' : 'Parsed';
+        let headline = items.length + ' item' + (items.length === 1 ? '' : 's') + ' decoded cleanly with no GA4 wire errors.';
+        if (checks.some((c) => c.level === 'err')) {
+          level = 'err';
+          badge = 'Broken ecommerce hit';
+          headline = 'Required GA4 ecommerce field is missing or broken.';
+        } else if (checks.some((c) => c.level === 'warn')) {
+          level = 'warn';
+          badge = 'Warnings found';
+          headline = 'Decoded with GA4 ecommerce warnings worth fixing.';
+        } else if (!items.length && !isEcom) {
+          level = 'neutral';
+          headline = 'No pr1–prN items or standard GA4 ecommerce event found in this input.';
+        }
+
+        return { empty: false, level, badge, headline, en, tid, cu, value, transactionId, items, checks };
+      }
+
+      if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+        const inputEl = document.getElementById('ecom-input');
+        const outEl = document.getElementById('ecom-output');
+
+        function esc(s) {
+          return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function render() {
+          const res = analyzeEcommerceInput(inputEl.value);
+          const pillCls = res.level === 'ok' ? 'pill-ok' : res.level === 'warn' ? 'pill-warn' : res.level === 'err' ? 'pill-err' : 'pill-neutral';
+          let html = '<div class="verdict-row"><span class="pill ' + pillCls + '">' + esc(res.badge) + '</span><strong>' + esc(res.headline) + '</strong></div>';
+
+          if (!res.empty) {
+            const kvs = [];
+            if (res.en) kvs.push('<span><code>en=' + esc(res.en) + '</code></span>');
+            if (res.tid) kvs.push('<span><code>tid=' + esc(res.tid) + '</code></span>');
+            if (res.transactionId) kvs.push('<span><code>transaction_id=' + esc(res.transactionId) + '</code></span>');
+            if (res.value !== undefined) kvs.push('<span><code>value=' + esc(res.value) + '</code></span>');
+            if (res.cu) kvs.push('<span><code>cu=' + esc(res.cu) + '</code></span>');
+            if (kvs.length) html += '<div class="kv-bar">' + kvs.join('') + '</div>';
+
+            if (res.checks.length) {
+              html += '<ul class="diag-list">';
+              for (const c of res.checks) html += '<li>' + esc(c.text) + '</li>';
+              html += '</ul>';
+            }
+
+            for (const it of res.items) {
+              html += '<div class="item-card"><h3><code>' + esc(it.key) + '</code></h3>';
+              if (!it.parsed) {
+                html += '<p class="muted">Raw value: <code>' + esc(it.raw) + '</code></p>';
+              } else {
+                html += '<table class="data"><thead><tr><th>Code</th><th>Field</th><th>Value</th></tr></thead><tbody>';
+                for (const f of it.paired.standard) {
+                  html += '<tr><td data-label="Code"><code>' + esc(f.code) + '</code></td><td data-label="Field">' + esc(f.label) + '</td><td data-label="Value">' + esc(f.value) + '</td></tr>';
+                }
+                for (const c of it.paired.custom) {
+                  html += '<tr><td data-label="Code"><code>k' + esc(c.index) + '/v' + esc(c.index) + '</code></td><td data-label="Field">Custom: <code>' + esc(c.key) + '</code></td><td data-label="Value">' + esc(c.value) + '</td></tr>';
+                }
+                html += '</tbody></table>';
+              }
+              html += '</div>';
+            }
+          }
+          outEl.innerHTML = html;
+        }
+
+        inputEl.addEventListener('input', render);
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            inputEl.value = btn.getAttribute('data-sample') || '';
+            render();
+          });
+        });
+        render();
+      }
+    </script>
+  </body>
+</html>

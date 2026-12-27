@@ -74,6 +74,18 @@
         border-radius: 10px;
         padding: 1rem 1.1rem;
       }
+      .app-head {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        margin-bottom: 0.25rem;
+      }
+      .app-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        flex-shrink: 0;
+      }
       .app-name {
         margin: 0;
         font-size: 1.05rem;
@@ -167,19 +179,30 @@
           </ul>
         </li>
         <li>
-          <p class="app-name">TagSentry</p>
-          <p class="platform">Chrome DevTools extension &amp; free web decoder</p>
+          <div class="app-head">
+            <img class="app-icon" src="/assets/extensions/tagsentry-icon.png" alt="" width="34" height="34" loading="lazy" />
+            <div>
+              <p class="app-name">TagSentry</p>
+              <p class="platform">Chrome DevTools extension &amp; free web decoders</p>
+            </div>
+          </div>
           <p class="desc">Local-first GA4, Meta Pixel, TikTok, LinkedIn, and Google Consent Mode v2 (<code>gcs</code>/<code>gcd</code>) debugger with one-click audit PDFs.</p>
           <ul class="links">
-            <li><a href="/tagsentry/">Decoder &amp; About</a></li>
+            <li><a href="/tagsentry/">Consent Mode Decoder</a></li>
+            <li><a href="/tagsentry/ga4-ecommerce-decoder.html">GA4 Ecommerce Decoder</a></li>
             <li><a href="/tagsentry/consent-mode-v2-guide.html">Consent Mode v2 guide</a></li>
             <li><a href="https://chromewebstore.google.com/detail/okhpllfgdakpjmdmgeejdeljdhfgdknp?utm_source=hub&amp;utm_medium=web">Chrome Web Store</a></li>
             <li><a href="/tagsentry/privacy-policy.html">Privacy policy</a></li>
           </ul>
         </li>
         <li>
-          <p class="app-name">Clipwell</p>
-          <p class="platform">Chrome &amp; Firefox extension</p>
+          <div class="app-head">
+            <img class="app-icon" src="/assets/extensions/clipwell-icon.png" alt="" width="34" height="34" loading="lazy" />
+            <div>
+              <p class="app-name">Clipwell</p>
+              <p class="platform">Chrome &amp; Firefox extension</p>
+            </div>
+          </div>
           <p class="desc">Finds media on the page and saves it locally with profiles, filename recipes, and in-browser stream muxing.</p>
           <ul class="links">
             <li><a href="/clipwell/about.html">About</a></li>
@@ -189,8 +212,13 @@
           </ul>
         </li>
         <li>
-          <p class="app-name">StampStack</p>
-          <p class="platform">Chromium extension</p>
+          <div class="app-head">
+            <img class="app-icon" src="/assets/extensions/stampstack-icon.png" alt="" width="34" height="34" loading="lazy" />
+            <div>
+              <p class="app-name">StampStack</p>
+              <p class="platform">Chromium extension</p>
+            </div>
+          </div>
           <p class="desc">Free Manifest V3 ad &amp; tracker blocker with pop-up defence, YouTube Sponsor Skip, element picker, and scheduled dark mode.</p>
           <ul class="links">
             <li><a href="/quell/about.html">About</a></li>
@@ -200,8 +228,13 @@
           </ul>
         </li>
         <li>
-          <p class="app-name">Brolly</p>
-          <p class="platform">Chrome &amp; Firefox extension</p>
+          <div class="app-head">
+            <img class="app-icon" src="/assets/extensions/brolly-icon.png" alt="" width="34" height="34" loading="lazy" />
+            <div>
+              <p class="app-name">Brolly</p>
+              <p class="platform">Chrome &amp; Firefox extension</p>
+            </div>
+          </div>
           <p class="desc">Current temperature in your toolbar with free severe weather alerts. No account, no ads, no page reading. Powered by MET Norway.</p>
           <ul class="links">
             <li><a href="/brolly/">About</a></li>
@@ -211,8 +244,13 @@
           </ul>
         </li>
         <li>
-          <p class="app-name">Tamis <span class="platform">(formerly X Country Block)</span></p>
-          <p class="platform">Chrome &amp; Firefox extension</p>
+          <div class="app-head">
+            <img class="app-icon" src="/assets/extensions/tamis-icon.png" alt="" width="34" height="34" loading="lazy" />
+            <div>
+              <p class="app-name">Tamis <span class="platform">(formerly X Country Block)</span></p>
+              <p class="platform">Chrome &amp; Firefox extension</p>
+            </div>
+          </div>
           <p class="desc">Hide or highlight posts on X (Twitter) by account country, region, and post language.</p>
           <ul class="links">
             <li><a href="/x-country-block/about.html">About</a></li>

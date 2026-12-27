@@ -10,7 +10,15 @@
       content="Free browser-local Google Consent Mode v2 decoder. Paste any GA4 /g/collect URL or gcs/gcd string to decode ad_storage, analytics_storage, ad_user_data, ad_personalization, default-to-update transitions, and DMA signals."
     />
     <link rel="canonical" href="https://andreasne89.github.io/tagsentry/" />
+    <link rel="icon" type="image/png" href="/assets/extensions/tagsentry-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Google Consent Mode v2 (gcs &amp; gcd) Decoder &amp; Validator — TagSentry" />
+    <meta property="og:description" content="Free browser-local GA4 Consent Mode v2 gcs/gcd decoder and local-first DevTools analytics debugger." />
+    <meta property="og:url" content="https://andreasne89.github.io/tagsentry/" />
+    <meta property="og:image" content="https://andreasne89.github.io/assets/extensions/tagsentry-og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/pryglass/style.css" />
+    <link rel="stylesheet" href="/assets/extensions/ext.css" />
     <style>
       .decoder-box {
         background: var(--card);
@@ -198,10 +206,16 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="band">
       <div class="wrap">
-        <h1>Consent Mode v2 (<code>gcs</code> / <code>gcd</code>) Decoder</h1>
-        <p>Instant, 100% browser-local GA4 &amp; Google Ads consent parameter validator—using the same decoding and per-hit rules as TagSentry.</p>
+        <div class="brand-head">
+          <img src="/assets/extensions/tagsentry-icon.png" alt="" width="52" height="52" />
+          <div>
+            <h1>Consent Mode v2 (<code>gcs</code> / <code>gcd</code>) Decoder</h1>
+            <p>Instant, 100% browser-local GA4 &amp; Google Ads consent parameter validator—using the same decoding and per-hit rules as TagSentry.</p>
+          </div>
+        </div>
         <div class="cta">
           <a class="button" href="https://chromewebstore.google.com/detail/okhpllfgdakpjmdmgeejdeljdhfgdknp?utm_source=minitool&amp;utm_medium=web&amp;utm_campaign=consent_decoder">Install TagSentry for Chrome</a>
+          <a class="button ghost" href="ga4-ecommerce-decoder.html">GA4 Ecommerce Decoder</a>
           <a class="button ghost" href="consent-mode-v2-guide.html">Read Consent Mode v2 Guide</a>
         </div>
       </div>
@@ -209,7 +223,8 @@
     <nav class="top" aria-label="TagSentry pages">
       <div class="wrap">
         <ul>
-          <li><a href="./" aria-current="page">Decoder &amp; Overview</a></li>
+          <li><a href="./" aria-current="page">Consent Mode Decoder</a></li>
+          <li><a href="ga4-ecommerce-decoder.html">GA4 Ecommerce Decoder</a></li>
           <li><a href="consent-mode-v2-guide.html">Consent Mode v2 Guide</a></li>
           <li><a href="privacy-policy.html">Privacy policy</a></li>
           <li><a href="/">All apps</a></li>
