@@ -2,6 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Andreas Nelvik Engebretsen — Apps, privacy and support</title>
     <meta
@@ -109,7 +113,8 @@
         display: inline-block;
         padding: 0.35rem 0;
       }
-      a { color: var(--forest); }
+      a { color: var(--forest); overflow-wrap: anywhere; }
+      a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; border-radius: 2px; }
       footer {
         margin-top: 2.5rem;
         padding-top: 1rem;
@@ -136,6 +141,26 @@
 
       <h2 id="apps">Apps and extensions</h2>
       <ul class="apps">
+        <li>
+          <p class="app-name">LabelDock</p>
+          <p class="platform">Offline 4×6 thermal shipping &amp; receipt print studio for Android</p>
+          <p class="desc">Print 4×6 shipping labels, barcode SKU stickers, and 58 mm / 80 mm receipts over USB OTG, Bluetooth Classic, and BLE using TSPL, ZPL, CPCL, and ESC/POS. 100% offline, zero login.</p>
+          <ul class="links">
+            <li><a href="/labeldock/">Overview</a></li>
+            <li><a href="/labeldock/support.html">Support &amp; Compatibility</a></li>
+            <li><a href="/labeldock/privacy.html">Privacy policy</a></li>
+          </ul>
+        </li>
+        <li>
+          <p class="app-name">Wellseen</p>
+          <p class="platform">Offline inspection &amp; handover PDF reports for iPhone, iPad and Android</p>
+          <p class="desc">Room-by-room move-in, move-out, new-home handover, and punch list checklists with dated photos, meter readings, and two-party signed PDF reports. No account, works offline.</p>
+          <ul class="links">
+            <li><a href="/wellseen/">About</a></li>
+            <li><a href="/wellseen/support.html">Support</a></li>
+            <li><a href="/wellseen/privacy.html">Privacy policy</a></li>
+          </ul>
+        </li>
         <li>
           <p class="app-name">Kinglet</p>
           <p class="platform">Local AI chat, code &amp; MCP for Mac, iPhone and iPad</p>

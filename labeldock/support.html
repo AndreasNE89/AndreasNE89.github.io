@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Support &amp; Printer Compatibility — LabelDock</title>
+<meta name="description" content="Help with LabelDock: diagnostic Test Label, clone firmware polarity, USB OTG vs Bluetooth setup, ESC/POS receipts, CSV batch format, .labeldock backups, and Google Play purchases.">
+<link rel="canonical" href="https://andreasne89.github.io/labeldock/support.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Support &amp; Printer Compatibility — LabelDock">
+<meta property="og:description" content="Setup and troubleshooting guide for LabelDock: USB OTG, Bluetooth Classic, BLE, TSPL/ZPL/CPCL/ESC-POS, CSV batches, and .labeldock backups.">
+<meta property="og:image" content="https://andreasne89.github.io/labeldock/og-overview.png">
+<meta property="og:url" content="https://andreasne89.github.io/labeldock/support.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --surface: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --rule: #cbd5e1;
+    --link: #175CD3;
+    --brand: #175CD3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --surface: #141c2f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --rule: #263248;
+      --link: #60A5FA;
+      --brand: #60A5FA;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    padding: 0 1.25rem 5rem;
+  }
+  .wrap { max-width: 42rem; margin: 0 auto; }
+  header {
+    display: flex; align-items: center; gap: .85rem;
+    padding: 3rem 0 1.75rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 2.25rem;
+  }
+  .mark { flex: 0 0 auto; border-radius: 22%; display: block; }
+  header h1 { font-size: 1.35rem; margin: 0; letter-spacing: -0.01em; }
+  header p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: -1.25rem 0 2rem; font-size: .95rem; }
+  nav a[aria-current="page"] { font-weight: 600; }
+  h2 { font-size: 1.1rem; letter-spacing: -0.005em; margin: 2.35rem 0 .6rem; }
+  h3.q { font-size: 1rem; margin: 1.6rem 0 .3rem; }
+  ul { padding-left: 1.15rem; }
+  li { margin: .38rem 0; }
+  a { color: var(--link); text-underline-offset: 2px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 2px; }
+  strong { font-weight: 600; }
+  .lede {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--brand);
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+    margin: 0 0 2rem;
+  }
+  .lede p { margin: 0; }
+  .lede p + p { margin-top: .65rem; }
+  code {
+    font: .92em ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--surface);
+    padding: .05em .3em;
+    border-radius: 4px;
+  }
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: .85rem 1rem;
+    overflow-x: auto;
+    font: .88em/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  pre code { background: transparent; padding: 0; }
+  footer {
+    margin-top: 3.5rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted); font-size: .9rem;
+  }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg class="mark" width="52" height="52" viewBox="0 0 108 108" aria-hidden="true">
+    <rect width="108" height="108" rx="24" fill="#0F172A"/>
+    <path fill="#F8FAFC" d="M32,22h44a4,4 0 0 1 4,4v56a4,4 0 0 1 -4,4h-44a4,4 0 0 1 -4,-4v-56a4,4 0 0 1 4,-4z"/>
+    <path fill="#175CD3" d="M36,30h36v10h-36z"/>
+    <path fill="#334155" d="M36,46h24v4h-24zM36,54h32v4h-32z"/>
+    <path fill="#0F172A" d="M36,64h4v14h-4zM43,64h2v14h-2zM48,64h5v14h-5zM56,64h2v14h-2zM61,64h4v14h-4zM68,64h4v14h-4z"/>
+  </svg>
+  <div>
+    <h1>LabelDock — Support &amp; Compatibility</h1>
+    <p>30-second hardware test, printer troubleshooting, and Pro help</p>
+  </div>
+</header>
+<nav aria-label="LabelDock pages">
+  <a href="./">Overview</a>
+  <a href="support.html" aria-current="page">Support &amp; Compatibility</a>
+  <a href="privacy.html">Privacy Policy</a>
+</nav>
+<main>
+<div class="lede">
+  <p><strong>Start with the free 30-second diagnostic Test Label.</strong> Open the <strong>Printers</strong> tab, add or pick your thermal printer, and tap <strong>Print Test Label</strong>.</p>
+  <p>It prints your selected protocol, paper size, DPI, a black/white polarity reference strip, darkness bars, and a scannable <code>LABELDOCK-OK</code> Code-128 barcode — with no account and no paywall.</p>
+</div>
+
+<h2 id="troubleshooting">Printer setup &amp; troubleshooting</h2>
+
+<h3 class="q" id="polarity">My label printed inverted (white text on a solid black background)</h3>
+<p>Some TSPL2 and ZPL thermal clones use opposite raster bit polarity compared to standard TSC/Zebra firmware. Open <strong>Printers › Edit printer</strong>, turn on <strong>Invert bit polarity (clone firmware)</strong>, save, and tap <strong>Print Test Label</strong> to verify crisp black bars on white paper.</p>
+
+<h3 class="q" id="usb">USB OTG printer is not detected</h3>
+<p>LabelDock v1.0 supports native <strong>USB Printer Class (<code>0x07</code>)</strong> devices with a bulk-OUT endpoint over a USB OTG cable or adapter (standard on Rollo, Munbyn, Jadens, Zebra, and most 4×6 desktop printers). Make sure OTG is enabled in Android settings if your phone has a manual OTG toggle, and accept the Android USB permission prompt.</p>
+<p><strong>Note on USB-to-serial bridge adapters:</strong> Low-cost receipt printers that expose a USB-to-serial chip (<code>CH340</code>, <code>CP210x</code>, <code>FTDI</code>, <code>PL2303</code>, or <code>CDC-ACM</code>) instead of native USB Printer Class are not supported over USB in v1.0. If your printer also has Bluetooth, connect it over Bluetooth Classic or BLE instead.</p>
+
+<h3 class="q" id="bluetooth">Bluetooth Classic vs Bluetooth LE (BLE) setup</h3>
+<ul>
+  <li><strong>Bluetooth Classic (RFCOMM/SPP):</strong> pair the printer in Android <strong>Settings › Bluetooth</strong> first (common factory PINs are <code>0000</code> or <code>1234</code>), then open LabelDock <strong>Printers › Paired Bluetooth</strong> and select the device.</li>
+  <li><strong>Bluetooth LE (GATT):</strong> do not force-pair in system Bluetooth settings if your printer uses BLE GATT; open <strong>Printers › Scan BLE</strong> directly inside LabelDock and select the printer.</li>
+  <li><strong>Multi-label batches:</strong> keep LabelDock open on screen while a batch is printing. If you switch apps or lock the screen mid-batch, LabelDock pauses cleanly after the current label finishes so resuming never duplicates or half-prints a label.</li>
+</ul>
+
+<h3 class="q" id="escpos">58 mm &amp; 80 mm ESC/POS receipt printers</h3>
+<p>Choose <strong>ESC/POS</strong> as the protocol and pick <strong>58 mm receipt</strong> (384 dots) or <strong>80 mm receipt</strong> (576 dots) in the printer profile. Turn <strong>Auto-cut receipt</strong> on if your printer has a built-in cutter, or off for manual tear-bar models. Use <strong>Barcode Sharp</strong> for receipts and barcodes, and <strong>Photo Dither</strong> for logos or photos.</p>
+
+<h3 class="q" id="unsupported">Why isn't my Niimbot, Marklife, or Phomemo D30 mini printer listed?</h3>
+<p>LabelDock v1.0 focuses strictly on standard, documented thermal protocols (TSPL/TSPL2, ZPL II, CPCL, and ESC/POS). Proprietary RFID/DRM mini sticker printers (such as Niimbot, Marklife, and Phomemo D30/M02) are not supported in v1.0.</p>
+
+<h2 id="csv">CSV batch format (comma &amp; semicolon)</h2>
+<p>LabelDock Pro imports local UTF-8 <code>.csv</code> files (with or without UTF-8 BOM) and automatically detects comma (<code>,</code>) or semicolon (<code>;</code>) delimiters exported by European and Nordic Excel. Recognised column headers (case-insensitive) are:</p>
+<ul>
+  <li><code>title</code> (or <code>name</code>, <code>product</code>, <code>tittel</code>, <code>navn</code>)</li>
+  <li><code>subtitle</code> (or <code>sku</code>, <code>undertittel</code>, <code>varenummer</code>)</li>
+  <li><code>price</code> (or <code>note</code>, <code>pris</code>, <code>notat</code>)</li>
+  <li><code>barcode</code> (or <code>code</code>, <code>ean</code>, <code>ean13</code>, <code>ean-13</code>, <code>strekkode</code>)</li>
+  <li><code>barcode_type</code> (or <code>type</code>, <code>format</code>): <code>code128</code>, <code>qr</code>, <code>ean13</code>, or <code>none</code></li>
+  <li><code>copies</code> (or <code>qty</code>, <code>quantity</code>, <code>kopier</code>, <code>antall</code>): whole number from <code>1</code> to <code>99</code> per row (defaults to <code>1</code> if blank; rows with <code>0</code>, negative, <code>&gt; 99</code>, or non-numeric copy counts are skipped with a row error)</li>
+</ul>
+<pre><code>title;subtitle;price;barcode;barcode_type;copies
+Wool Beanie;SKU-1042;249 kr;SKU1042;code128;3
+Gift Box;SKU-2090;99 kr;7038010000126;ean13;2</code></pre>
+<p>If a row has an unclosed quote, a copy count that is <code>0</code>, negative, greater than <code>99</code>, or non-numeric, or an invalid EAN-13 / Code-128 value, LabelDock skips that row (never wasting a label) and displays its exact line number and reason so you can fix it cleanly.</p>
+
+<h2 id="backups">Portable <code>.labeldock</code> backups</h2>
+<p>Export all saved printer profiles and barcode templates under <strong>Settings › Portable Backups › Export backup</strong> (Pro). Restoring a <code>.labeldock</code> backup is <strong>always free</strong>: tap <strong>Restore backup (Free)</strong> in Settings, or open any <code>.labeldock</code> file directly from Android Files or email.</p>
+
+<h2 id="billing">LabelDock Pro, subscriptions &amp; Lifetime</h2>
+<h3 class="q" id="restore">Restoring Pro on a new Android device</h3>
+<p>Sign in with the same Google Account on Google Play and tap <strong>Restore Purchases</strong> on the LabelDock Pro screen. Once verified, LabelDock caches your Pro status locally so it keeps working offline.</p>
+
+<h3 class="q" id="cancel">Cancelling a subscription or upgrading to Lifetime</h3>
+<p>Manage or cancel Monthly and Yearly subscriptions anytime in <a href="https://play.google.com/store/account/subscriptions" rel="noreferrer">Google Play Subscriptions</a> (Google Play Store › profile picture › Payments &amp; subscriptions › Subscriptions). If you buy the one-time <strong>Lifetime</strong> unlock while a subscription is still active, remember to cancel the renewing subscription in Google Play — LabelDock shows a reminder banner in Settings until it is cancelled.</p>
+
+<h3 class="q" id="refund">Requesting a refund</h3>
+<p>Google Play handles all billing and refunds. Open your <a href="https://play.google.com/store/account/orderhistory" rel="noreferrer">Google Play order history</a> or see <a href="https://support.google.com/googleplay/answer/2479637" rel="noreferrer">Google's refund help</a>.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Email <a href="mailto:andreas_nelvik@hotmail.com">andreas_nelvik@hotmail.com</a>. Please include your printer brand and model, connection type (USB OTG, Bluetooth Classic, or BLE), selected protocol, Android version, and what printed on the Test Label. I usually reply within two working days.</p>
+</main>
+<footer>
+  <p>LabelDock for Android · <a href="./">Overview</a> · <a href="privacy.html">Privacy Policy</a><br>
+  Made by Engebretsen Apps, a sole proprietorship in Norway owned by Andreas Nelvik Engebretsen.</p>
+</footer>
+</div>
+</body>
+</html>

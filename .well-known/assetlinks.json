@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.andreasengebretsen.checktrail",
+      "sha256_cert_fingerprints": [
+        "76:4E:02:D5:79:03:EE:C3:29:E0:D1:C8:C9:CA:FB:C6:81:D5:11:44:1B:F0:8F:76:C5:FA:3B:03:04:5D:03:7D"
+      ]
+    }
+  }
+]

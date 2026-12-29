@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LabelDock — Offline 4×6 Thermal Shipping &amp; Receipt Print Studio</title>
+<meta name="description" content="Print 4×6 shipping labels, barcode SKU stickers, and 58 mm / 80 mm receipts straight from Android — 100% offline, with no account and no cloud lock-in.">
+<link rel="canonical" href="https://andreasne89.github.io/labeldock/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LabelDock — Offline 4×6 Thermal Shipping &amp; Receipt Print Studio">
+<meta property="og:description" content="Offline 4×6 thermal shipping label, barcode SKU, and receipt printing over USB OTG, Bluetooth Classic, and BLE. TSPL, ZPL, CPCL, and ESC/POS.">
+<meta property="og:image" content="https://andreasne89.github.io/labeldock/og-overview.png">
+<meta property="og:url" content="https://andreasne89.github.io/labeldock/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --surface: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --rule: #cbd5e1;
+    --link: #175CD3;
+    --brand: #175CD3;
+    --cta-bg: #175CD3;
+    --cta-fg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --surface: #141c2f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --rule: #263248;
+      --link: #60A5FA;
+      --brand: #60A5FA;
+      --cta-bg: #60A5FA;
+      --cta-fg: #0b1120;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    padding: 0 1.25rem 5rem;
+  }
+  .wrap { max-width: 42rem; margin: 0 auto; }
+  header {
+    display: flex; align-items: center; gap: .85rem;
+    padding: 3rem 0 1.75rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 2.25rem;
+  }
+  .mark { flex: 0 0 auto; border-radius: 22%; display: block; }
+  header h1 { font-size: 1.35rem; margin: 0; letter-spacing: -0.01em; }
+  header p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: -1.25rem 0 2rem; font-size: .95rem; }
+  nav a[aria-current="page"] { font-weight: 600; }
+  h2 { font-size: 1.1rem; letter-spacing: -0.005em; margin: 2.35rem 0 .6rem; }
+  ul { padding-left: 1.15rem; }
+  li { margin: .38rem 0; }
+  a { color: var(--link); text-underline-offset: 2px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 2px; }
+  strong { font-weight: 600; }
+  .lede {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--brand);
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+    margin: 0 0 2rem;
+  }
+  .lede p { margin: 0; }
+  .lede p + p { margin-top: .7rem; }
+  .cta {
+    display: inline-block;
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+    text-decoration: none;
+    font-weight: 600;
+    padding: .6rem 1.1rem;
+    border-radius: 8px;
+    margin-top: .4rem;
+  }
+  .cta:focus-visible { border-radius: 8px; }
+  .note {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: .95rem 1.15rem;
+    margin: 1.25rem 0;
+  }
+  .note p { margin: 0; }
+  code {
+    font: .92em ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--surface);
+    padding: .05em .3em;
+    border-radius: 4px;
+  }
+  footer {
+    margin-top: 3.5rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted); font-size: .9rem;
+  }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg class="mark" width="52" height="52" viewBox="0 0 108 108" aria-hidden="true">
+    <rect width="108" height="108" rx="24" fill="#0F172A"/>
+    <path fill="#F8FAFC" d="M32,22h44a4,4 0 0 1 4,4v56a4,4 0 0 1 -4,4h-44a4,4 0 0 1 -4,-4v-56a4,4 0 0 1 4,-4z"/>
+    <path fill="#175CD3" d="M36,30h36v10h-36z"/>
+    <path fill="#334155" d="M36,46h24v4h-24zM36,54h32v4h-32z"/>
+    <path fill="#0F172A" d="M36,64h4v14h-4zM43,64h2v14h-2zM48,64h5v14h-5zM56,64h2v14h-2zM61,64h4v14h-4zM68,64h4v14h-4z"/>
+  </svg>
+  <div>
+    <h1>LabelDock</h1>
+    <p>Offline 4×6 thermal shipping &amp; receipt print studio for Android</p>
+  </div>
+</header>
+<nav aria-label="LabelDock pages">
+  <a href="./" aria-current="page">Overview</a>
+  <a href="support.html">Support &amp; Compatibility</a>
+  <a href="privacy.html">Privacy Policy</a>
+</nav>
+<main>
+<div class="lede">
+  <p><strong>Print 4×6 shipping labels, barcode SKU stickers, and 58 mm / 80 mm receipts straight from your Android phone or tablet</strong> — 100% offline, with zero account login and no cloud lock-in.</p>
+  <p>Built for online sellers (eBay, Etsy, Vinted, Finn.no, Shopify), market stalls, and small warehouses using standard thermal printers over USB OTG, Bluetooth Classic, and Bluetooth LE.</p>
+  <p><a class="cta" href="https://play.google.com/store/apps/details?id=com.andreasengebretsen.labeldock" rel="noreferrer">Get LabelDock on Google Play</a></p>
+</div>
+
+<h2 id="free">Free forever</h2>
+<ul>
+  <li><strong>Share-sheet PDF &amp; image printing:</strong> send any single or multi-page courier PDF or image directly into LabelDock and print any selected page.</li>
+  <li><strong>Manual crop presets &amp; rotation:</strong> Full Page, Top/Bottom/Left/Right Halves, Quarters, and 90° rotation with exact monochrome preview before printing.</li>
+  <li><strong>Barcode Sharp &amp; Photo Dither modes:</strong> barcode-safe crisp thresholding keeps shipping barcodes scannable, plus Floyd-Steinberg dithering for logos and photos, and a darkness slider.</li>
+  <li><strong>30-second diagnostic Test Label:</strong> verify protocol, paper size, DPI, bit polarity, darkness bars, and a scannable Code-128 barcode on your printer before ever upgrading.</li>
+  <li><strong>Barcode &amp; SKU composer:</strong> print single text + Code-128, QR Code, or EAN-13 labels offline.</li>
+  <li><strong>1 saved printer profile + Demo Printer</strong> and always-free <code>.labeldock</code> backup restore.</li>
+</ul>
+
+<h2 id="pro">Optional LabelDock Pro</h2>
+<p>Available as a monthly subscription, a yearly subscription (with a free trial for eligible new subscribers), or a one-time Lifetime purchase via Google Play:</p>
+<ul>
+  <li><strong>1-tap PDF Auto-Crop &amp; Auto-Rotate:</strong> trim A4 and US Letter courier pages straight to 4×6 while keeping barcode quiet zones intact.</li>
+  <li><strong>Multi-page PDF batch printing:</strong> select custom page ranges (such as <code>1,3,5-8</code>), exclude alternating packing slips in one tap with <strong>Odd pages</strong>, or toggle individual pages, with Pause and Cancel controls.</li>
+  <li><strong>Offline CSV batch print:</strong> import local comma (<code>,</code>) or semicolon (<code>;</code>) Excel CSV files and print up to 99 copies per row.</li>
+  <li><strong>Unlimited printer profiles, saved barcode templates &amp; portable <code>.labeldock</code> backup export.</strong></li>
+</ul>
+<p>If a Pro subscription pauses or ends, existing saved profiles and templates stay readable and printable — nothing is locked or deleted.</p>
+
+<h2 id="protocols">Supported protocols &amp; connections</h2>
+<ul>
+  <li><strong>Protocols:</strong> TSPL / TSPL2, ZPL II, CPCL, and ESC/POS at 203 or 300 DPI (4×6 in / 100×150 mm, 100×100 mm, 50×30 mm SKU, 80 mm and 58 mm receipts), with per-profile bit-polarity inversion for clone firmware.</li>
+  <li><strong>Connections:</strong> Native USB Printer Class (OTG), Bluetooth Classic (RFCOMM/SPP), and Bluetooth LE (GATT).</li>
+  <li><strong>Compatible printer families:</strong> standard thermal printers including Munbyn, Rollo, Jadens, Polono, Nelko, Zebra, Xprinter, Rongta, and standard 58 mm / 80 mm ESC/POS receipt printers.</li>
+</ul>
+
+<div class="note">
+  <p><strong>v1.0 hardware exclusions:</strong> LabelDock v1.0 does not support proprietary RFID/DRM mini sticker printers (such as Niimbot, Marklife, or Phomemo D30/M02) or USB-to-serial bridge adapters (CH340, CP210x, FTDI, PL2303, CDC-ACM). Wi-Fi raw TCP printing and cloud sync are not included in v1.0. See <a href="support.html">Support &amp; Compatibility</a> for setup tips.</p>
+</div>
+
+<h2 id="privacy">100% offline &amp; private</h2>
+<p>No account, no ads, no analytics, no server. Your PDFs, barcodes, CSV batches, and printer profiles never leave your device. Available in English and Norwegian Bokmål for Android 8.0 or later, with adaptive layouts for phones, tablets, and foldables. Read the <a href="privacy.html">privacy policy</a>.</p>
+</main>
+<footer>
+  <p>LabelDock for Android · <a href="support.html">Support &amp; Compatibility</a> · <a href="privacy.html">Privacy Policy</a><br>
+  Made by Engebretsen Apps, a sole proprietorship in Norway owned by Andreas Nelvik Engebretsen.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offline Rental Move-In &amp; Move-Out Inspection Checklist App — Wellseen</title>
+<meta name="description" content="Record every room at move-in and move-out with keys, meter readings, dated photos and a two-party signed PDF report. Works offline with no account on Android, iPhone and iPad.">
+<link rel="canonical" href="https://andreasne89.github.io/wellseen/start/move-in/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Offline Rental Move-In &amp; Move-Out Inspection Checklist App — Wellseen">
+<meta property="og:description" content="Room-by-room rental move-in and move-out reports with keys, meters, dated photos and two-party signed PDFs. Offline, no account.">
+<meta property="og:image" content="https://andreasne89.github.io/wellseen/og-overview.png">
+<meta property="og:url" content="https://andreasne89.github.io/wellseen/start/move-in/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --surface: #f5f6f7; --text: #1e2227; --muted: #5c636b; --rule: #dde1e5; --link: #1e2227; --brand: #B8460A; --cta-bg: #B8460A; --cta-fg: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15181b; --surface: #1e2227; --text: #eceef0; --muted: #9ba2aa; --rule: #30363d; --link: #FF8A3D; --brand: #FF8A3D; --cta-bg: #FF8A3D; --cta-fg: #1e2227; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; padding: 0 1.25rem 5rem; }
+  .wrap { max-width: 42rem; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: .85rem; padding: 3rem 0 1.75rem; border-bottom: 1px solid var(--rule); margin-bottom: 2.25rem; }
+  .mark { flex: 0 0 auto; border-radius: 22%; display: block; }
+  header .brand-name { display: inline-block; font-size: 1.35rem; font-weight: 700; line-height: 1.25; margin: 0; color: var(--text); text-decoration: none; }
+  header .brand-name:hover { text-decoration: underline; }
+  header p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: -1.25rem 0 2rem; font-size: .95rem; }
+  h1 { font-size: 1.4rem; line-height: 1.3; letter-spacing: -0.015em; margin: 0 0 1.25rem; }
+  h2 { font-size: 1.1rem; margin: 2.25rem 0 .6rem; }
+  ul { padding-left: 1.15rem; }
+  li { margin: .35rem 0; }
+  a { color: var(--link); text-underline-offset: 2px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 2px; }
+  strong { font-weight: 600; }
+  .lede { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--brand); border-radius: 8px; padding: 1.15rem 1.25rem; margin: 0 0 2rem; }
+  .lede p { margin: 0; }
+  .lede p + p { margin-top: .7rem; }
+  .cta { display: inline-block; background: var(--cta-bg); color: var(--cta-fg); text-decoration: none; font-weight: 600; padding: .6rem 1.1rem; border-radius: 8px; margin-top: .4rem; }
+  .cta:focus-visible { border-radius: 8px; }
+  code { font: .92em ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); padding: .05em .3em; border-radius: 4px; }
+  footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg class="mark" width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true">
+    <defs>
+      <linearGradient id="mark-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#333944"/><stop offset="1" stop-color="#0D1016"/></linearGradient>
+      <linearGradient id="mark-house" gradientUnits="userSpaceOnUse" x1="0" y1="165" x2="0" y2="840"><stop offset="0" stop-color="#FFBC64"/><stop offset="0.5" stop-color="#FF8B32"/><stop offset="1" stop-color="#F7590B"/></linearGradient>
+      <linearGradient id="mark-check" gradientUnits="userSpaceOnUse" x1="0" y1="442" x2="0" y2="835"><stop offset="0" stop-color="#FFD473"/><stop offset="0.5" stop-color="#FFA338"/><stop offset="1" stop-color="#FF6813"/></linearGradient>
+    </defs>
+    <rect width="1024" height="1024" rx="225" fill="url(#mark-bg)"/>
+    <path d="M377 840 H312 C210 840 149 779 149 677 V500 C149 439 164 408 210 369 L408 202 C467 152 541 152 600 202 L751 329 C773.4 347.9 776.3 381.3 757.5 403.7 C738.7 426.1 705.4 429 683 410.2 L532 283.2 C513 267.2 495 267.2 476 283.2 L278 450.2 C259 466.2 255 476 255 500 V677 C255 721 268 734 312 734 H377 C406.3 734 430 757.7 430 787 C430 816.3 406.3 840 377 840 Z" fill="url(#mark-house)"/>
+    <path d="M400.2 645.8 C376 621.6 376 582.4 400.2 558.2 C424.4 534 463.6 534 487.8 558.2 L600 670.4 Q611 681.4 621 669.4 L790.3 464.5 C812.1 438.1 851.2 434.4 877.6 456.3 C904 478.1 907.7 517.2 885.8 543.6 L662.8 812.6 C639.5 840.7 597.1 842.7 571.2 816.8 Z" fill="url(#mark-check)"/>
+  </svg>
+  <div>
+    <a class="brand-name" href="../../">Wellseen</a>
+    <p>Move-in &amp; move-out inspection reports</p>
+  </div>
+</header>
+<nav aria-label="Wellseen pages"><a href="../../">Overview</a><a href="../../support.html">Support</a><a href="../../privacy.html">Privacy Policy</a><a href="../../overtakelsesprotokoll/">Norsk</a></nav>
+<main>
+<h1>Rental Move-In &amp; Move-Out Inspection Checklist</h1>
+<div class="lede">
+  <p><strong>Start a room-by-room Move-In / Move-Out Inspection in Wellseen</strong> with no account, no cloud upload and no internet connection needed.</p>
+  <p>Record keys, electricity and water meter readings, dated photos with markup, and both landlord and tenant signatures in one signed PDF.</p>
+  <p><a class="cta" href="https://play.google.com/store/apps/details?id=com.andreasengebretsen.checktrail" rel="noreferrer">Get Wellseen on Google Play</a></p>
+  <p>Also available on the App Store for iPhone and iPad.</p>
+</div>
+
+<h2>What the 48-item Move-In / Move-Out checklist covers</h2>
+<ul>
+  <li><strong>Handover values:</strong> number of keys, electricity meter reading (kWh), water meter reading (m³), fobs/access cards, and heating or gas meter.</li>
+  <li><strong>Every room:</strong> entrance, living room, kitchen, bathroom, bedroom, safety alarms, storage and cleaning — plus one-tap room duplication when a home has extra bedrooms or bathrooms.</li>
+  <li><strong>Move-out from move-in:</strong> start the move-out inspection directly from the move-in checklist in the exact same item order.</li>
+</ul>
+
+<h2>Clear deposit documentation without accounts or ads</h2>
+<ul>
+  <li>Photos show their capture date and time; library photos are clearly marked as added.</li>
+  <li>Both sides sign on the same phone, or record why the other party did not sign (not present, declined, or agreed in writing).</li>
+  <li>Unlimited inspections, photos, signatures and PDF reports are free. Optional Wellseen Pro adds custom logos, removes the Wellseen footer, adds Before &amp; After comparison, Re-inspect failed items and unlimited custom templates.</li>
+</ul>
+</main>
+<footer>
+  <p>Wellseen for Android, iPhone and iPad · <a href="../../">All checklists</a> · <a href="../../support.html">Support</a> · <a href="../../privacy.html">Privacy Policy</a><br>
+  Made by Engebretsen Apps, a sole proprietorship in Norway owned by Andreas Nelvik Engebretsen.</p>
+</footer>
+</div>
+</body>
+</html>
