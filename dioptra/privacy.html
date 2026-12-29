@@ -117,7 +117,7 @@
   </svg>
   <div>
     <h1>Dioptra — Privacy Policy</h1>
-    <p>Last updated 28 November 2026</p>
+    <p>Last updated 29 December 2026</p>
   </div>
 </header>
 
@@ -149,8 +149,10 @@ through the EEA Agreement and the Norwegian Personal Data Act.</p>
 show you what is inside them. That reading happens entirely on your Mac, and
 what it finds is drawn on your screen. Dioptra also writes some things down on
 your Mac, so they are there next time: the map history, and what you set up
-in the app (automation rules and their run log, workspaces, saved searches
-and more). Every one is listed below, with how to delete it.</p>
+in the app (automation rules and their run log, workspaces, saved searches,
+folder snapshots, templates and more). Every one is listed below under
+<a href="#map-history">Map history</a> and <a href="#keeps">What Dioptra keeps
+on your Mac</a>, with how to delete it.</p>
 <p>Dioptra is sandboxed by macOS and starts with access to nothing. It can only
 read a folder after you have chosen that folder yourself in the standard macOS
 folder picker. macOS records your choice as a security-scoped bookmark, stored in
@@ -162,15 +164,33 @@ of its own accord. It has no server to send them to. Files go only where you
 copy, move or share them.</p>
 
 <h2 id="analysis">Features that analyse your files</h2>
-<p>Two features look at your files more closely than simply listing them:</p>
+<p>Some features look at your files more closely than simply listing them:</p>
 <ul>
   <li><strong>Reclaim Space</strong> finds large, old, and duplicate files so you
   can decide what to delete.</li>
   <li><strong>Organize</strong> suggests folders to group files into, based on
   their names, kinds, and dates.</li>
+  <li><strong>Find Similar Photos</strong> (from version 2.5) compares pictures
+  using Apple&rsquo;s on-device image analysis. What it works out is held in
+  memory for that one search and is not written anywhere.</li>
+  <li><strong>Searching inside files</strong> (from version 2.5): the Contents
+  filter asks this Mac&rsquo;s own Spotlight index which files hold the words
+  you typed, only in the folders you have granted. Dioptra does not build an
+  index of its own. The question and the answers stay on your Mac. If you save
+  the search, the words are saved with it (see below).</li>
+  <li><strong>Describe a Search</strong> (from version 2.5) turns a sentence
+  such as &ldquo;large videos from last summer&rdquo; into filters. Dioptra
+  reads the sentence with its own rules and, where Apple Intelligence is turned
+  on, also hands it to Apple&rsquo;s on-device model, and nowhere else. Without
+  Apple Intelligence it still works, by the rules alone. The sentence is never
+  stored.</li>
+  <li><strong>Git status badges</strong> (from version 2.5) read a
+  repository&rsquo;s own <code>.git</code> files to mark changed files. Git is
+  never run, what is read is held in memory only, and nothing is written.</li>
 </ul>
-<p>Both run entirely on your Mac, using Apple's on-device frameworks. Neither
-sends file names, file contents, or anything else off your device.</p>
+<p>All of them run entirely on your Mac, using Dioptra&rsquo;s own code and
+Apple&rsquo;s on-device frameworks. None sends file names, file contents, or
+anything else off your device.</p>
 
 <h2 id="map-history">Map history</h2>
 <p>From version 1.4, when a Space map of your home folder or of a folder you have
@@ -200,9 +220,12 @@ Forget Map History&hellip; deletes all of it, including anything set aside.</p>
 <h2 id="keeps">What Dioptra keeps on your Mac</h2>
 <p>From version 2.0, Dioptra keeps what you set up in it, so that it is there
 the next time you open the app. Everything below is kept in Dioptra&rsquo;s own
-private container on your Mac. None of it is ever sent anywhere, and none of it
-holds the contents of your files. Some of it holds folder paths and file names,
-which are listed here so that you know.</p>
+private container on your Mac, apart from the widgets&rsquo; figures (see
+<a href="#widgets">Widgets</a> below). None of it is ever sent anywhere. None
+of it holds the contents of your files, with two exceptions that are named
+below: the small starter files of a folder template you saved with them, and
+the temporary previews of files inside an archive. Some of it holds folder
+paths and file names, which are listed here so that you know.</p>
 <ul>
   <li><strong>Folder automations</strong> (Settings &#9656; Automations): each
   rule&rsquo;s name, whether it is on, the folder it watches, its conditions
@@ -214,29 +237,34 @@ which are listed here so that you know.</p>
   entries, when a rule ran or was previewed, which rule, what started it, how
   many items it moved or put in the Trash, the names (relative to the watched
   folder) of up to 100 items it left alone and why, up to 100 error messages,
-  which can name files, and which Undo step the run made. Older entries are
-  replaced by newer ones. <em>To delete:</em> Settings &#9656; Automations
-  &#9656; Clear Run Log&hellip; deletes the whole run log, and deleting a rule
-  deletes that rule&rsquo;s lines from it.</li>
+  which can name files, and which Undo step the run made; when a run is undone,
+  how many items went back, how many did not, and up to 100 reasons, which can
+  name files. Older entries are replaced by newer ones. <em>To delete:</em>
+  Settings &#9656; Automations &#9656; Clear Run Log&hellip; deletes the whole
+  run log, and deleting a rule deletes that rule&rsquo;s lines from it.</li>
   <li><strong>What each rule remembers</strong>, so that it never acts twice on
   one file and does not undo what you put back: for up to 10,000 items per
   rule, the full path an item was taken from, its disk and file numbers (the
-  numbers macOS gives a file, not anything in it), and two dates; and for the
-  items you put back, the same identity and the date. It is forgotten after a
-  time that runs from one hour to 30 days, or at once when you delete the
-  rule.</li>
+  numbers macOS gives a file, not anything in it), and two dates; for an item
+  moved to another disk, also the copy&rsquo;s numbers, kind, size and
+  modification date; and for the items you put back, the same identity and the
+  date. It is forgotten after a time that runs from one hour to 30 days, or at
+  once when you delete the rule.</li>
   <li><strong>Saved workspaces</strong> (Window &#9656; Save Workspace&hellip;):
   a name, the dates it was saved, and for each tab the folders it showed, its
   view and its sort order, and which tab was active. <em>To delete:</em>
   Window &#9656; Manage Workspaces&hellip;</li>
   <li><strong>Saved searches</strong>: a name, the words and filters searched
-  for (sizes, dates, kinds, name patterns), and the folder searched, or that
-  the search covered every location. <em>To delete:</em> choose
-  Delete&hellip; on the search in the sidebar.</li>
+  for (sizes, dates, kinds, name patterns, and from version 2.5 the words of a
+  Contents filter, which are the text searched for inside files), and the
+  folder searched, or that the search covered every location. A sentence typed
+  into Describe a Search is never saved, only the filters it became. <em>To
+  delete:</em> choose Delete&hellip; on the search in the sidebar.</li>
   <li><strong>Folder Compare&rsquo;s saved pairs</strong> (Mirror checks): a
   name, the two folders&rsquo; paths, the options, and the date and counts of
-  the last check. <em>To delete:</em> choose Delete&hellip; on the pair in the
-  sidebar.</li>
+  the last check; from version 2.5 also, if you set it, which folder is made to
+  match the other and whether removals are included. <em>To delete:</em> choose
+  Delete&hellip; on the pair in the sidebar.</li>
   <li><strong>The folder dashboard</strong> on Home: the path of each folder you
   pinned, and when. <em>To delete:</em> Remove from Dashboard on the
   card.</li>
@@ -250,6 +278,57 @@ which are listed here so that you know.</p>
   repeat itself. <em>To delete:</em> changing a setting changes it; the record
   stays while Dioptra is installed (see &ldquo;Everything at once&rdquo;
   below).</li>
+  <li><strong>Folder snapshots</strong> (from version 2.5; File &#9656; Snapshot
+  This Folder): for each snapshot, its name if you gave one, when it was taken,
+  the folder&rsquo;s path, and whether hidden items were included; and for
+  every item inside the folder, at any depth, its name and path within the
+  folder, its kind, size and modification date, where a link points, and for an
+  app or other package how many items it holds. If you asked for contents to be
+  checked, also a SHA-256 checksum of each file. Never the files&rsquo;
+  contents, owners, permissions or tags. At most 200 snapshots and 256 MB; when
+  full, the oldest unnamed ones go first, and a named one goes only when you
+  delete it. <em>To delete:</em> File &#9656; Snapshots&hellip;, one at a time
+  or Delete All Snapshots&hellip;.</li>
+  <li><strong>Your own folder templates</strong> (from version 2.5; File &#9656;
+  Save as Template&hellip;): a name and the folder structure (the names of the
+  folders and files in it) and, only if you turned on Include small starter
+  files, the contents of those files (at most 64 KB each). The built-in
+  templates are part of the app. <em>To delete:</em> File &#9656; Manage
+  Templates&hellip;.</li>
+  <li><strong>Each folder&rsquo;s view</strong> (from version 2.5): for up to
+  500 folders, the folder&rsquo;s path, the disk&rsquo;s identifier and the
+  folder&rsquo;s file number where the disk keeps one, when it was last opened,
+  and its view, sort order, grouping and columns; and the default you chose for
+  all folders. <em>To delete:</em> View &#9656; Reset This Folder&rsquo;s View
+  for one, Settings &#9656; Forget Folder Views&hellip; for all.</li>
+  <li><strong>Small switches and notes</strong> (from version 2.5): whether the
+  Preview Pane is showing and how wide it is, whether Git badges are on, which
+  of your tabs are pinned, and which version&rsquo;s What&rsquo;s New you have
+  seen or closed on Home (two version numbers; no dates, and nothing about what
+  you read or pressed); and from version 2.6, whether the shelf is showing
+  (never what is on it) and whether you keep it. Closed tabs you can reopen are
+  held in memory only.</li>
+  <li><strong>The shelf, if you keep it</strong> (from version 2.6; Settings
+  &#9656; General &#9656; Keep the shelf when Dioptra quits, part of Dioptra
+  Unlock, off unless you turn it on): for each item on the shelf, in its order,
+  its path. An item whose disk is ejected or whose folder is no longer granted
+  keeps the path written before. Only for an item never written while it was in
+  a granted folder does Dioptra ask macOS for a bookmark of it (which records
+  where it is on its disk); macOS mostly refuses one for a file Dioptra was not
+  given, and such an item is then not kept. Never a copy of a file or anything
+  in it. At the next launch only items inside your granted folders are put
+  back; the others stay in the file, not on the shelf, and come back when their
+  disk is connected or their folder is granted again. If Dioptra Unlock lapses,
+  what was kept still opens, and nothing new is added to it. <em>To
+  delete:</em> turn off Keep the shelf when Dioptra quits, which deletes it and
+  its backup; Clear Shelf removes what the shelf shows, everything kept in the
+  file (items not back yet, and entries a newer version of Dioptra wrote that
+  this one cannot read) and its backup.</li>
+  <li><strong>Temporary previews of archive entries</strong> (from version
+  2.5): when you press Space on a file inside a zip or tar, a copy of that one
+  file is written to Dioptra&rsquo;s temporary folder so that Quick Look can
+  show it. These are removed when you quit, or at the next launch if the app
+  did not quit normally.</li>
   <li><strong>Backups beside these files</strong>: a file that cannot be read
   is set aside, once, beside it with &ldquo;.bad&rdquo; on its name rather than
   written over. <em>To delete:</em> see &ldquo;Everything at once&rdquo;
@@ -261,9 +340,48 @@ the tabs that come back when you reopen the app, recently visited folders, and
 the servers you saved with Connect to Server, which are kept without any
 password.</p>
 <p><strong>Everything at once.</strong> Quit Dioptra and delete its container
-folder, <code>~/Library/Containers/App.andreas.Filefy</code>, or delete the app
-and its container together. Either removes all of the above, the map history
-included.</p>
+folder, <code>~/Library/Containers/App.andreas.Filefy</code>, and from version
+2.5 the widgets&rsquo; folder,
+<code>~/Library/Group Containers/L9CL545ZMX.App.andreas.Filefy</code>, or
+delete the app and both together. That removes all of the above, the map
+history included.</p>
+<p>A few things are deliberately kept nowhere. The report of a verified copy is
+held in memory while Dioptra runs and is written only where you save it; from
+version 2.6 so is the report of Verify Checksums&hellip;, held with them. The
+Undo History lists operations from this session and is not kept after you
+quit. From version 2.6, what you put on the shelf is held in memory only, as
+references to where the files are, never copies, and is gone when you quit,
+unless you turn on Keep the shelf when Dioptra quits (above). Converting images,
+PDFs, video or audio writes its working files beside the results and removes
+them when it finishes. From version 2.6, Create Checksum File&hellip;, Save
+Checksums&hellip; and the verified copy&rsquo;s &ldquo;Write a checksum file in
+the destination&rdquo; switch write the list first as a hidden working file,
+<code>.dioptra-checksums-&lt;UUID&gt;</code>, in the folder it is for, which is
+renamed to the checksum file when it is complete, or removed if it is not; one
+left behind by a crash is removed once it is a day old, the next time Dioptra
+writes in that folder a checksum file, a verified copy or move, a converted
+image, video, audio file or PDF, or an archive or what is extracted from one
+(an ordinary copy, move or paste removes nothing).</p>
+
+<h2 id="widgets">Widgets</h2>
+<p>From version 2.5 Dioptra has widgets for the desktop and Notification
+Centre. So that they have something to show, the app writes one small file
+while it runs: when it last checked, your startup disk&rsquo;s name and its
+free and used space, and for each folder on Home&rsquo;s dashboard its path,
+its name, its location and its size. This is the one file Dioptra writes
+outside its own container. It is in Dioptra&rsquo;s own group container on your
+Mac (<code>~/Library/Group Containers/L9CL545ZMX.App.andreas.Filefy</code>), it
+is read only by Dioptra&rsquo;s own widgets, it is replaced each time the app
+writes it, and it never leaves your Mac. Which folder a widget shows is kept by
+macOS with the widget, until you remove the widget.</p>
+
+<h2 id="shortcuts">Shortcuts</h2>
+<p>From version 2.5 Dioptra offers actions to the Shortcuts app. So that
+Shortcuts, Siri and Spotlight can offer &ldquo;Run&rdquo; for a folder
+automation by name, Dioptra hands macOS the names of your rules. macOS keeps
+them on your Mac. When you build a shortcut that makes a folder from a
+template, Shortcuts also asks Dioptra for the names of your templates, and
+keeps the one you picked in that shortcut.</p>
 
 <h2 id="alerts">Alerts</h2>
 <p>From version 2.0, if you turn them on in Settings &#9656; Alerts, Dioptra can
