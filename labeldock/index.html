@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>LabelDock — Offline 4×6 Thermal Shipping &amp; Receipt Print Studio</title>
-<meta name="description" content="Print 4×6 shipping labels, barcode SKU stickers, and 58 mm / 80 mm receipts straight from Android — 100% offline over Android Print, Wi-Fi LAN TCP 9100, USB OTG &amp; USB-to-serial, Bluetooth Classic, and BLE.">
+<meta name="description" content="Print 4×6 shipping labels, vector SKU barcodes with shop logos, and 58 mm / 80 mm receipts straight from Android — 100% offline over Android Print, Wi-Fi LAN TCP 9100, USB OTG &amp; USB-to-serial, Bluetooth Classic, and BLE.">
 <link rel="canonical" href="https://andreasne89.github.io/labeldock/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LabelDock — Offline 4×6 Thermal Shipping &amp; Receipt Print Studio">
-<meta property="og:description" content="Offline 4×6 thermal shipping label, barcode SKU, and receipt printing via Android System Print, local Wi-Fi/Ethernet LAN (TCP 9100), USB OTG &amp; USB-to-serial, Bluetooth Classic, and BLE. TSPL, ZPL, CPCL, and ESC/POS.">
+<meta property="og:description" content="Offline 4×6 thermal shipping label, Label Designer v2 (vector text, shop logos, DataMatrix &amp; PDF417), and receipt printing via Android System Print, local Wi-Fi/Ethernet LAN (TCP 9100), USB OTG &amp; USB-to-serial, Bluetooth Classic, and BLE. TSPL, ZPL, CPCL, and ESC/POS.">
 <meta property="og:image" content="https://andreasne89.github.io/labeldock/og-overview.png">
 <meta property="og:url" content="https://andreasne89.github.io/labeldock/">
 <meta name="twitter:card" content="summary_large_image">
@@ -138,24 +138,26 @@
 
 <h2 id="free">Free forever</h2>
 <ul>
-  <li><strong>Android System Print Service &amp; share-sheet printing:</strong> LabelDock exposes your saved printers directly inside Android's system Print dialog so you can print straight from Chrome, Gmail, eBay, Etsy, Vinted, or Shopify to your selected saved printer profile (with zero background pop-up failures on Android 10–16) — or use Android's Share Sheet when you want interactive manual crop &amp; monochrome preview first, with zero extra permissions.</li>
-  <li><strong>1-tap Printer Model Presets:</strong> built-in profiles for Munbyn, Rollo, Jadens, Polono, Nelko, Zebra, Xprinter, Rongta, and 58 mm / 80 mm receipt printers auto-fill protocol, DPI, and paper size.</li>
+  <li><strong>Android System Print Service &amp; share-sheet printing:</strong> LabelDock exposes your saved printers directly inside Android's system Print dialog so you can print straight from Chrome, Gmail, eBay, Etsy, Vinted, or Shopify to your selected saved printer profile — with per-printer <strong>Android Print Service crop mode</strong> (<code>Auto-Crop</code> vs <code>Full Page</code>) and zero background pop-up failures on Android 10–16 — or use Android's Share Sheet when you want interactive manual crop &amp; monochrome preview first, with zero extra permissions.</li>
+  <li><strong>1-tap Printer Model Presets, Feed &amp; Gap Calibration:</strong> built-in profiles for Munbyn, Rollo, Jadens, Polono, Nelko, Zebra, Xprinter, Rongta, and 58 mm / 80 mm receipt printers auto-fill protocol, DPI, and paper size — plus 1-tap <strong>Feed 1 Label</strong> and <strong>Calibrate Gap Sensor</strong> (<code>TSPL GAPDETECT</code>, <code>ZPL ~JC</code>, <code>CPCL</code>) right in the Printers tab.</li>
   <li><strong>Interactive Free-Crop (<code>Custom</code>), manual crop presets &amp; rotation:</strong> drag custom crop handles directly on the preview for off-center courier PDFs, or use Full Page, Top/Bottom/Left/Right Halves, Quarters, and 90° rotation with exact monochrome preview before printing.</li>
   <li><strong>Barcode Sharp &amp; Photo Dither modes:</strong> barcode-safe crisp thresholding keeps shipping barcodes scannable, plus Floyd-Steinberg dithering for logos and photos, and a darkness slider.</li>
   <li><strong>30-second diagnostic Test Label:</strong> verify protocol, paper size, DPI, bit polarity, darkness bars, and a scannable Code-128 barcode on your printer before ever upgrading.</li>
-  <li><strong>Barcode &amp; SKU composer:</strong> print single text + Code-128, QR Code, EAN-13, UPC-A, or ITF-14 labels offline.</li>
+  <li><strong>Label Designer v2 (vector text, 5 layouts, Shop Logo &amp; 7 barcodes):</strong> crisp vector typography with full multilingual diacritics, 5 layout styles (<code>Standard</code>, <code>Price Tag</code>, <code>SKU Barcode</code>, <code>Return Address</code>, <code>Shelf Bin</code>), monochrome <strong>Shop Logo / Image stamp</strong> on single labels (picked locally via Android's document/photo picker with zero extra permissions), and <strong>Code-128, QR Code, EAN-13, UPC-A, ITF-14, DataMatrix, and PDF417</strong> barcodes offline.</li>
+  <li><strong>1-tap Reprint from Recent Print Jobs:</strong> reprint recent single labels and templates in one tap from <strong>Settings › Recent print jobs</strong> (displays the 10 most recent local print jobs; up to 200 history entries are retained locally on-device).</li>
   <li><strong>1 saved printer profile + Demo Printer</strong> and always-free <code>.labeldock</code> backup restore.</li>
 </ul>
 
 <h2 id="pro">Optional LabelDock Pro</h2>
 <p>Available as a monthly subscription, a yearly subscription (with a free trial for eligible new subscribers), or a one-time Lifetime purchase via Google Play:</p>
 <ul>
+  <li><strong>Saved Courier Workflow Presets:</strong> save named crop, sheet-split, rotation, odd-pages, blank-page skip, and dither presets (such as <code>"Vinted A4"</code>, <code>"Amazon FBA 4-up"</code>, or <code>"DHL Half"</code>) for 1-tap reuse on Share Sheet PDFs.</li>
   <li><strong>1-tap PDF Auto-Crop &amp; Auto-Rotate:</strong> trim A4 and US Letter courier pages straight to 4×6 while keeping barcode quiet zones intact.</li>
   <li><strong>2-up &amp; 4-up Sheet Splitter:</strong> split 2-up or 4-up A4 and US Letter label sheets into sequential 4×6 thermal prints in one tap.</li>
-  <li><strong>Multi-page PDF batch printing:</strong> select custom page ranges (such as <code>1,3,5-8</code>), exclude alternating packing slips in one tap with <strong>Odd pages</strong>, or toggle individual pages, with Pause and Cancel controls.</li>
-  <li><strong>Sequential Counter Batch (<code>SKU-001</code>..<code>SKU-500</code>):</strong> generate numbered label and barcode series without Excel across Code-128, QR, EAN-13, UPC-A, and ITF-14.</li>
-  <li><strong>Offline CSV batch print:</strong> import local comma (<code>,</code>) or semicolon (<code>;</code>) Excel CSV files and print up to 99 copies per row.</li>
-  <li><strong>Unlimited printer profiles, saved barcode templates &amp; portable <code>.labeldock</code> backup export.</strong></li>
+  <li><strong>Multi-page PDF batch printing with Visual Page Thumbnails &amp; Blank-Page Auto-Skip:</strong> inspect visual page thumbnails in the batch page picker, select custom page ranges (such as <code>1,3,5-8</code>), exclude alternating packing slips in one tap with <strong>Odd pages</strong>, and automatically skip blank trailing courier pages with <strong>Blank-Page Auto-Skip</strong>, with Pause and Cancel controls.</li>
+  <li><strong>Sequential Counter Batch (<code>SKU-001</code>..<code>SKU-500</code>):</strong> generate numbered label and barcode series without Excel across Code-128, QR, EAN-13, UPC-A, ITF-14, DataMatrix, and PDF417.</li>
+  <li><strong>Offline CSV batch print:</strong> import local comma (<code>,</code>) or semicolon (<code>;</code>) Excel CSV files (including DataMatrix and PDF417) and print up to 99 copies per row.</li>
+  <li><strong>Unlimited printer profiles, saved Label Designer templates (with layout style &amp; Shop Logo) &amp; portable <code>.labeldock</code> backup export</strong> (including profiles, templates, and saved courier presets).</li>
 </ul>
 <p>If a Pro subscription pauses or ends, existing saved profiles and templates stay readable and printable — nothing is locked or deleted.</p>
 
@@ -173,7 +175,7 @@
 </div>
 
 <h2 id="privacy">100% offline &amp; private</h2>
-<p>No account, no ads, no analytics, no cloud server — Google Play Data Safety is <strong>No data collected · No data shared</strong>. Your PDFs, barcodes, CSV batches, and printer profiles never leave your device or private local network. Available in 5 languages (6 locales: <code>en-US</code>, <code>en-GB</code>, <code>nb</code>, <code>de</code>, <code>fr</code>, <code>es</code>) — English (US &amp; UK), Norwegian Bokmål, German, French, and Spanish — for Android 8.0 or later, with adaptive layouts for phones, tablets, and foldables. Read the <a href="privacy.html">privacy policy</a>.</p>
+<p>No account, no ads, no analytics, no cloud server — Google Play Data Safety is <strong>No data collected · No data shared</strong>. Your PDFs, logos, barcodes, CSV batches, saved courier presets, and printer profiles never leave your device or private local network. Available in 9 languages (10 locales: <code>en-US</code>, <code>en-GB</code>, <code>nb</code>, <code>de</code>, <code>fr</code>, <code>es</code>, <code>it</code>, <code>nl</code>, <code>pl</code>, <code>pt-BR</code>) — English (US &amp; UK), Norwegian Bokmål, German, French, Spanish, Italian, Dutch, Polish, and Brazilian Portuguese — for Android 8.0 or later, with adaptive layouts for phones, tablets, and foldables. Read the <a href="privacy.html">privacy policy</a>.</p>
 </main>
 <footer>
   <p>LabelDock for Android · <a href="support.html">Support &amp; Compatibility</a> · <a href="privacy.html">Privacy Policy</a><br>
