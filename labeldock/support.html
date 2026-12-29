@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Support &amp; Printer Compatibility — LabelDock</title>
-<meta name="description" content="Help with LabelDock: diagnostic Test Label, clone firmware polarity, USB OTG vs Bluetooth setup, ESC/POS receipts, CSV batch format, .labeldock backups, and Google Play purchases.">
+<meta name="description" content="Help with LabelDock: 1-tap Printer Model Presets, Android System Print Service, Wi-Fi/Ethernet LAN TCP 9100, USB OTG &amp; USB-to-serial, Bluetooth, interactive crop, sheet split, sequential batches, UPC-A/ITF-14, and CSV imports.">
 <link rel="canonical" href="https://andreasne89.github.io/labeldock/support.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Support &amp; Printer Compatibility — LabelDock">
-<meta property="og:description" content="Setup and troubleshooting guide for LabelDock: USB OTG, Bluetooth Classic, BLE, TSPL/ZPL/CPCL/ESC-POS, CSV batches, and .labeldock backups.">
+<meta property="og:description" content="Setup and troubleshooting guide for LabelDock: Android Print Service, Wi-Fi/Ethernet LAN TCP 9100, USB OTG &amp; USB-to-serial, Bluetooth, model presets, sheet splitting, sequential batches, and CSV imports.">
 <meta property="og:image" content="https://andreasne89.github.io/labeldock/og-overview.png">
 <meta property="og:url" content="https://andreasne89.github.io/labeldock/support.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -124,12 +124,27 @@
 
 <h2 id="troubleshooting">Printer setup &amp; troubleshooting</h2>
 
+<h3 class="q" id="presets">Quick setup with 1-tap Printer Model Presets</h3>
+<p>When adding a discovered printer, tapping <strong>Printers › Add Wi-Fi / LAN printer</strong>, or editing a saved printer, pick a built-in <strong>Quick model preset</strong> (Munbyn, Rollo, Jadens, Polono, Nelko, Zebra, Xprinter, Rongta, or 58 mm / 80 mm receipt). LabelDock automatically fills the matching protocol, DPI, paper dimensions, and default LAN port or serial baud rate — then tap <strong>Print Test Label</strong> to verify your hardware in 30 seconds.</p>
+
+<h3 class="q" id="print-service">Printing from Chrome, Gmail, eBay, Etsy, Vinted, or Shopify via Android Print</h3>
+<p>LabelDock's Android System Print Service exposes your saved LabelDock printers (plus the offline Demo Printer) directly inside Android's system Print dialog. Open any shipping label, order page, or PDF, tap <strong>Print</strong> in that app's menu, and select your saved LabelDock printer to print directly using that profile's protocol, paper size, DPI, and darkness — with zero extra permissions and zero background pop-up failures on Android 10–16.</p>
+<p>Want to adjust interactive manual crop, rotation, or monochrome preview first? Use Android's <strong>Share</strong> sheet to send the PDF or image straight into LabelDock's Print studio instead.</p>
+<p>If your LabelDock printers do not appear in the system printer picker right away, enable the service once under Android <strong>Settings › Connected devices › Connection preferences › Printing › LabelDock</strong>.</p>
+
+<h3 class="q" id="lan">Wi-Fi &amp; Ethernet LAN raw TCP (port 9100) setup</h3>
+<p>Make sure your Android device and networked thermal printer (such as Rollo Wireless, Munbyn Wi-Fi, or Zebra / Epson Ethernet) are connected to the same local Wi-Fi/LAN subnet. Open <strong>Printers › Scan LAN</strong> to discover printers automatically via local mDNS, or tap <strong>Printers › Add Wi-Fi / LAN printer</strong> to enter the printer's local IP address or <code>.local</code> host manually (for example <code>192.168.1.50</code> or <code>192.168.1.50:9100</code>).</p>
+<p>For privacy, LabelDock strictly permits private local-network addresses (<code>10.x</code>, <code>172.16–31.x</code>, <code>192.168.x</code>, link-local, or <code>.local</code> hosts resolving to your LAN) and refuses public internet addresses. If a connection times out, verify that raw TCP port <code>9100</code> (JetDirect / AppSocket) is enabled on the printer and that AP/client isolation is turned off on your router.</p>
+
+<h3 class="q" id="usb">USB OTG &amp; USB-to-Serial printer setup</h3>
+<p>LabelDock supports both native USB printers and USB-to-serial adapters over a USB OTG cable or adapter:</p>
+<ul>
+  <li><strong>Native USB Printer Class (<code>0x07</code>):</strong> standard on Rollo, Munbyn, Jadens, Zebra, and most 4×6 desktop printers. Enable OTG in Android settings if your phone has a manual OTG toggle, tap <strong>Printers › Scan USB OTG</strong>, and accept the Android USB permission prompt.</li>
+  <li><strong>USB-to-Serial OTG bridges:</strong> built-in pure-Kotlin support for <code>CH340</code>/<code>CH341</code>, <code>CP210x</code>, <code>FTDI</code>, <code>PL2303</code>, and <code>CDC-ACM</code> receipt and label adapters. Tap <strong>Printers › Scan USB Serial</strong>, add your adapter, and match the printer's baud rate (<code>9600</code>–<code>115200</code>). Most 58 mm / 80 mm receipt printers use <code>9600</code> or <code>115200</code>; if garbled characters print, switch between <code>9600</code> and <code>115200</code> and re-run <strong>Print Test Label</strong>.</li>
+</ul>
+
 <h3 class="q" id="polarity">My label printed inverted (white text on a solid black background)</h3>
 <p>Some TSPL2 and ZPL thermal clones use opposite raster bit polarity compared to standard TSC/Zebra firmware. Open <strong>Printers › Edit printer</strong>, turn on <strong>Invert bit polarity (clone firmware)</strong>, save, and tap <strong>Print Test Label</strong> to verify crisp black bars on white paper.</p>
-
-<h3 class="q" id="usb">USB OTG printer is not detected</h3>
-<p>LabelDock v1.0 supports native <strong>USB Printer Class (<code>0x07</code>)</strong> devices with a bulk-OUT endpoint over a USB OTG cable or adapter (standard on Rollo, Munbyn, Jadens, Zebra, and most 4×6 desktop printers). Make sure OTG is enabled in Android settings if your phone has a manual OTG toggle, and accept the Android USB permission prompt.</p>
-<p><strong>Note on USB-to-serial bridge adapters:</strong> Low-cost receipt printers that expose a USB-to-serial chip (<code>CH340</code>, <code>CP210x</code>, <code>FTDI</code>, <code>PL2303</code>, or <code>CDC-ACM</code>) instead of native USB Printer Class are not supported over USB in v1.0. If your printer also has Bluetooth, connect it over Bluetooth Classic or BLE instead.</p>
 
 <h3 class="q" id="bluetooth">Bluetooth Classic vs Bluetooth LE (BLE) setup</h3>
 <ul>
@@ -139,10 +154,22 @@
 </ul>
 
 <h3 class="q" id="escpos">58 mm &amp; 80 mm ESC/POS receipt printers</h3>
-<p>Choose <strong>ESC/POS</strong> as the protocol and pick <strong>58 mm receipt</strong> (384 dots) or <strong>80 mm receipt</strong> (576 dots) in the printer profile. Turn <strong>Auto-cut receipt</strong> on if your printer has a built-in cutter, or off for manual tear-bar models. Use <strong>Barcode Sharp</strong> for receipts and barcodes, and <strong>Photo Dither</strong> for logos or photos.</p>
+<p>Choose <strong>ESC/POS</strong> as the protocol (or pick the 58 mm / 80 mm receipt preset) and select <strong>58 mm receipt</strong> (384 dots) or <strong>80 mm receipt</strong> (576 dots) in the printer profile. Turn <strong>Auto-cut receipt</strong> on if your printer has a built-in cutter, or off for manual tear-bar models. Use <strong>Barcode Sharp</strong> for receipts and barcodes, and <strong>Photo Dither</strong> for logos or photos.</p>
 
 <h3 class="q" id="unsupported">Why isn't my Niimbot, Marklife, or Phomemo D30 mini printer listed?</h3>
-<p>LabelDock v1.0 focuses strictly on standard, documented thermal protocols (TSPL/TSPL2, ZPL II, CPCL, and ESC/POS). Proprietary RFID/DRM mini sticker printers (such as Niimbot, Marklife, and Phomemo D30/M02) are not supported in v1.0.</p>
+<p>LabelDock focuses strictly on standard, documented thermal protocols (TSPL/TSPL2, ZPL II, CPCL, and ESC/POS). Proprietary RFID/DRM mini sticker printers (such as Niimbot, Marklife, and Phomemo D30/M02) remain unsupported.</p>
+
+<h2 id="cropping-and-barcodes">Cropping, sheet splitting &amp; sequential barcodes</h2>
+
+<h3 class="q" id="free-crop">Interactive Free-Crop (<code>Custom</code>) for off-center courier PDFs (Free)</h3>
+<p>When a shipping label sits slightly off-center on an A4 or US Letter page, select the <strong>Custom</strong> crop preset on the Print preview screen (included free forever) and drag the crop handles directly around the label while leaving white quiet zones around the barcode.</p>
+
+<h3 class="q" id="sheet-split">2-up &amp; 4-up Sheet Splitter (Pro)</h3>
+<p>Have an A4 or Letter PDF with 2 or 4 labels per page? Select <strong>2-up Vertical</strong>, <strong>2-up Horizontal</strong>, or <strong>4-up Grid</strong> under <strong>Sheet split</strong> to slice each sheet automatically in reading order (top-left, top-right, bottom-left, bottom-right) into sequential 4×6 thermal prints in one tap.</p>
+
+<h3 class="q" id="sequential">Sequential counter batch (<code>SKU-001</code>..<code>SKU-500</code>) &amp; UPC-A / ITF-14</h3>
+<p>Need numbered inventory, shelf, or carton labels without preparing a spreadsheet? Open <strong>Labels › Sequential counter batch</strong> (Pro), enter a prefix (such as <code>SKU-</code>), starting number, zero-padding width, and count (up to <code>500</code> unique numbers per batch and up to <code>99</code> copies each, capped at <code>2,000</code> total labels per batch: <code>count × copies ≤ 2,000</code>), then pick a barcode type.</p>
+<p>Alongside <strong>Code-128</strong>, <strong>QR Code</strong>, and <strong>EAN-13</strong>, LabelDock supports <strong>UPC-A</strong> (enter 11 digits to auto-calculate the GS1 check digit, or 12 digits to verify it) and <strong>ITF-14</strong> (enter 13 digits to auto-calculate the check digit, or 14 digits to verify it) for both single labels and batches.</p>
 
 <h2 id="csv">CSV batch format (comma &amp; semicolon)</h2>
 <p>LabelDock Pro imports local UTF-8 <code>.csv</code> files (with or without UTF-8 BOM) and automatically detects comma (<code>,</code>) or semicolon (<code>;</code>) delimiters exported by European and Nordic Excel. Recognised column headers (case-insensitive) are:</p>
@@ -150,14 +177,14 @@
   <li><code>title</code> (or <code>name</code>, <code>product</code>, <code>tittel</code>, <code>navn</code>)</li>
   <li><code>subtitle</code> (or <code>sku</code>, <code>undertittel</code>, <code>varenummer</code>)</li>
   <li><code>price</code> (or <code>note</code>, <code>pris</code>, <code>notat</code>)</li>
-  <li><code>barcode</code> (or <code>code</code>, <code>ean</code>, <code>ean13</code>, <code>ean-13</code>, <code>strekkode</code>)</li>
-  <li><code>barcode_type</code> (or <code>type</code>, <code>format</code>): <code>code128</code>, <code>qr</code>, <code>ean13</code>, or <code>none</code></li>
+  <li><code>barcode</code> (or <code>code</code>, <code>ean</code>, <code>ean13</code>, <code>ean-13</code>, <code>upc</code>, <code>upca</code>, <code>upc-a</code>, <code>itf14</code>, <code>itf-14</code>, <code>strekkode</code>)</li>
+  <li><code>barcode_type</code> (or <code>barcodetype</code>, <code>type</code>, <code>format</code>): <code>code128</code>, <code>qr</code>, <code>ean13</code>, <code>upc_a</code> (aliases: <code>upc</code>, <code>upca</code>, <code>upc-a</code>), <code>itf_14</code> (aliases: <code>itf14</code>, <code>itf-14</code>), or <code>none</code></li>
   <li><code>copies</code> (or <code>qty</code>, <code>quantity</code>, <code>kopier</code>, <code>antall</code>): whole number from <code>1</code> to <code>99</code> per row (defaults to <code>1</code> if blank; rows with <code>0</code>, negative, <code>&gt; 99</code>, or non-numeric copy counts are skipped with a row error)</li>
 </ul>
 <pre><code>title;subtitle;price;barcode;barcode_type;copies
 Wool Beanie;SKU-1042;249 kr;SKU1042;code128;3
 Gift Box;SKU-2090;99 kr;7038010000126;ean13;2</code></pre>
-<p>If a row has an unclosed quote, a copy count that is <code>0</code>, negative, greater than <code>99</code>, or non-numeric, or an invalid EAN-13 / Code-128 value, LabelDock skips that row (never wasting a label) and displays its exact line number and reason so you can fix it cleanly.</p>
+<p>If a row has an unclosed quote, a copy count that is <code>0</code>, negative, greater than <code>99</code>, or non-numeric, or an invalid EAN-13 / UPC-A / ITF-14 / Code-128 value, LabelDock skips that row (never wasting a label) and displays its exact line number and reason so you can fix it cleanly.</p>
 
 <h2 id="backups">Portable <code>.labeldock</code> backups</h2>
 <p>Export all saved printer profiles and barcode templates under <strong>Settings › Portable Backups › Export backup</strong> (Pro). Restoring a <code>.labeldock</code> backup is <strong>always free</strong>: tap <strong>Restore backup (Free)</strong> in Settings, or open any <code>.labeldock</code> file directly from Android Files or email.</p>
@@ -173,7 +200,7 @@ Gift Box;SKU-2090;99 kr;7038010000126;ean13;2</code></pre>
 <p>Google Play handles all billing and refunds. Open your <a href="https://play.google.com/store/account/orderhistory" rel="noreferrer">Google Play order history</a> or see <a href="https://support.google.com/googleplay/answer/2479637" rel="noreferrer">Google's refund help</a>.</p>
 
 <h2 id="contact">Contact</h2>
-<p>Email <a href="mailto:andreas_nelvik@hotmail.com">andreas_nelvik@hotmail.com</a>. Please include your printer brand and model, connection type (USB OTG, Bluetooth Classic, or BLE), selected protocol, Android version, and what printed on the Test Label. I usually reply within two working days.</p>
+<p>Email <a href="mailto:andreas_nelvik@hotmail.com">andreas_nelvik@hotmail.com</a>. Please include your printer brand and model, connection type (Wi-Fi/Ethernet LAN TCP 9100, USB OTG, USB-to-Serial + baud rate, Bluetooth Classic, or BLE), selected protocol, Android version, and what printed on the Test Label. I usually reply within two working days.</p>
 </main>
 <footer>
   <p>LabelDock for Android · <a href="./">Overview</a> · <a href="privacy.html">Privacy Policy</a><br>

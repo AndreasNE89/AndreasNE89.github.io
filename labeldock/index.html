@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>LabelDock — Offline 4×6 Thermal Shipping &amp; Receipt Print Studio</title>
-<meta name="description" content="Print 4×6 shipping labels, barcode SKU stickers, and 58 mm / 80 mm receipts straight from Android — 100% offline, with no account and no cloud lock-in.">
+<meta name="description" content="Print 4×6 shipping labels, barcode SKU stickers, and 58 mm / 80 mm receipts straight from Android — 100% offline over Android Print, Wi-Fi LAN TCP 9100, USB OTG &amp; USB-to-serial, Bluetooth Classic, and BLE.">
 <link rel="canonical" href="https://andreasne89.github.io/labeldock/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LabelDock — Offline 4×6 Thermal Shipping &amp; Receipt Print Studio">
-<meta property="og:description" content="Offline 4×6 thermal shipping label, barcode SKU, and receipt printing over USB OTG, Bluetooth Classic, and BLE. TSPL, ZPL, CPCL, and ESC/POS.">
+<meta property="og:description" content="Offline 4×6 thermal shipping label, barcode SKU, and receipt printing via Android System Print, local Wi-Fi/Ethernet LAN (TCP 9100), USB OTG &amp; USB-to-serial, Bluetooth Classic, and BLE. TSPL, ZPL, CPCL, and ESC/POS.">
 <meta property="og:image" content="https://andreasne89.github.io/labeldock/og-overview.png">
 <meta property="og:url" content="https://andreasne89.github.io/labeldock/">
 <meta name="twitter:card" content="summary_large_image">
@@ -132,17 +132,18 @@
 <main>
 <div class="lede">
   <p><strong>Print 4×6 shipping labels, barcode SKU stickers, and 58 mm / 80 mm receipts straight from your Android phone or tablet</strong> — 100% offline, with zero account login and no cloud lock-in.</p>
-  <p>Built for online sellers (eBay, Etsy, Vinted, Finn.no, Shopify), market stalls, and small warehouses using standard thermal printers over USB OTG, Bluetooth Classic, and Bluetooth LE.</p>
+  <p>Built for online sellers (eBay, Etsy, Vinted, Finn.no, Shopify), market stalls, and small warehouses — print directly from Android's built-in Print menu or share sheet to standard thermal printers over local Wi-Fi / Ethernet LAN (TCP <code>9100</code>), USB OTG (native &amp; USB-to-serial), Bluetooth Classic, and Bluetooth LE.</p>
   <p><a class="cta" href="https://play.google.com/store/apps/details?id=com.andreasengebretsen.labeldock" rel="noreferrer">Get LabelDock on Google Play</a></p>
 </div>
 
 <h2 id="free">Free forever</h2>
 <ul>
-  <li><strong>Share-sheet PDF &amp; image printing:</strong> send any single or multi-page courier PDF or image directly into LabelDock and print any selected page.</li>
-  <li><strong>Manual crop presets &amp; rotation:</strong> Full Page, Top/Bottom/Left/Right Halves, Quarters, and 90° rotation with exact monochrome preview before printing.</li>
+  <li><strong>Android System Print Service &amp; share-sheet printing:</strong> LabelDock exposes your saved printers directly inside Android's system Print dialog so you can print straight from Chrome, Gmail, eBay, Etsy, Vinted, or Shopify to your selected saved printer profile (with zero background pop-up failures on Android 10–16) — or use Android's Share Sheet when you want interactive manual crop &amp; monochrome preview first, with zero extra permissions.</li>
+  <li><strong>1-tap Printer Model Presets:</strong> built-in profiles for Munbyn, Rollo, Jadens, Polono, Nelko, Zebra, Xprinter, Rongta, and 58 mm / 80 mm receipt printers auto-fill protocol, DPI, and paper size.</li>
+  <li><strong>Interactive Free-Crop (<code>Custom</code>), manual crop presets &amp; rotation:</strong> drag custom crop handles directly on the preview for off-center courier PDFs, or use Full Page, Top/Bottom/Left/Right Halves, Quarters, and 90° rotation with exact monochrome preview before printing.</li>
   <li><strong>Barcode Sharp &amp; Photo Dither modes:</strong> barcode-safe crisp thresholding keeps shipping barcodes scannable, plus Floyd-Steinberg dithering for logos and photos, and a darkness slider.</li>
   <li><strong>30-second diagnostic Test Label:</strong> verify protocol, paper size, DPI, bit polarity, darkness bars, and a scannable Code-128 barcode on your printer before ever upgrading.</li>
-  <li><strong>Barcode &amp; SKU composer:</strong> print single text + Code-128, QR Code, or EAN-13 labels offline.</li>
+  <li><strong>Barcode &amp; SKU composer:</strong> print single text + Code-128, QR Code, EAN-13, UPC-A, or ITF-14 labels offline.</li>
   <li><strong>1 saved printer profile + Demo Printer</strong> and always-free <code>.labeldock</code> backup restore.</li>
 </ul>
 
@@ -150,7 +151,9 @@
 <p>Available as a monthly subscription, a yearly subscription (with a free trial for eligible new subscribers), or a one-time Lifetime purchase via Google Play:</p>
 <ul>
   <li><strong>1-tap PDF Auto-Crop &amp; Auto-Rotate:</strong> trim A4 and US Letter courier pages straight to 4×6 while keeping barcode quiet zones intact.</li>
+  <li><strong>2-up &amp; 4-up Sheet Splitter:</strong> split 2-up or 4-up A4 and US Letter label sheets into sequential 4×6 thermal prints in one tap.</li>
   <li><strong>Multi-page PDF batch printing:</strong> select custom page ranges (such as <code>1,3,5-8</code>), exclude alternating packing slips in one tap with <strong>Odd pages</strong>, or toggle individual pages, with Pause and Cancel controls.</li>
+  <li><strong>Sequential Counter Batch (<code>SKU-001</code>..<code>SKU-500</code>):</strong> generate numbered label and barcode series without Excel across Code-128, QR, EAN-13, UPC-A, and ITF-14.</li>
   <li><strong>Offline CSV batch print:</strong> import local comma (<code>,</code>) or semicolon (<code>;</code>) Excel CSV files and print up to 99 copies per row.</li>
   <li><strong>Unlimited printer profiles, saved barcode templates &amp; portable <code>.labeldock</code> backup export.</strong></li>
 </ul>
@@ -159,16 +162,18 @@
 <h2 id="protocols">Supported protocols &amp; connections</h2>
 <ul>
   <li><strong>Protocols:</strong> TSPL / TSPL2, ZPL II, CPCL, and ESC/POS at 203 or 300 DPI (4×6 in / 100×150 mm, 100×100 mm, 50×30 mm SKU, 80 mm and 58 mm receipts), with per-profile bit-polarity inversion for clone firmware.</li>
-  <li><strong>Connections:</strong> Native USB Printer Class (OTG), Bluetooth Classic (RFCOMM/SPP), and Bluetooth LE (GATT).</li>
-  <li><strong>Compatible printer families:</strong> standard thermal printers including Munbyn, Rollo, Jadens, Polono, Nelko, Zebra, Xprinter, Rongta, and standard 58 mm / 80 mm ESC/POS receipt printers.</li>
+  <li><strong>Wi-Fi / Ethernet LAN (Raw TCP <code>9100</code>, Local Network Only):</strong> print directly to networked thermal printers (Rollo Wireless, Munbyn Wi-Fi, Zebra/Epson Ethernet) via manual local IP:port or local mDNS discovery. Strictly restricted to private local-network IP addresses (<code>10.x</code>, <code>172.16–31.x</code>, <code>192.168.x</code>, link-local); public internet addresses are refused so your labels never leave your local network.</li>
+  <li><strong>USB OTG (Native Printer Class &amp; USB-to-Serial):</strong> native USB Printer Class (<code>0x07</code>) plus built-in pure-Kotlin support for <code>CH340</code>/<code>CH341</code>, <code>CP210x</code>, <code>FTDI</code>, <code>PL2303</code>, and <code>CDC-ACM</code> USB-to-serial receipt and label adapters (configurable <code>9600</code>–<code>115200</code> baud).</li>
+  <li><strong>Bluetooth Classic (RFCOMM/SPP) &amp; Bluetooth LE (GATT):</strong> direct wireless printing to paired Bluetooth Classic and BLE thermal printers.</li>
+  <li><strong>Compatible printer families:</strong> 1-tap model presets and direct support for Munbyn, Rollo, Jadens, Polono, Nelko, Zebra, Xprinter, Rongta, and standard 58 mm / 80 mm ESC/POS receipt printers.</li>
 </ul>
 
 <div class="note">
-  <p><strong>v1.0 hardware exclusions:</strong> LabelDock v1.0 does not support proprietary RFID/DRM mini sticker printers (such as Niimbot, Marklife, or Phomemo D30/M02) or USB-to-serial bridge adapters (CH340, CP210x, FTDI, PL2303, CDC-ACM). Wi-Fi raw TCP printing and cloud sync are not included in v1.0. See <a href="support.html">Support &amp; Compatibility</a> for setup tips.</p>
+  <p><strong>Hardware exclusions:</strong> LabelDock focuses strictly on standard, documented thermal protocols (TSPL/TSPL2, ZPL II, CPCL, and ESC/POS). Proprietary RFID/DRM mini sticker printers (such as Niimbot, Marklife, or Phomemo D30/M02) and cloud print relays remain unsupported. See <a href="support.html">Support &amp; Compatibility</a> for setup tips.</p>
 </div>
 
 <h2 id="privacy">100% offline &amp; private</h2>
-<p>No account, no ads, no analytics, no server. Your PDFs, barcodes, CSV batches, and printer profiles never leave your device. Available in English and Norwegian Bokmål for Android 8.0 or later, with adaptive layouts for phones, tablets, and foldables. Read the <a href="privacy.html">privacy policy</a>.</p>
+<p>No account, no ads, no analytics, no cloud server — Google Play Data Safety is <strong>No data collected · No data shared</strong>. Your PDFs, barcodes, CSV batches, and printer profiles never leave your device or private local network. Available in 5 languages (6 locales: <code>en-US</code>, <code>en-GB</code>, <code>nb</code>, <code>de</code>, <code>fr</code>, <code>es</code>) — English (US &amp; UK), Norwegian Bokmål, German, French, and Spanish — for Android 8.0 or later, with adaptive layouts for phones, tablets, and foldables. Read the <a href="privacy.html">privacy policy</a>.</p>
 </main>
 <footer>
   <p>LabelDock for Android · <a href="support.html">Support &amp; Compatibility</a> · <a href="privacy.html">Privacy Policy</a><br>
