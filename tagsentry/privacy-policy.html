@@ -13,7 +13,7 @@
   </head>
   <body>
     <h1>TagSentry Privacy Policy</h1>
-    <p class="muted">Last updated: 27 December 2026</p>
+    <p class="muted">Last updated: 30 December 2026</p>
 
     <p>
       TagSentry is a developer QA tool that inspects analytics tags (Google
@@ -59,6 +59,13 @@
       never runs automatically in the background and never leaves your browser.
     </p>
     <p>
+      <strong>Local plaintext PII alerts.</strong> TagSentry scans captured
+      beacon parameters and on-demand <code>dataLayer</code> snapshots strictly
+      inside your browser to alert you if unhashed emails, phone numbers,
+      Luhn-valid payment cards, or Bearer/JWT tokens appear in analytics traffic.
+      Values are redacted before display and nothing ever leaves your browser.
+    </p>
+    <p>
       <strong>Saved captures.</strong> If you choose “Save capture” or “Save
       hits”, the current capture is written to a file on your own computer, in
       a location you pick. TagSentry does not upload it; who you share that
@@ -72,9 +79,18 @@
       event names, measurement IDs, Consent Mode parameters, and other decoded
       query/body fields) is held in your browser's session storage, tied to the tab,
       and discarded when the tab closes or navigates — TagSentry audits one page at a
-      time. Session storage is also cleared when you close the browser. That metadata
-      can include page URLs and other values the site put on the beacon; TagSentry
-      does not upload it.
+      time unless you explicitly enable Multi-Step Journey recording. Session storage
+      is also cleared when you close the browser. That metadata can include page URLs
+      and other values the site put on the beacon; TagSentry does not upload it.
+    </p>
+    <p>
+      <strong>Recorded multi-step journeys (IndexedDB).</strong> When you choose
+      “Record journey” or “Capture step”, sanitized step snapshots (up to 25 steps
+      per journey and 400 beacons per step; newest 20 journeys kept) are stored
+      locally in your browser&rsquo;s IndexedDB (<code>tagsentry-journeys</code>),
+      isolated from <code>chrome.storage.local</code>. Known API secrets are
+      redacted before storage, nothing is uploaded, and you can delete every
+      saved journey at any time via “Erase saved journeys” in Settings.
     </p>
     <p>
       <strong>Exported reports.</strong> When you export a report, a frozen snapshot
@@ -87,9 +103,9 @@
       redacted before a snapshot is stored.
     </p>
     <p>
-      <strong>Settings.</strong> Your white-label report settings (agency name, logo,
-      contact, accent colour) and the cached paid flag are stored in
-      <code>chrome.storage.local</code>.
+      <strong>Settings.</strong> Your white-label brand profile settings (agency
+      name, logo, contact, accent colour, and optional additional profiles) and
+      the cached paid flag are stored in <code>chrome.storage.local</code>.
     </p>
 
     <h2>What it sends</h2>
@@ -121,7 +137,10 @@
 
     <h2>Payments (TagSentry Pro)</h2>
     <p>
-      White-label report branding is an optional one-time purchase. Payments are
+      TagSentry Pro ($29 one-time) is an optional upgrade unlocking white-label
+      multi-brand report profiles, Multi-Step Journey Audit Packs, Before/After
+      Remediation Proof PDFs, offline interactive HTML reports, and structured
+      Jira/Linear/Markdown dev ticket export. Payments are
       handled by <a href="https://extensionpay.com">ExtensionPay</a>
       (which uses <a href="https://stripe.com">Stripe</a> for card processing).
       If you choose to buy Pro, ExtensionPay and Stripe collect your email and
