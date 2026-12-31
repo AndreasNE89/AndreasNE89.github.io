@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Support &amp; Printer Compatibility — LabelDock</title>
-<meta name="description" content="Help with LabelDock: 1-tap Printer Presets, Feed &amp; Gap Calibration, Android Print Service crop mode, Wi-Fi LAN TCP 9100, USB OTG, Bluetooth, Saved Courier Presets, Blank-Page Auto-Skip, Shop Logo stamps, DataMatrix/PDF417, CSV imports, and 1-tap Reprint.">
+<meta name="description" content="Help with LabelDock: 60-second Guided Setup Wizard, Brother QL USB/LAN support, Check status readback, Feed &amp; Gap Calibration, Multi-PDF Share Queue, Dynamic Date/Expiry/Lot tokens, Android Print Service, LAN TCP 9100, USB OTG, Bluetooth, CSV imports, and 1-tap Reprint.">
 <link rel="canonical" href="https://andreasne89.github.io/labeldock/support.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Support &amp; Printer Compatibility — LabelDock">
-<meta property="og:description" content="Setup and troubleshooting guide for LabelDock: Feed &amp; Gap Calibration, Android Print Service crop mode, LAN TCP 9100, USB OTG, Bluetooth, Saved Courier Presets, Blank-Page Auto-Skip, Shop Logo stamps, DataMatrix/PDF417, 1-tap Reprint, and CSV imports.">
+<meta property="og:description" content="Setup and troubleshooting guide for LabelDock: 60-second Guided Setup Wizard, Brother QL raster (USB/LAN), Check status readback, Multi-PDF Share Queue, Dynamic Date/Expiry/Lot tokens, Saved Courier Presets, LAN TCP 9100, USB OTG, Bluetooth, 1-tap Reprint, and CSV imports.">
 <meta property="og:image" content="https://andreasne89.github.io/labeldock/og-overview.png">
 <meta property="og:url" content="https://andreasne89.github.io/labeldock/support.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -108,7 +108,7 @@
   </svg>
   <div>
     <h1>LabelDock — Support &amp; Compatibility</h1>
-    <p>30-second hardware test, printer troubleshooting, and Pro help</p>
+    <p>60-second setup wizard, Brother QL &amp; thermal troubleshooting, and Pro help</p>
   </div>
 </header>
 <nav aria-label="LabelDock pages">
@@ -118,32 +118,45 @@
 </nav>
 <main>
 <div class="lede">
-  <p><strong>Start with the free 30-second diagnostic Test Label.</strong> Open the <strong>Printers</strong> tab, add or pick your thermal printer, and tap <strong>Print Test Label</strong>.</p>
+  <p><strong>Start with the 60-second Guided Printer Setup Wizard or free 30-second diagnostic Test Label.</strong> Pick your printer model, connect over Wi-Fi/LAN, USB OTG, Bluetooth Classic, or Bluetooth LE, and tap <strong>Print Test Label</strong> (or add USB-to-serial adapters via <strong>Printers › Scan USB Serial</strong>).</p>
   <p>It prints your selected protocol, paper size, DPI, a black/white polarity reference strip, darkness bars, and a scannable <code>LABELDOCK-OK</code> Code-128 barcode — with no account and no paywall.</p>
 </div>
 
 <h2 id="troubleshooting">Printer setup &amp; troubleshooting</h2>
 
+<h3 class="q" id="setup-wizard">60-Second Guided Printer Setup Wizard (Free)</h3>
+<p>First time opening LabelDock? The built-in <strong>Guided Printer Setup Wizard</strong> walks you through three quick steps: pick your printer brand/model (auto-filling protocol, DPI, and roll size), connect over Wi-Fi/Ethernet LAN, USB OTG, Bluetooth Classic, or Bluetooth LE (BLE), and print a diagnostic Test Label. Using a USB-to-serial OTG adapter? Add it directly via <strong>Printers › Scan USB Serial</strong>. You can skip the wizard at any time and jump straight to the Demo Printer or manual printer setup.</p>
+
 <h3 class="q" id="presets">Quick setup with 1-tap Printer Model Presets</h3>
-<p>When adding a discovered printer, tapping <strong>Printers › Add Wi-Fi / LAN printer</strong>, or editing a saved printer, pick a built-in <strong>Quick model preset</strong> (Munbyn, Rollo, Jadens, Polono, Nelko, Zebra, Xprinter, Rongta, or 58 mm / 80 mm receipt). LabelDock automatically fills the matching protocol, DPI, paper dimensions, and default LAN port or serial baud rate — then tap <strong>Print Test Label</strong> to verify your hardware in 30 seconds.</p>
+<p>When adding a discovered printer, tapping <strong>Printers › Add Wi-Fi / LAN printer</strong>, or editing a saved printer, pick a built-in <strong>Quick model preset</strong> (Brother QL, Munbyn, Rollo, Jadens, Polono, Nelko, Zebra, Xprinter, Rongta, or 58 mm / 80 mm receipt). LabelDock automatically fills the matching protocol, DPI, paper dimensions, and default LAN port or serial baud rate — then tap <strong>Print Test Label</strong> to verify your hardware in 30 seconds.</p>
+
+<h3 class="q" id="brother-ql">Brother QL thermal label printers (Free)</h3>
+<p>LabelDock includes native <strong>Brother QL raster</strong> support (300 DPI) for <strong><code>QL-700</code>, <code>QL-710W</code>, <code>QL-720NW</code>, <code>QL-800</code>, <code>QL-810W</code>, <code>QL-820NWB</code>, <code>QL-1100</code>, and <code>QL-1110NWB</code></strong> using standard <strong>62 mm</strong> and <strong>102 mm DK rolls</strong> (continuous and die-cut).</p>
+<ul>
+  <li><strong>USB OTG:</strong> connect via a USB-A-to-B cable and USB OTG adapter, tap <strong>Printers › Scan USB OTG</strong>, and choose your Brother QL preset. Make sure the physical <em>Editor Lite</em> LED on QL-700/QL-800 models is <strong>turned OFF</strong> (hold the Editor Lite button for 2 seconds until the green light goes out) so the printer exposes standard USB Printer Class mode instead of a USB flash drive.</li>
+  <li><strong>Wi-Fi / Ethernet LAN (TCP <code>9100</code>):</strong> connect your Brother QL-710W, QL-720NW, QL-810W, QL-820NWB, or QL-1110NWB to the same local Wi-Fi/LAN subnet and add it via <strong>Printers › Scan LAN</strong> or its local IP on port <code>9100</code>. Note: Brother QL raster printing is supported over <strong>USB OTG and Wi-Fi / Ethernet LAN TCP <code>9100</code></strong> (not Bluetooth).</li>
+</ul>
+
+<h3 class="q" id="status-readback">On-demand Printer Status Readback (<code>Check status</code>, Free)</h3>
+<p>Want to verify a printer before running a large shipping batch? Tap <strong>Check status</strong> right inside the <strong>Printers</strong> tab to query your printer on demand for <strong>Ready</strong>, <strong>Paper out</strong>, <strong>Cover open</strong>, or <strong>Paper jam</strong> status. Status readback works across <strong>TSPL, ZPL, CPCL, ESC/POS, and Brother QL</strong> over <strong>Wi-Fi / Ethernet LAN TCP <code>9100</code></strong>, <strong>USB OTG</strong>, and <strong>Bluetooth Classic</strong>. (Bluetooth LE GATT and one-way serial adapters without return-channel reporting may return status unavailable.)</p>
 
 <h3 class="q" id="print-service">Printing from Chrome, Gmail, eBay, Etsy, Vinted, or Shopify via Android Print &amp; per-printer crop mode</h3>
 <p>LabelDock's Android System Print Service exposes your saved LabelDock printers (plus the offline Demo Printer) directly inside Android's system Print dialog. Open any shipping label, order page, or PDF, tap <strong>Print</strong> in that app's menu, and select your saved LabelDock printer to print directly using that profile's protocol, paper size, DPI, and darkness — with zero extra permissions and zero background pop-up failures on Android 10–16.</p>
 <p><strong>Per-printer Print Service crop mode:</strong> open <strong>Printers › Edit printer</strong> to choose how Android Print handles pages for each printer profile: <strong>Auto-Crop</strong> (default — auto-crops A4/Letter pages to 4×6 when Pro is active, or prints Full Page on Free) or <strong>Full Page</strong> (always prints pages as-is without auto-cropping, even with Pro active — ideal when printing pre-sized 4×6 courier PDFs through Android's system Print menu).</p>
-<p>Want to adjust interactive manual crop, apply a Saved Courier Preset, or check monochrome preview first? Use Android's <strong>Share</strong> sheet to send the PDF or image straight into LabelDock's Print studio instead.</p>
+<p>Want to adjust interactive manual crop, apply a Saved Courier Preset, queue multiple PDFs, or check monochrome preview first? Use Android's <strong>Share</strong> sheet to send the PDF or image straight into LabelDock's Print studio instead.</p>
 <p>If your LabelDock printers do not appear in the system printer picker right away, enable the service once under Android <strong>Settings › Connected devices › Connection preferences › Printing › LabelDock</strong>.</p>
 
 <h3 class="q" id="feed-calibrate">1-tap Feed 1 Label &amp; Calibrate Gap Sensor (Free)</h3>
-<p>Labels drifting across perforations or switching roll sizes? Right inside the <strong>Printers</strong> tab (included free forever), tap <strong>Feed 1 Label</strong> to advance one label cleanly, or tap <strong>Calibrate Gap Sensor</strong> to send the native hardware gap-calibration command for your printer's protocol (<code>TSPL GAPDETECT</code>, <code>ZPL ~JC</code>, or <code>CPCL</code> gap-sense + <code>~JC</code>). Gap sensor calibration applies to gap-fed label printers (TSPL, ZPL, CPCL); continuous ESC/POS receipt printers support paper feed advance.</p>
+<p>Labels drifting across perforations or switching roll sizes? Right inside the <strong>Printers</strong> tab (included free forever), tap <strong>Feed 1 Label</strong> to advance one label cleanly, or tap <strong>Calibrate Gap Sensor</strong> to send the native hardware gap-calibration command for your printer's protocol (<code>TSPL GAPDETECT</code>, <code>ZPL ~JC</code>, or <code>CPCL GAP-SENSE</code> / <code>SET-TOF 0</code>). Gap sensor calibration applies to gap-fed label printers (TSPL, ZPL, CPCL); continuous ESC/POS receipt printers support paper feed advance, and Brother QL models auto-detect loaded DK rolls optically.</p>
 
 <h3 class="q" id="lan">Wi-Fi &amp; Ethernet LAN raw TCP (port 9100) setup</h3>
-<p>Make sure your Android device and networked thermal printer (such as Rollo Wireless, Munbyn Wi-Fi, or Zebra / Epson Ethernet) are connected to the same local Wi-Fi/LAN subnet. Open <strong>Printers › Scan LAN</strong> to discover printers automatically via local mDNS, or tap <strong>Printers › Add Wi-Fi / LAN printer</strong> to enter the printer's local IP address or <code>.local</code> host manually (for example <code>192.168.1.50</code> or <code>192.168.1.50:9100</code>).</p>
+<p>Make sure your Android device and networked thermal printer (such as Brother QL-710W/720NW/810W/820NWB/1110NWB, Rollo Wireless, Munbyn Wi-Fi, or Zebra / Epson Ethernet) are connected to the same local Wi-Fi/LAN subnet. Open <strong>Printers › Scan LAN</strong> to discover printers automatically via local mDNS, or tap <strong>Printers › Add Wi-Fi / LAN printer</strong> to enter the printer's local IP address or <code>.local</code> host manually (for example <code>192.168.1.50</code> or <code>192.168.1.50:9100</code>).</p>
 <p>For privacy, LabelDock strictly permits private local-network addresses (<code>10.x</code>, <code>172.16–31.x</code>, <code>192.168.x</code>, link-local, or <code>.local</code> hosts resolving to your LAN) and refuses public internet addresses. If a connection times out, verify that raw TCP port <code>9100</code> (JetDirect / AppSocket) is enabled on the printer and that AP/client isolation is turned off on your router.</p>
 
 <h3 class="q" id="usb">USB OTG &amp; USB-to-Serial printer setup</h3>
 <p>LabelDock supports both native USB printers and USB-to-serial adapters over a USB OTG cable or adapter:</p>
 <ul>
-  <li><strong>Native USB Printer Class (<code>0x07</code>):</strong> standard on Rollo, Munbyn, Jadens, Zebra, and most 4×6 desktop printers. Enable OTG in Android settings if your phone has a manual OTG toggle, tap <strong>Printers › Scan USB OTG</strong>, and accept the Android USB permission prompt.</li>
+  <li><strong>Native USB Printer Class (<code>0x07</code>):</strong> standard on Brother QL (with Editor Lite off), Rollo, Munbyn, Jadens, Zebra, and most 4×6 desktop printers. Enable OTG in Android settings if your phone has a manual OTG toggle, tap <strong>Printers › Scan USB OTG</strong>, and accept the Android USB permission prompt.</li>
   <li><strong>USB-to-Serial OTG bridges:</strong> built-in pure-Kotlin support for <code>CH340</code>/<code>CH341</code>, <code>CP210x</code>, <code>FTDI</code>, <code>PL2303</code>, and <code>CDC-ACM</code> receipt and label adapters. Tap <strong>Printers › Scan USB Serial</strong>, add your adapter, and match the printer's baud rate (<code>9600</code>–<code>115200</code>). Most 58 mm / 80 mm receipt printers use <code>9600</code> or <code>115200</code>; if garbled characters print, switch between <code>9600</code> and <code>115200</code> and re-run <strong>Print Test Label</strong>.</li>
 </ul>
 
@@ -161,15 +174,18 @@
 <p>Choose <strong>ESC/POS</strong> as the protocol (or pick the 58 mm / 80 mm receipt preset) and select <strong>58 mm receipt</strong> (384 dots) or <strong>80 mm receipt</strong> (576 dots) in the printer profile. Turn <strong>Auto-cut receipt</strong> on if your printer has a built-in cutter, or off for manual tear-bar models. Use <strong>Barcode Sharp</strong> for receipts and barcodes, and <strong>Photo Dither</strong> for logos or photos.</p>
 
 <h3 class="q" id="unsupported">Why isn't my Niimbot, Marklife, or Phomemo D30 mini printer listed?</h3>
-<p>LabelDock focuses strictly on standard, documented thermal protocols (TSPL/TSPL2, ZPL II, CPCL, and ESC/POS). Proprietary RFID/DRM mini sticker printers (such as Niimbot, Marklife, and Phomemo D30/M02) remain unsupported.</p>
+<p>LabelDock focuses strictly on standard, documented thermal protocols (TSPL/TSPL2, ZPL II, CPCL, ESC/POS, and Brother QL raster). Proprietary RFID/DRM mini sticker printers (such as Niimbot, Marklife, and Phomemo D30/M02) remain unsupported.</p>
 
-<h2 id="cropping-and-barcodes">Cropping, courier presets, Label Designer v2 &amp; barcodes</h2>
+<h2 id="cropping-and-barcodes">Cropping, courier queues, Label Designer v2 &amp; barcodes</h2>
 
 <h3 class="q" id="free-crop">Interactive Free-Crop (<code>Custom</code>) for off-center courier PDFs (Free)</h3>
 <p>When a shipping label sits slightly off-center on an A4 or US Letter page, select the <strong>Custom</strong> crop preset on the Print preview screen (included free forever) and drag the crop handles directly around the label while leaving white quiet zones around the barcode.</p>
 
+<h3 class="q" id="multi-pdf-queue">Multi-PDF Share Queue (Pro)</h3>
+<p>Packing a stack of individual Vinted, eBay, or Etsy shipping PDFs? Select up to <strong>50 PDFs or images at once</strong> in Android Files, Gmail, or your gallery and share them to LabelDock (or pick multiple files directly inside LabelDock). Review the queue and apply your <strong>Saved Courier Preset</strong>, <strong>Auto-Crop</strong>, and <strong>Blank-Page Auto-Skip</strong> across the entire queue in one tap — with Pause and Cancel controls between labels.</p>
+
 <h3 class="q" id="courier-presets">Saved Courier Workflow Presets (Pro)</h3>
-<p>Ship repeatedly with the same marketplace or carrier layout? Configure your crop (including Custom coordinates), sheet split, 90° rotation, Odd pages toggle, Blank-Page Auto-Skip, and dither mode once, then save it as a named <strong>Courier Workflow Preset</strong> (for example <code>"Vinted A4"</code>, <code>"Amazon FBA 4-up"</code>, or <code>"DHL Half"</code>). Next time you share a courier PDF to LabelDock, apply the full setup in one tap. Presets stay strictly on-device and are included in portable <code>.labeldock</code> backups.</p>
+<p>Ship repeatedly with the same marketplace or carrier layout? Configure your crop (including Custom coordinates), sheet split, 90° rotation, Odd pages toggle, Blank-Page Auto-Skip, and dither mode once, then save it as a named <strong>Courier Workflow Preset</strong> (for example <code>"Vinted A4"</code>, <code>"Amazon FBA 4-up"</code>, or <code>"DHL Half"</code>). Next time you share a single courier PDF or a Multi-PDF Share Queue to LabelDock, apply the full setup in one tap. Presets stay strictly on-device and are included in portable <code>.labeldock</code> backups.</p>
 
 <h3 class="q" id="sheet-split">2-up &amp; 4-up Sheet Splitter (Pro)</h3>
 <p>Have an A4 or Letter PDF with 2 or 4 labels per page? Select <strong>2-up Vertical</strong>, <strong>2-up Horizontal</strong>, or <strong>4-up Grid</strong> under <strong>Sheet split</strong> to slice each sheet automatically in reading order (top-left, top-right, bottom-left, bottom-right) into sequential 4×6 thermal prints in one tap.</p>
@@ -178,9 +194,22 @@
 <p>When printing multi-page courier PDF batches, open the batch page picker to inspect <strong>visual page thumbnails</strong> so you can tell shipping labels from packing slips at a glance, and toggle <strong>Blank-Page Auto-Skip</strong> to automatically detect and skip blank or near-blank trailing pages without wasting thermal labels.</p>
 
 <h3 class="q" id="designer-v2">Label Designer v2: 5 layout styles, Shop Logo stamps &amp; DataMatrix / PDF417</h3>
-<p>LabelDock renders label text using crisp anti-aliasing-free vector typography supporting full multilingual diacritics across all 9 languages. Pick from 5 built-in layout styles — <strong>Standard</strong>, <strong>Price Tag</strong>, <strong>SKU Barcode</strong>, <strong>Return Address</strong>, and <strong>Shelf Bin</strong> — and optionally attach a monochrome <strong>Shop Logo / Image stamp</strong> (included free on single labels; savable inside reusable templates with Pro).</p>
+<p>LabelDock renders label text using crisp anti-aliasing-free vector typography supporting full multilingual diacritics and CJK scripts across all 14 languages (15 locales). Pick from 5 built-in layout styles — <strong>Standard</strong>, <strong>Price Tag</strong>, <strong>SKU Barcode</strong>, <strong>Return Address</strong>, and <strong>Shelf Bin</strong> — or load the 1-tap <strong>Best-Before / Food Label</strong> starter, and optionally attach a monochrome <strong>Shop Logo / Image stamp</strong> (included free on single labels; savable inside reusable templates with Pro).</p>
 <p>Tap to choose a local PNG or JPG via Android's system document/photo picker (zero camera or photo-library permissions required; inputs up to 5 MB). LabelDock flattens transparent backgrounds to white and converts your logo on-device into a crisp 1-bit monochrome stamp (up to <code>240×120</code> px).</p>
 <p>Alongside <strong>Code-128</strong>, <strong>QR Code</strong>, <strong>EAN-13</strong>, <strong>UPC-A</strong> (11 digits to auto-calculate check digit, or 12 digits to verify), and <strong>ITF-14</strong> (13 digits to auto-calculate, or 14 digits to verify), LabelDock supports <strong>DataMatrix</strong> (up to 1,500 UTF-8 bytes) and <strong>PDF417</strong> (up to 1,200 UTF-8 bytes) — free on single labels and supported in Pro sequential and CSV batches.</p>
+
+<h3 class="q" id="dynamic-tokens">Dynamic Date, Expiry &amp; Lot Tokens + Best-Before Starter (Free on single labels; Pro for saved templates &amp; batches)</h3>
+<p>Need daily packed-on dates, food expiry dates, or batch lot codes without editing text by hand every morning? Insert dynamic tokens into any Label Designer field (or tap the 1-tap <strong>Best-Before / Food Label</strong> starter) and LabelDock resolves them live at print time using your device clock:</p>
+<ul>
+  <li><code>{{date}}</code> — ISO date (e.g. <code>2026-12-31</code>)</li>
+  <li><code>{{date_eu}}</code> — European date (e.g. <code>31.12.2026</code>)</li>
+  <li><code>{{date_us}}</code> — US date (e.g. <code>12/31/2026</code>)</li>
+  <li><code>{{time}}</code> — current local time (24-hour <code>HH:mm</code>)</li>
+  <li><code>{{expiry+7d}}</code>, <code>{{expiry+30d}}</code>, <code>{{expiry+3m}}</code> (and custom day/month offsets) — computed best-before / expiry date</li>
+  <li><code>{{lot}}</code> — daily lot code derived from the print date</li>
+  <li><code>{{seq}}</code> — sequence number (resolves automatically across sequential/batch prints on Pro)</li>
+</ul>
+<p>Dynamic tokens and the Best-Before / Food Label starter are <strong>free on single labels</strong>, and work inside saved reusable templates and batch runs with LabelDock Pro.</p>
 
 <h3 class="q" id="sequential">Sequential counter batch (<code>SKU-001</code>..<code>SKU-500</code>) (Pro)</h3>
 <p>Need numbered inventory, shelf, or carton labels without preparing a spreadsheet? Open <strong>Labels › Sequential counter batch</strong> (Pro), enter a prefix (such as <code>SKU-</code>), starting number, zero-padding width, and count (up to <code>500</code> unique numbers per batch and up to <code>99</code> copies each, capped at <code>2,000</code> total labels per batch: <code>count × copies ≤ 2,000</code>), then pick any of the 7 supported barcode types (Code-128, QR Code, EAN-13, UPC-A, ITF-14, DataMatrix, or PDF417).</p>
@@ -205,7 +234,7 @@ Batch Lot;LOT-8841;;LOT-8841-EU;datamatrix;1</code></pre>
 <p>Open <strong>Settings › Recent print jobs</strong> to view your 10 most recent local print jobs (while up to 200 history entries are retained strictly on-device in the local Room database). Recent Label Designer and saved template prints include a 1-tap <strong>Reprint</strong> button so you can run another copy immediately without re-typing text, picking a layout, or re-entering a barcode.</p>
 
 <h2 id="backups">Portable <code>.labeldock</code> backups</h2>
-<p>Export all saved printer profiles, Label Designer templates (including layout style and monochrome Shop Logo), and Saved Courier Workflow Presets under <strong>Settings › Portable Backups › Export backup</strong> (Pro). Restoring a <code>.labeldock</code> backup (v1 or v2 format) is <strong>always free</strong>: tap <strong>Restore backup (Free)</strong> in Settings, or open any <code>.labeldock</code> file directly from Android Files or email.</p>
+<p>Export all saved printer profiles, Label Designer templates (including layout style, dynamic tokens, and monochrome Shop Logo), and Saved Courier Workflow Presets under <strong>Settings › Portable Backups › Export backup</strong> (Pro). Restoring a <code>.labeldock</code> backup (v1 or v2 format) is <strong>always free</strong>: tap <strong>Restore backup (Free)</strong> in Settings, or open any <code>.labeldock</code> file directly from Android Files or email.</p>
 
 <h2 id="billing">LabelDock Pro, subscriptions &amp; Lifetime</h2>
 <h3 class="q" id="restore">Restoring Pro on a new Android device</h3>
@@ -218,7 +247,7 @@ Batch Lot;LOT-8841;;LOT-8841-EU;datamatrix;1</code></pre>
 <p>Google Play handles all billing and refunds. Open your <a href="https://play.google.com/store/account/orderhistory" rel="noreferrer">Google Play order history</a> or see <a href="https://support.google.com/googleplay/answer/2479637" rel="noreferrer">Google's refund help</a>.</p>
 
 <h2 id="contact">Contact</h2>
-<p>Email <a href="mailto:andreas_nelvik@hotmail.com">andreas_nelvik@hotmail.com</a>. Please include your printer brand and model, connection type (Wi-Fi/Ethernet LAN TCP 9100, USB OTG, USB-to-Serial + baud rate, Bluetooth Classic, or BLE), selected protocol, Android version, and what printed on the Test Label. I usually reply within two working days.</p>
+<p>Email <a href="mailto:andreas_nelvik@hotmail.com">andreas_nelvik@hotmail.com</a>. Please include your printer brand and model, connection type (Wi-Fi/Ethernet LAN TCP 9100, USB OTG, USB-to-Serial + baud rate, Bluetooth Classic, or BLE), selected protocol (TSPL, ZPL, CPCL, ESC/POS, or Brother QL), Android version, and what printed on the Test Label. I usually reply within two working days.</p>
 </main>
 <footer>
   <p>LabelDock for Android · <a href="./">Overview</a> · <a href="privacy.html">Privacy Policy</a><br>
