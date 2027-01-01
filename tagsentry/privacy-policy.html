@@ -13,7 +13,7 @@
   </head>
   <body>
     <h1>TagSentry Privacy Policy</h1>
-    <p class="muted">Last updated: 30 December 2026</p>
+    <p class="muted">Last updated: 1 January 2027</p>
 
     <p>
       TagSentry is a developer QA tool that inspects analytics tags (Google
@@ -84,13 +84,17 @@
       and other values the site put on the beacon; TagSentry does not upload it.
     </p>
     <p>
-      <strong>Recorded multi-step journeys (IndexedDB).</strong> When you choose
-      “Record journey” or “Capture step”, sanitized step snapshots (up to 25 steps
-      per journey and 400 beacons per step; newest 20 journeys kept) are stored
-      locally in your browser&rsquo;s IndexedDB (<code>tagsentry-journeys</code>),
-      isolated from <code>chrome.storage.local</code>. Known API secrets are
-      redacted before storage, nothing is uploaded, and you can delete every
-      saved journey at any time via “Erase saved journeys” in Settings.
+      <strong>Recorded multi-step journeys &amp; saved tracking specs (IndexedDB).</strong>
+      When you choose “Record journey” or “Capture step”, sanitized step snapshots
+      (up to 25 steps per journey and 400 beacons per step; newest 20 journeys kept)
+      are stored locally in your browser&rsquo;s IndexedDB
+      (<code>tagsentry-journeys</code>). When you save a custom JSON/CSV tracking
+      spec, it is stored locally in a separate IndexedDB database
+      (<code>tagsentry-specs</code>, up to 20 specs and 200 rules per spec). Both
+      stores are isolated from <code>chrome.storage.local</code>, known API secrets
+      are redacted before storage, nothing is uploaded, and you can delete every
+      saved journey and tracking spec at any time via “Erase saved journeys &amp;
+      specs” in Settings.
     </p>
     <p>
       <strong>Exported reports.</strong> When you export a report, a frozen snapshot
@@ -138,9 +142,11 @@
     <h2>Payments (TagSentry Pro)</h2>
     <p>
       TagSentry Pro ($29 one-time) is an optional upgrade unlocking white-label
-      multi-brand report profiles, Multi-Step Journey Audit Packs, Before/After
-      Remediation Proof PDFs, offline interactive HTML reports, and structured
-      Jira/Linear/Markdown dev ticket export. Payments are
+      multi-brand report profiles, Multi-Step Journey Audit Packs, full
+      Cross-Vendor Consent &amp; CAPI/Revenue Parity, Tracking Spec Validator
+      (unlimited rules &amp; saved specs), Before/After Remediation Proof PDFs,
+      offline interactive HTML reports, and structured Jira/Linear/Markdown dev
+      ticket export. Payments are
       handled by <a href="https://extensionpay.com">ExtensionPay</a>
       (which uses <a href="https://stripe.com">Stripe</a> for card processing).
       If you choose to buy Pro, ExtensionPay and Stripe collect your email and
