@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Munbyn, Rollo, Jadens &amp; Zebra Offline Android Setup — LabelDock</title>
+<meta name="description" content="Connect Munbyn, Rollo, Jadens, Polono, Nelko, and Zebra 4×6 thermal label printers to Android over Wi-Fi LAN, USB OTG, Bluetooth Classic, or BLE without cloud apps.">
+<link rel="canonical" href="https://andreasne89.github.io/labeldock/munbyn-rollo-zebra-android.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --surface: #f1f5f9; --text: #0f172a; --muted: #475569; --rule: #cbd5e1; --link: #175CD3; --cta-bg: #175CD3; --cta-fg: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b1120; --surface: #141c2f; --text: #f1f5f9; --muted: #94a3b8; --rule: #263248; --link: #60A5FA; --cta-bg: #60A5FA; --cta-fg: #0b1120; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; padding: 0 1.25rem 4.5rem; }
+  .wrap { max-width: 42rem; margin: 0 auto; }
+  header { padding: 2.5rem 0 1.4rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
+  header h1 { font-size: 1.4rem; margin: 0 0 .35rem; line-height: 1.25; }
+  header p { margin: 0; color: var(--muted); font-size: .95rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: 0 0 1.75rem; font-size: .95rem; }
+  h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin: .38rem 0; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  code { font: .9em ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); padding: .08em .32em; border-radius: 4px; }
+  .box { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--link); border-radius: 8px; padding: 1rem 1.15rem; margin: 1.25rem 0; }
+  .cta { display: inline-block; background: var(--cta-bg); color: var(--cta-fg); font-weight: 600; text-decoration: none; padding: .6rem 1.1rem; border-radius: 8px; margin-top: .5rem; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Offline Android Setup for Munbyn, Rollo, Jadens, Polono, Nelko &amp; Zebra Printers</h1>
+  <p>Skip vendor cloud accounts and print 4×6 shipping labels over TSPL, ZPL II, CPCL, or ESC/POS straight from Android.</p>
+</header>
+<nav aria-label="LabelDock guides">
+  <a href="./">Overview</a>
+  <a href="vinted-ebay-4x6-android.html">Vinted &amp; eBay 4×6</a>
+  <a href="brother-ql-android.html">Brother QL Guide</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy</a>
+</nav>
+<main>
+  <div class="box">
+    <p><strong>Standard protocols, zero lock-in:</strong> Most desktop 4×6 shipping printers speak standard TSPL/TSPL2 (Munbyn, Rollo, Jadens, Polono, Nelko, Xprinter, Rongta) or ZPL II / CPCL (Zebra). LabelDock talks directly to the printer over private LAN, USB OTG, Bluetooth Classic, or BLE — with Google Play Data Safety set to <strong>No data collected</strong>.</p>
+    <p><a class="cta" href="https://play.google.com/store/apps/details?id=com.andreasengebretsen.labeldock&amp;referrer=utm_source%3Dseo%26utm_medium%3Dguide%26utm_campaign%3Dmunbyn_rollo_zebra" rel="noreferrer">Get LabelDock on Google Play</a></p>
+  </div>
+
+  <h2>Quick protocol &amp; transport cheatsheet</h2>
+  <ul>
+    <li><strong>Munbyn (ITPP941 / RW402B / RW403B), Jadens, Polono, Nelko, Xprinter, Rongta:</strong> Pick the built-in <strong>TSPL / TSPL2</strong> 4×6 preset (203 DPI; choose 300 DPI for 300-DPI models). Connect via USB OTG, Bluetooth Classic, BLE, or LAN TCP <code>9100</code>.</li>
+    <li><strong>Rollo (USB &amp; Wireless):</strong> Use the <strong>TSPL</strong> 4×6 preset over USB OTG or local Wi-Fi LAN TCP <code>9100</code>.</li>
+    <li><strong>Zebra (GK420d, GX420d, ZD220, ZD421, ZP450):</strong> Use the <strong>ZPL II</strong> preset (or <strong>CPCL</strong> for legacy mobile Zebra units) over Ethernet/Wi-Fi LAN, USB OTG, or Bluetooth Classic.</li>
+    <li><strong>58 mm &amp; 80 mm receipt printers:</strong> Pick <strong>ESC/POS</strong> over USB OTG (native or CH340/CP210x/FTDI/PL2303/CDC-ACM serial), LAN TCP <code>9100</code>, or Bluetooth.</li>
+  </ul>
+
+  <h2>Fast troubleshooting (Free built-in tools)</h2>
+  <ol>
+    <li><strong>Labels drifting across the tear gap?</strong> Tap <strong>Calibrate Gap Sensor</strong> (<code>TSPL GAPDETECT</code> / <code>ZPL ~JC</code> / <code>CPCL GAP-SENSE</code>) and <strong>Feed 1 Label</strong> inside LabelDock's Printers tab.</li>
+    <li><strong>Black background instead of white?</strong> Toggle <strong>Invert bit polarity</strong> in the printer profile — some TSPL clones flip black/white bitmap bits.</li>
+    <li><strong>Not sure if the printer is ready?</strong> Tap <strong>Check status</strong> for live cover-open, paper-out, or jam readback, then run the 30-second Test Label.</li>
+  </ol>
+
+  <h2>Hardware exclusions</h2>
+  <p>LabelDock only supports open, documented thermal protocols (TSPL, ZPL II, CPCL, ESC/POS, Brother QL). Proprietary RFID/DRM mini sticker printers such as <strong>Niimbot</strong>, <strong>Marklife</strong>, and <strong>Phomemo D30/M02</strong> are not supported.</p>
+</main>
+<footer>
+  <p><a href="./">LabelDock Overview</a> · <a href="support.html">Support &amp; Compatibility</a> · <a href="privacy.html">Privacy Policy</a> · <a href="/">All Engebretsen Apps</a></p>
+</footer>
+</div>
+</body>
+</html>

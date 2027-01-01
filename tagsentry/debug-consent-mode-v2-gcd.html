@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to Debug Google Consent Mode v2 gcd Strings in 30 Seconds — TagSentry</title>
+<meta name="description" content="Decode GA4 Consent Mode v2 gcd letters (p, q, r, t, u, v, l, m, n) to catch default-granted EEA consent bugs in 30 seconds with TagSentry's local browser decoder.">
+<link rel="canonical" href="https://andreasne89.github.io/tagsentry/debug-consent-mode-v2-gcd.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --surface: #f4f6f8; --text: #111827; --muted: #4b5563; --rule: #d1d5db; --link: #0f766e; --cta-bg: #0f766e; --cta-fg: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1419; --surface: #182026; --text: #f3f4f6; --muted: #9ca3af; --rule: #2d3748; --link: #5eead4; --cta-bg: #5eead4; --cta-fg: #0f1419; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; padding: 0 1.25rem 4.5rem; }
+  .wrap { max-width: 44rem; margin: 0 auto; }
+  header { padding: 2.5rem 0 1.4rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
+  header h1 { font-size: 1.4rem; margin: 0 0 .35rem; line-height: 1.25; }
+  header p { margin: 0; color: var(--muted); font-size: .95rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: 0 0 1.75rem; font-size: .95rem; }
+  h2 { font-size: 1.12rem; margin: 2rem 0 .5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .94rem; }
+  th, td { border: 1px solid var(--rule); padding: .5rem .65rem; text-align: left; }
+  th { background: var(--surface); }
+  code { font: .9em ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); padding: .08em .32em; border-radius: 4px; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  .box { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--link); border-radius: 8px; padding: 1rem 1.15rem; margin: 1.25rem 0; }
+  .cta { display: inline-block; background: var(--cta-bg); color: var(--cta-fg); font-weight: 600; text-decoration: none; padding: .55rem 1rem; border-radius: 8px; margin: .4rem .5rem 0 0; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>How to Debug Google Consent Mode v2 <code>gcd</code> Strings in 30 Seconds</h1>
+  <p>Why <code>gcs=G111</code> hides EEA compliance bugs — and how to read every <code>gcd</code> transition letter fast.</p>
+</header>
+<nav aria-label="TagSentry guides">
+  <a href="/tagsentry/">Free gcs/gcd Decoder</a>
+  <a href="ga4-ecommerce-decoder.html">GA4 Ecommerce Decoder</a>
+  <a href="ga4-purchase-event-qa-checklist.html">GA4 Purchase QA Checklist</a>
+  <a href="consent-mode-v2-guide.html">Comparison Guide</a>
+</nav>
+<main>
+  <div class="box">
+    <p><strong>Need to check a live hit right now?</strong> Paste any GA4 <code>/g/collect</code> URL or raw <code>gcd</code> token into the free browser-local decoder, or inspect hits live inside Chrome DevTools with TagSentry.</p>
+    <p>
+      <a class="cta" href="/tagsentry/">Open Free gcs/gcd Decoder</a>
+      <a class="cta" href="https://chromewebstore.google.com/detail/okhpllfgdakpjmdmgeejdeljdhfgdknp?utm_source=seo_guide&amp;utm_medium=web&amp;utm_campaign=debug_gcd" rel="noreferrer">Install TagSentry on Chrome</a>
+    </p>
+  </div>
+
+  <h2>What the 4 letters in <code>gcd=13p3p3p3p5</code> mean</h2>
+  <p>Every GA4 Consent Mode v2 <code>gcd</code> token encodes four signals in fixed order: <code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code>. Each letter shows both the <strong>default state</strong> and the <strong>updated state</strong>:</p>
+  <table>
+    <thead>
+      <tr><th>Letter</th><th>Default -> Update</th><th>What it means in QA</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>p</code></td><td>Denied -> No update</td><td>Healthy pre-banner EEA cookieless ping.</td></tr>
+      <tr><td><code>q</code></td><td>Denied -> Denied</td><td>User rejected consent banner cleanly.</td></tr>
+      <tr><td><code>r</code></td><td>Denied -> Granted</td><td>Healthy opt-in after user clicked Accept.</td></tr>
+      <tr><td><code>t</code></td><td>Granted -> No update</td><td><strong>Silent EEA bug:</strong> default fired as granted before consent!</td></tr>
+      <tr><td><code>v</code></td><td>Granted -> Granted</td><td>Default was already granted, then updated granted.</td></tr>
+      <tr><td><code>u</code></td><td>Granted -> Denied</td><td>Fired granted initially, then revoked after banner click.</td></tr>
+      <tr><td><code>l</code> / <code>m</code> / <code>n</code></td><td>No default set</td><td>CMP missed emitting a consent default command before gtag/GTM loaded.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>30-second EEA compliance check</h2>
+  <ol>
+    <li>Open a fresh incognito tab and load the landing page without clicking the cookie banner.</li>
+    <li>Inspect the first <code>/g/collect</code> request: healthy EEA setups show <code>gcs=G100</code> and <code>gcd=13p3p3p3p5</code> (all <code>p</code>). If you see <code>t</code> or <code>l</code>, your CMP default runs too late or defaults to granted.</li>
+    <li>Click <strong>Accept all</strong> and verify the next hit transitions to <code>gcs=G111</code> and <code>gcd=13r3r3r3r5</code> (all <code>r</code>).</li>
+    <li>Repeat in a fresh incognito tab clicking <strong>Reject all</strong> and confirm <code>gcd=13q3q3q3q5</code> (all <code>q</code>) with zero Meta/TikTok marketing pixels firing.</li>
+  </ol>
+</main>
+<footer>
+  <p><a href="/tagsentry/">TagSentry Decoder</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="/">All Engebretsen Apps</a></p>
+</footer>
+</div>
+</body>
+</html>

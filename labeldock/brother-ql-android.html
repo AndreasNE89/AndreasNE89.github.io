@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brother QL-700, QL-800 &amp; QL-1100 Offline Android Printing — LabelDock</title>
+<meta name="description" content="Print 62 mm and 102 mm DK shipping, address, barcode, and food expiry labels to Brother QL-700, QL-800, and QL-1100 printers from Android over USB OTG or local LAN.">
+<link rel="canonical" href="https://andreasne89.github.io/labeldock/brother-ql-android.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --surface: #f1f5f9; --text: #0f172a; --muted: #475569; --rule: #cbd5e1; --link: #175CD3; --cta-bg: #175CD3; --cta-fg: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b1120; --surface: #141c2f; --text: #f1f5f9; --muted: #94a3b8; --rule: #263248; --link: #60A5FA; --cta-bg: #60A5FA; --cta-fg: #0b1120; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; padding: 0 1.25rem 4.5rem; }
+  .wrap { max-width: 42rem; margin: 0 auto; }
+  header { padding: 2.5rem 0 1.4rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
+  header h1 { font-size: 1.4rem; margin: 0 0 .35rem; line-height: 1.25; }
+  header p { margin: 0; color: var(--muted); font-size: .95rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: 0 0 1.75rem; font-size: .95rem; }
+  h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin: .38rem 0; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  code { font: .9em ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); padding: .08em .32em; border-radius: 4px; }
+  .box { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--link); border-radius: 8px; padding: 1rem 1.15rem; margin: 1.25rem 0; }
+  .cta { display: inline-block; background: var(--cta-bg); color: var(--cta-fg); font-weight: 600; text-decoration: none; padding: .6rem 1.1rem; border-radius: 8px; margin-top: .5rem; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Brother QL-700, QL-800 &amp; QL-1100 Offline Printing on Android</h1>
+  <p>Native Brother QL raster printing over USB OTG and local Wi-Fi / Ethernet LAN TCP 9100 — zero cloud login.</p>
+</header>
+<nav aria-label="LabelDock guides">
+  <a href="./">Overview</a>
+  <a href="vinted-ebay-4x6-android.html">Vinted &amp; eBay 4×6</a>
+  <a href="munbyn-rollo-zebra-android.html">Munbyn / Rollo / Zebra</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy</a>
+</nav>
+<main>
+  <div class="box">
+    <p><strong>Supported Brother QL models (Free in LabelDock):</strong> <code>QL-700</code>, <code>QL-710W</code>, <code>QL-720NW</code>, <code>QL-800</code>, <code>QL-810W</code>, <code>QL-820NWB</code>, <code>QL-1100</code>, and <code>QL-1110NWB</code> on 62 mm and 102 mm DK continuous &amp; die-cut rolls at 300 DPI.</p>
+    <p><a class="cta" href="https://play.google.com/store/apps/details?id=com.andreasengebretsen.labeldock&amp;referrer=utm_source%3Dseo%26utm_medium%3Dguide%26utm_campaign%3Dbrother_ql_android" rel="noreferrer">Get LabelDock on Google Play</a></p>
+  </div>
+
+  <h2>How to connect your Brother QL printer</h2>
+  <ol>
+    <li><strong>USB OTG (all models including QL-700, QL-800, QL-1100):</strong> Connect via a USB-C to USB-B (or USB-A OTG) cable. On QL-800 / QL-700 models, make sure <strong>Editor Lite LED is OFF</strong> so the printer operates in standard USB Printer Class mode.</li>
+    <li><strong>Local Wi-Fi / Ethernet LAN (QL-710W, QL-720NW, QL-810W, QL-820NWB, QL-1110NWB):</strong> Pick the Brother QL preset in LabelDock, enter the printer's private local IP (port <code>9100</code>) or use local mDNS discovery. LabelDock blocks public internet IPs so labels never leave your local network.</li>
+    <li><strong>Verify status &amp; roll:</strong> Tap <strong>Check status</strong> in LabelDock to read paper-out, cover-open, or ready status, then print the free Test Label.</li>
+  </ol>
+
+  <h2>Shipping, SKU &amp; food best-before labels on DK rolls</h2>
+  <ul>
+    <li><strong>102 mm wide rolls (QL-1100 / QL-1110NWB):</strong> Print full 4×6 shipping labels straight from Android's Print menu or Share Sheet.</li>
+    <li><strong>62 mm rolls (QL-700 / QL-800 series):</strong> Use Label Designer v2 with 5 layouts, 7 barcode formats (Code-128, QR, EAN-13, UPC-A, ITF-14, DataMatrix, PDF417), monochrome Shop Logo, and dynamic tokens (<code>{{date}}</code>, <code>{{expiry+30d}}</code>, <code>{{lot}}</code>) for cafés, bakeries, and candle/cosmetic shops.</li>
+  </ul>
+
+  <h2>What is not supported</h2>
+  <p>LabelDock prints monochrome Brother QL raster over USB OTG and local LAN TCP <code>9100</code> (two-color red/black DK-2251 mode prints black only). Proprietary RFID/DRM mini sticker printers (Niimbot, Marklife, Phomemo D30/M02) remain unsupported.</p>
+</main>
+<footer>
+  <p><a href="./">LabelDock Overview</a> · <a href="support.html">Support &amp; Compatibility</a> · <a href="privacy.html">Privacy Policy</a> · <a href="/">All Engebretsen Apps</a></p>
+</footer>
+</div>
+</body>
+</html>

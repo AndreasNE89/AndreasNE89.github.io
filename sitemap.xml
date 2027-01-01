@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://andreasne89.github.io/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://andreasne89.github.io/tagsentry/</loc>
@@ -15,6 +15,14 @@
   <url>
     <loc>https://andreasne89.github.io/tagsentry/consent-mode-v2-guide.html</loc>
     <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://andreasne89.github.io/tagsentry/debug-consent-mode-v2-gcd.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://andreasne89.github.io/tagsentry/ga4-purchase-event-qa-checklist.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://andreasne89.github.io/tagsentry/privacy-policy.html</loc>
@@ -55,6 +63,26 @@
   <url>
     <loc>https://andreasne89.github.io/pryglass/</loc>
     <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://andreasne89.github.io/pryglass/support.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://andreasne89.github.io/pryglass/privacy.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://andreasne89.github.io/repbook/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://andreasne89.github.io/repbook/support.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://andreasne89.github.io/repbook/privacy.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://andreasne89.github.io/dioptra/compare.html</loc>
@@ -143,5 +171,17 @@
   <url>
     <loc>https://andreasne89.github.io/labeldock/support.html</loc>
     <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://andreasne89.github.io/labeldock/vinted-ebay-4x6-android.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://andreasne89.github.io/labeldock/brother-ql-android.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://andreasne89.github.io/labeldock/munbyn-rollo-zebra-android.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

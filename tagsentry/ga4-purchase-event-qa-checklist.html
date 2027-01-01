@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GA4 Purchase Event QA Checklist for Agencies &amp; Analysts — TagSentry</title>
+<meta name="description" content="Practical GA4 purchase event QA checklist covering transaction_id deduplication, currency, value math, items array encoding (pr1), and Consent Mode v2 signals.">
+<link rel="canonical" href="https://andreasne89.github.io/tagsentry/ga4-purchase-event-qa-checklist.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --surface: #f4f6f8; --text: #111827; --muted: #4b5563; --rule: #d1d5db; --link: #0f766e; --cta-bg: #0f766e; --cta-fg: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1419; --surface: #182026; --text: #f3f4f6; --muted: #9ca3af; --rule: #2d3748; --link: #5eead4; --cta-bg: #5eead4; --cta-fg: #0f1419; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; padding: 0 1.25rem 4.5rem; }
+  .wrap { max-width: 44rem; margin: 0 auto; }
+  header { padding: 2.5rem 0 1.4rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
+  header h1 { font-size: 1.4rem; margin: 0 0 .35rem; line-height: 1.25; }
+  header p { margin: 0; color: var(--muted); font-size: .95rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: 0 0 1.75rem; font-size: .95rem; }
+  h2 { font-size: 1.12rem; margin: 2rem 0 .5rem; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin: .42rem 0; }
+  code { font: .9em ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); padding: .08em .32em; border-radius: 4px; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  .box { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--link); border-radius: 8px; padding: 1rem 1.15rem; margin: 1.25rem 0; }
+  .cta { display: inline-block; background: var(--cta-bg); color: var(--cta-fg); font-weight: 600; text-decoration: none; padding: .55rem 1rem; border-radius: 8px; margin: .4rem .5rem 0 0; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>GA4 <code>purchase</code> Event QA Checklist for Agencies &amp; Analysts</h1>
+  <p>Catch silent revenue drops, missing <code>pr1</code> items, and duplicate order hits before launch.</p>
+</header>
+<nav aria-label="TagSentry guides">
+  <a href="/tagsentry/">Free gcs/gcd Decoder</a>
+  <a href="ga4-ecommerce-decoder.html">GA4 Ecommerce Decoder</a>
+  <a href="debug-consent-mode-v2-gcd.html">Debug gcd Strings</a>
+  <a href="consent-mode-v2-guide.html">Comparison Guide</a>
+</nav>
+<main>
+  <div class="box">
+    <p><strong>Inspect a live <code>pr1</code>/<code>epn.value</code> hit locally:</strong> Paste your checkout <code>/g/collect</code> request into the free GA4 Ecommerce Decoder, or audit live GA4, Meta Pixel, TikTok, and LinkedIn beacons directly in DevTools with TagSentry (plus 1-click audit PDFs).</p>
+    <p>
+      <a class="cta" href="ga4-ecommerce-decoder.html">Open Free GA4 Ecommerce Decoder</a>
+      <a class="cta" href="https://chromewebstore.google.com/detail/okhpllfgdakpjmdmgeejdeljdhfgdknp?utm_source=seo_guide&amp;utm_medium=web&amp;utm_campaign=ga4_purchase_qa" rel="noreferrer">Install TagSentry on Chrome</a>
+    </p>
+  </div>
+
+  <h2>7 checks on every checkout test order</h2>
+  <ol>
+    <li><strong>Non-empty <code>ep.transaction_id</code>:</strong> Must be a unique string per order (never <code>undefined</code>, empty, or reused) so GA4 deduplicates thank-you page refreshes.</li>
+    <li><strong>Valid ISO 4217 <code>cu</code> currency:</strong> Use a 3-letter code (uppercase canonical: <code>USD</code>, <code>EUR</code>, <code>NOK</code>, <code>GBP</code>). Missing or malformed currency (such as <code>$</code> or <code>USD$</code>) stops GA4 from attributing revenue properly.</li>
+    <li><strong>Numeric <code>epn.value</code> (not string <code>ep.value</code>):</strong> Check that the hit sends <code>epn.value=149.90</code> (numeric), not a formatted string like <code>"149,90 kr"</code> or <code>"$149.90"</code>.</li>
+    <li><strong>Decoded <code>pr1</code>, <code>pr2</code>... item rows:</strong> Every cart item needs <code>id</code> or <code>nm</code>, numeric <code>pr</code> (unit price), and integer <code>qt</code> (quantity). Verify <code>sum(pr × qt)</code> reconciles cleanly with <code>value</code> minus shipping/tax.</li>
+    <li><strong>Single firing on reload:</strong> Refresh the thank-you page once and verify no second <code>en=purchase</code> hit fires (or confirm identical <code>transaction_id</code> if server-side deduplicated).</li>
+    <li><strong>Consent Mode v2 integrity:</strong> Confirm <code>gcd</code> shows expected opt-in (<code>r</code>) or cookieless ping (<code>p</code>/<code>q</code>) alongside <code>dma</code> parameters — check with the <a href="/tagsentry/">free Consent Mode Decoder</a>.</li>
+    <li><strong>Cross-pixel parity:</strong> Confirm Meta Pixel <code>Purchase</code>, TikTok <code>CompletePayment</code>, and Google Ads conversion tags carry matching value, currency, and event deduplication ID.</li>
+  </ol>
+</main>
+<footer>
+  <p><a href="/tagsentry/">TagSentry Decoder</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="/">All Engebretsen Apps</a></p>
+</footer>
+</div>
+</body>
+</html>

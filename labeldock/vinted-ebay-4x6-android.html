@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Print Vinted &amp; eBay A4 Shipping Labels to 4×6 Thermal on Android — LabelDock</title>
+<meta name="description" content="Crop and print Vinted, eBay, and Etsy A4 or US Letter shipping label PDFs to a 4×6 thermal printer straight from Android — 100% offline with zero cloud login.">
+<link rel="canonical" href="https://andreasne89.github.io/labeldock/vinted-ebay-4x6-android.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --surface: #f1f5f9; --text: #0f172a; --muted: #475569; --rule: #cbd5e1; --link: #175CD3; --cta-bg: #175CD3; --cta-fg: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b1120; --surface: #141c2f; --text: #f1f5f9; --muted: #94a3b8; --rule: #263248; --link: #60A5FA; --cta-bg: #60A5FA; --cta-fg: #0b1120; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; padding: 0 1.25rem 4.5rem; }
+  .wrap { max-width: 42rem; margin: 0 auto; }
+  header { padding: 2.5rem 0 1.4rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
+  header h1 { font-size: 1.4rem; margin: 0 0 .35rem; line-height: 1.25; }
+  header p { margin: 0; color: var(--muted); font-size: .95rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: 0 0 1.75rem; font-size: .95rem; }
+  h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin: .38rem 0; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  code { font: .9em ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); padding: .08em .32em; border-radius: 4px; }
+  .box { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--link); border-radius: 8px; padding: 1rem 1.15rem; margin: 1.25rem 0; }
+  .cta { display: inline-block; background: var(--cta-bg); color: var(--cta-fg); font-weight: 600; text-decoration: none; padding: .6rem 1.1rem; border-radius: 8px; margin-top: .5rem; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Print Vinted, eBay &amp; Etsy A4 Shipping Labels to a 4×6 Thermal Printer on Android</h1>
+  <p>Offline step-by-step guide — no vendor cloud account, no blurry barcodes.</p>
+</header>
+<nav aria-label="LabelDock guides">
+  <a href="./">Overview</a>
+  <a href="brother-ql-android.html">Brother QL Guide</a>
+  <a href="munbyn-rollo-zebra-android.html">Munbyn / Rollo / Zebra</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy</a>
+</nav>
+<main>
+  <div class="box">
+    <p><strong>Why courier PDFs look tiny on 4×6 thermal rolls:</strong> Vinted, InPost, Evri, PostNord, and default eBay downloads often place a 4×6 label inside one corner of a full A4 or US Letter page (or bundle packing slips on alternating pages). Printing the uncropped PDF shrinks the barcode until courier scanners reject it.</p>
+    <p><a class="cta" href="https://play.google.com/store/apps/details?id=com.andreasengebretsen.labeldock&amp;referrer=utm_source%3Dseo%26utm_medium%3Dguide%26utm_campaign%3Dvinted_ebay_4x6" rel="noreferrer">Get LabelDock on Google Play</a></p>
+  </div>
+
+  <h2>Step-by-step workflow (100% free for single labels)</h2>
+  <ol>
+    <li><strong>Connect your 4×6 printer once:</strong> Open LabelDock and run the 60-second Guided Setup Wizard over local Wi-Fi/LAN (TCP <code>9100</code>), USB OTG, Bluetooth Classic, or BLE, then print the free diagnostic Test Label to confirm crisp barcode polarity.</li>
+    <li><strong>Share the shipping PDF straight from Vinted, eBay, Gmail, or Chrome:</strong> Tap <strong>Share</strong> and choose <strong>LabelDock</strong> (or print directly from Android's built-in <strong>Print</strong> menu).</li>
+    <li><strong>Crop cleanly to 4×6:</strong> Use interactive <strong>Free-Crop (Custom)</strong> handles or 1-tap Half/Quarter crop + 90° rotation so the label fills the 100×150 mm canvas with barcode quiet zones intact.</li>
+    <li><strong>Keep barcodes scannable:</strong> Leave <strong>Barcode Sharp</strong> monochrome thresholding enabled (instead of photo dithering) and check the exact pixel preview before pressing <strong>Print</strong>.</li>
+  </ol>
+
+  <h2>Packing 10–50 orders at once (Optional LabelDock Pro)</h2>
+  <ul>
+    <li><strong>Saved Courier Workflow Presets:</strong> Save <code>"Vinted A4"</code> or <code>"eBay 4×6"</code> once (crop box, rotation, Blank-Page Auto-Skip, Odd-pages packing-slip filter) for 1-tap reuse.</li>
+    <li><strong>Multi-PDF Share Queue:</strong> Select up to 50 order PDFs at once and apply your saved preset across the whole stack offline.</li>
+    <li><strong>2-up / 4-up Sheet Splitter:</strong> Split multi-label A4/Letter pages into sequential 4×6 prints automatically.</li>
+  </ul>
+
+  <h2>Supported printers &amp; hardware exclusions</h2>
+  <p>Works offline with standard TSPL/TSPL2, ZPL II, CPCL, ESC/POS, and Brother QL printers (Munbyn, Rollo, Jadens, Polono, Nelko, Zebra, Xprinter, Rongta, Brother QL-700/800/1100 series). <strong>Not supported:</strong> proprietary RFID/DRM mini sticker printers such as Niimbot, Marklife, or Phomemo D30/M02.</p>
+</main>
+<footer>
+  <p><a href="./">LabelDock Overview</a> · <a href="support.html">Support &amp; Compatibility</a> · <a href="privacy.html">Privacy Policy</a> · <a href="/">All Engebretsen Apps</a></p>
+</footer>
+</div>
+</body>
+</html>
