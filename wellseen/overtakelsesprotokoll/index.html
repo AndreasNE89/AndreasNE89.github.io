@@ -37,7 +37,9 @@
   .lede { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--brand); border-radius: 8px; padding: 1.15rem 1.25rem; margin: 0 0 2rem; }
   .lede p { margin: 0; }
   .lede p + p { margin-top: .7rem; }
-  .cta { display: inline-block; background: var(--cta-bg); color: var(--cta-fg); text-decoration: none; font-weight: 600; padding: .6rem 1.1rem; border-radius: 8px; margin-top: .4rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .85rem; }
+  .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background: var(--cta-bg); color: var(--cta-fg); text-decoration: none; font-weight: 600; padding: .6rem 1.15rem; border-radius: 8px; }
+  .cta.cta-alt { background: var(--bg); color: var(--text); border: 1.5px solid var(--brand); }
   .cta:focus-visible { border-radius: 8px; }
   code { font: .92em ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); padding: .05em .3em; border-radius: 4px; }
   footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
@@ -68,8 +70,11 @@
 <div class="lede">
   <p><strong>Lag en ryddig overtakelsesprotokoll ved inn- og utflytting rett på mobilen</strong> — helt uten konto, innlogging eller nettilgang.</p>
   <p>Samle nøkler, strøm- og vannmålerstand, daterte bilder med merking og signatur fra både utleier og leietaker i én ferdig PDF-rapport.</p>
-  <p><a class="cta" href="https://play.google.com/store/apps/details?id=com.andreasengebretsen.checktrail" rel="noreferrer">Last ned Wellseen på Google Play</a></p>
-  <p>Også tilgjengelig på App Store for iPhone og iPad. Har du allerede Wellseen på Android, kan du <a href="../start/move-in/">åpne inn- og utflyttingsbefaring direkte i appen</a> (åpner engelsk oversiktsside i nettleser).</p>
+  <div class="cta-row">
+    <a class="cta" href="https://apps.apple.com/app/wellseen/id6785874348?pt=118520853&amp;ct=web_no_wellseen&amp;mt=8" rel="noreferrer">Last ned på App Store (iPhone/iPad)</a>
+    <a class="cta cta-alt" href="https://play.google.com/store/apps/details?id=com.andreasengebretsen.checktrail&amp;referrer=utm_source%3Dweb_no%26utm_medium%3Dlanding%26utm_campaign%3Dovertakelsesprotokoll" rel="noreferrer">Last ned på Google Play (Android)</a>
+  </div>
+  <p>Gratis å bruke for ubegrensede rapporter. Har du allerede Wellseen på Android, kan du <a href="../start/move-in/">åpne inn- og utflyttingsbefaring direkte i appen</a> (åpner engelsk oversiktsside i nettleser).</p>
 </div>
 
 <h2>Laget for utleiere, leietakere og boligkjøpere</h2>

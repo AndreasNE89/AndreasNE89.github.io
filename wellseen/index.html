@@ -74,6 +74,10 @@
   }
   .lede p { margin: 0; }
   .lede p + p { margin-top: .6rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .85rem; }
+  .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background: #FFC81E; color: #1e2227; text-decoration: none; font-weight: 700; padding: .6rem 1.15rem; border-radius: 8px; }
+  .cta.cta-alt { background: var(--bg); color: var(--text); border: 1.5px solid var(--rule); }
+  .cta:focus-visible { border-radius: 8px; }
   code { font: .92em ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); padding: .05em .3em; border-radius: 4px; }
   footer {
     margin-top: 3.5rem; padding-top: 1.5rem;
@@ -107,7 +111,10 @@
 <div class="lede">
   <p><strong>Wellseen turns a walk through a place into a clear, dated PDF report with photos</strong>, so you have a record of what you found and when.</p>
   <p>It is free to download and use, needs no account, and works offline. Everything stays on your iPhone, iPad or Android phone until you share a report.</p>
-  <p>Get it on <a href="https://apps.apple.com/app/id6785874348" rel="noreferrer">the App Store</a> for iPhone and iPad, or on <a href="https://play.google.com/store/apps/details?id=com.andreasengebretsen.checktrail" rel="noreferrer">Google Play</a> for Android.</p>
+  <div class="cta-row">
+    <a class="cta" href="https://apps.apple.com/app/wellseen/id6785874348?pt=118520853&amp;ct=web_en_wellseen&amp;mt=8" rel="noreferrer">Download on the App Store</a>
+    <a class="cta cta-alt" href="https://play.google.com/store/apps/details?id=com.andreasengebretsen.checktrail&amp;referrer=utm_source%3Dweb_en%26utm_medium%3Dlanding%26utm_campaign%3Dwellseen_home" rel="noreferrer">Get it on Google Play</a>
+  </div>
 </div>
 
 <h2 id="who">Who it is for</h2>
