@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <title>Privacy Policy — Wellseen</title>
-<meta name="description" content="Wellseen collects no data. It has no accounts, no analytics and no server; your inspections stay on your device.">
+<meta name="description" content="By default, Wellseen keeps everything on your device. No accounts, no analytics, no tracking; only opt-in shared inspections sync temporarily in the EU.">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -92,19 +92,20 @@
   </svg>
   <div>
     <h1>Wellseen — Privacy Policy</h1>
-    <p>Last updated 12 November 2026</p>
+    <p>Last updated 1 January 2027</p>
   </div>
 </header>
 <nav aria-label="Wellseen pages"><a href="./">About</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav>
 <main>
 <p>This policy covers Wellseen on iPhone and iPad (from the App Store) and on Android phones and tablets (from Google Play). Where the two apps differ, it says so.</p>
 <div class="lede">
-  <p><strong>Wellseen does not collect any data.</strong> It has no accounts, no analytics, no ads, no tracking and no server. Your inspections, photos, notes and templates are stored only on your device. They leave it only when you share a report or export a backup yourself, or when you move to a new phone with your device's own transfer tool (see Moving to a new Android phone).</p>
+  <p><strong>By default, Wellseen keeps everything on your device.</strong> It has no user accounts, no analytics, no ads and no tracking. Unshared inspections, photos, notes and templates are stored only on your device and never touch a server. They leave it only when you share a report or export a <code>.wellseen</code> backup yourself, or when you move to a new phone with your device's own transfer tool (see <a href="#moving-to-a-new-android-phone">Moving to a new Android phone</a>).</p>
+  <p>Only when you explicitly opt in to <strong>Shared inspections</strong> — by tapping Share on an inspection or joining one with an invite link or code — does Wellseen sync that single inspection through a temporary sync service in the EU so invited participants can work on it together (see <a href="#shared-inspections">Shared inspections</a>).</p>
 </div>
 
 
 <h2 id="controller">Who is responsible</h2>
-<p>Wellseen is made by <strong>Engebretsen Apps</strong> (organisation number 938 843 694), a sole proprietorship (enkeltpersonforetak) in Norway owned and run by Andreas Nelvik Engebretsen (“I”, “me”). For the personal data I do receive, which is only what you send me yourself (for example a support email), Engebretsen Apps is the data controller under the EU General Data Protection Regulation (GDPR) as it applies in Norway through the EEA Agreement and the Norwegian Personal Data Act.</p>
+<p>Wellseen is made by <strong>Engebretsen Apps</strong> (organisation number 938 843 694), a sole proprietorship (enkeltpersonforetak) in Norway owned and run by Andreas Nelvik Engebretsen (“I”, “me”). For the personal data I process — what you send me yourself (for example a support email) and, when you opt in, the temporary synced copy of a shared inspection — Engebretsen Apps is the data controller under the EU General Data Protection Regulation (GDPR) as it applies in Norway through the EEA Agreement and the Norwegian Personal Data Act.</p>
 
 <h2 id="stored">What the app stores on your device</h2>
 <p>Wellseen stores what you enter or attach, in the app's private storage on your iPhone, iPad or Android device:</p>
@@ -118,52 +119,75 @@
   <li>Your details for reports: your name, contact details, an optional business name, logo and signature (Settings › Your Details).</li>
   <li>Reminders you set on inspections, and the letters you write from a finished inspection.</li>
   <li>App settings: for example the report options you chose last, the phrases you used recently in notes, and the last known status of Wellseen Pro, so Pro features work at once when the app opens.</li>
+  <li>For inspections you explicitly share or join: sync metadata (such as pending offline edits and participant display names) and a revocable per-device access token stored in your device's secure storage (iOS Keychain or Android Keystore; never included in <code>.wellseen</code> backups).</li>
 </ul>
-<p>None of this is sent to me or to anyone else by the app.</p>
+<p>For unshared inspections, none of this is sent to me or to anyone else by the app. When you share or join an inspection, only that inspection's synced content is sent to the sync service described below.</p>
+
+<h2 id="shared-inspections">Shared inspections</h2>
+<p>Sharing is strictly opt-in, per inspection. Any inspection you do not share stays 100% local and offline on your device and never makes a network request.</p>
+<ul>
+  <li><strong>No user accounts:</strong> You do not create an account, sign in or provide an email address to share or join an inspection. The host starts sharing and gets a private invite link and short join code; invited participants join using the name they enter (from Settings › Your Details) and receive a revocable per-device access token.</li>
+  <li><strong>What is transmitted for a shared inspection:</strong> While an inspection is shared, Wellseen sends only that inspection's synced content over encrypted connections (HTTPS and WSS) so participants stay in sync:
+    <ul>
+      <li>Inspection title, address, template details, checklist items, Pass/Fail/N/A ratings, meter and key values, notes, photo captions, written report summaries and participant display names.</li>
+      <li>Photos (including marked-up copies), the host's optional report branding and logo, and — when the host finishes and signs — the signers' names, roles, drawn signatures and signed PDF reports.</li>
+      <li>When a host starts a new shared inspection, the app sends the host's Wellseen Pro purchase proof (a StoreKit 2 signed transaction on iOS or a Google Play purchase token on Android) so the service can verify Wellseen Pro without an account. The raw transaction or token is used only for that check and is not stored; only a one-way cryptographic hash is kept briefly to prevent abuse. Invited collaborators join and contribute for free without sending any purchase data.</li>
+    </ul>
+  </li>
+  <li><strong>What stays local even on a shared inspection:</strong> Reminders, request letters, draft report options, paper size, recent phrase chips, original pre-markup photos and custom templates are never uploaded.</li>
+  <li><strong>Invite web links:</strong> Opening an invite link in a web browser (for example if Wellseen is not installed yet) shows only a generic page with the join code and store links. It never reveals the inspection's title, address, host name or contents to link previews or web crawlers.</li>
+  <li><strong>Cloudflare EU processing:</strong> Shared inspections are processed through <strong>Cloudflare</strong> infrastructure acting as data processor under GDPR Article 28: EU-jurisdiction Cloudflare Durable Objects store the temporary inspection state, and Cloudflare R2 (Western Europe) stores the temporary photos, signatures and signed PDFs. Data is used solely to deliver syncing between the participants invited to that inspection — never for analytics, advertising or profiling, and never sold or shared with unrelated third parties.</li>
+  <li><strong>30-day inactivity auto-deletion and immediate Stop Sharing purge:</strong> The temporary cloud copy of a shared inspection and all of its stored photos, signatures and PDFs are automatically and permanently deleted after <strong>30 days of inactivity</strong>. The host can also tap <strong>Stop Sharing</strong> at any time to purge the synced state, join code and all media files from Cloudflare immediately.</li>
+  <li><strong>Permanent local copies:</strong> Stopping a share, removing a participant or reaching the 30-day inactivity limit removes only the temporary cloud copy. Every participant permanently keeps their own local copy on their device until they choose to delete it.</li>
+  <li><strong>Legal basis (GDPR):</strong> Processing for opt-in shared inspections is necessary to provide the collaborative syncing feature you explicitly request (GDPR Article 6(1)(b)).</li>
+</ul>
 
 <h2 id="collection">Data collection</h2>
-<p>Wellseen does not collect data. It includes no analytics or advertising SDKs, does not track you across apps or websites, and makes no network requests of its own. Its App Store privacy label is “Data Not Collected”, and its Google Play Data safety section says that no data is collected or shared. The Android app does not use the Android advertising ID. It has the internet permission only because Google Play's billing library needs it to sell Wellseen Pro; Wellseen itself sends nothing over it.</p>
+<p>Wellseen includes no analytics or advertising SDKs, does not track you across apps or websites, and does not use the Android advertising ID. Unshared inspections make no network requests of their own.</p>
+<p>When you opt in to <strong>Shared inspections</strong>, Wellseen transmits only the inspection data, photos, display names and (for the host) ephemeral Wellseen Pro purchase proof described under <a href="#shared-inspections">Shared inspections</a>, strictly for app functionality, not linked to a user account and never used for tracking or marketing. Because of this optional feature, the App Store privacy label lists Name, Photos or Videos, Other User Content and Purchase History under “Data Not Linked to You” (App Functionality), and Google Play's Data safety section discloses those same optional types as collected for app functionality and encrypted in transit, with no data shared with third parties.</p>
+<p>On Android, the app declares the internet and network state permissions for Google Play Billing (Wellseen Pro) and opt-in Shared inspections; unshared inspections send nothing over them.</p>
 <p>The App Store and Google Play install and update the app. Wellseen sends them nothing you enter in the app.</p>
 <p><strong>iPhone and iPad:</strong> If you have chosen in the Settings app to share analytics with Apple and with app developers, Apple may pass crash reports and usage statistics about Wellseen on to me. They do not identify you, and you can turn this off in Settings › Privacy &amp; Security › Analytics &amp; Improvements.</p>
 <p><strong>Android:</strong> If you have allowed your Android device to share usage and diagnostics data with Google, Google Play may show me statistics about how stable Wellseen is, such as crashes and times the app stopped responding (Google calls this Android vitals). Google shows them only when there is enough data to keep the reports anonymous, and they do not identify you. You can turn this off in your device's Google settings (on many devices, Settings › Google › Usage &amp; diagnostics).</p>
 
 <h2 id="sharing">Sharing and export</h2>
-<p>Data leaves your device only when you choose to share or export it: for example when you share a PDF report or export a <code>.wellseen</code> backup file with the share sheet. These files can contain your inspections, photos, notes, captions, values, branding and signatures. Once you give a file to another app or person, they handle it under their own terms.</p>
-<p>A <code>.wellseen</code> backup made on one device opens in Wellseen on iPhone, iPad and Android. Wellseen clears away its own leftover copies of backups it exported earlier; the file you saved or sent somewhere else stays there.</p>
+<p>Apart from an inspection you explicitly opt in to share (see <a href="#shared-inspections">Shared inspections</a>), data leaves your device only when you choose to share or export it: for example when you share a PDF report or export a <code>.wellseen</code> backup file with the share sheet. These files can contain your inspections, photos, notes, captions, values, branding and signatures. Once you give a file to another app or person, they handle it under their own terms.</p>
+<p>A <code>.wellseen</code> backup made on one device opens in Wellseen on iPhone, iPad and Android. Backup files never include share links, join codes or sync access tokens. Wellseen clears away its own leftover copies of backups it exported earlier; the file you saved or sent somewhere else stays there.</p>
 <p>Backup files contain your photos and notes. Store and share them only where you trust.</p>
 
 <h2 id="moving-to-a-new-android-phone">Moving to a new Android phone</h2>
 <p>The Android app turns off Google's cloud backup, so its data is never copied to your Google account. When you set up a new phone with Android 12 or later and choose to copy apps and data straight from your old phone (by cable or Wi-Fi), your inspections, photos, signatures and settings may move with Wellseen. They go from your old phone to your new one, not to me. From Android 11 and earlier nothing is copied this way: export a <code>.wellseen</code> backup to keep a copy or to move your inspections.</p>
 
 <h2 id="camera">Camera and photos</h2>
-<p><strong>iPhone and iPad:</strong> Wellseen asks for camera access the first time you take an inspection photo. Existing photos come through the iOS photo picker, which gives Wellseen only the photos you choose, so the app never asks for access to your photo library. The photos stay in the app.</p>
-<p><strong>Android:</strong> Wellseen asks for no permission for photos. Camera opens your phone's own camera app, which hands the photo you take to Wellseen. Library opens the Android photo picker (or the system file picker on older devices), and Wellseen receives only the photos you choose. It cannot see your other photos. The photos are saved in the app.</p>
+<p><strong>iPhone and iPad:</strong> Wellseen asks for camera access the first time you take an inspection photo. Existing photos come through the iOS photo picker, which gives Wellseen only the photos you choose, so the app never asks for access to your photo library. The photos stay in the app (unless you export them or share that inspection).</p>
+<p><strong>Android:</strong> Wellseen asks for no permission for photos. Camera opens your phone's own camera app, which hands the photo you take to Wellseen. Library opens the Android photo picker (or the system file picker on older devices), and Wellseen receives only the photos you choose. It cannot see your other photos. The photos are saved in the app (unless you export them or share that inspection).</p>
 
 <h2 id="notifications">Notifications</h2>
 <p>If you set a reminder on an inspection, Wellseen asks to send you notifications. It asks only when you add a reminder, or when you tap Turn On Notifications for reminders that came back with a restored backup. Reminders are scheduled on your device by iOS or Android; nothing about them is sent to a server. On Android, Wellseen asks for the notification permission (Android 13 and later) at the same moments, and schedules the reminders again after the phone restarts. A notification shows the inspection's title. Delivered notifications are removed when their inspection is deleted or when you use Reset Local Data.</p>
 
 <h2 id="microphone-dictation-and-writing-help">Microphone, dictation and writing help</h2>
-<p>On supported devices you can dictate notes, polish a note, and draft a report summary. All of this runs on your device, using the speech recognition and language models built into iOS. Audio is not recorded or stored, and neither your speech nor your text is sent to any server. The first time you dictate, iOS may download its speech model for your language. Wellseen asks for microphone access only when you tap Dictate.</p>
+<p>On supported devices you can dictate notes, polish a note, draft a note from a photo, draft a report summary and word letters. All of this runs on your device, using the speech recognition and language models built into iOS. Audio is not recorded or stored, and neither your speech nor your prompts are sent to any server. The first time you dictate, iOS may download its speech model for your language. Wellseen asks for microphone access only when you tap Dictate.</p>
 <p><strong>Android:</strong> On Android 12 and later, where the phone can recognise speech on the device, you can dictate notes. Wellseen asks for microphone access only when you tap Dictate. Speech is recognised by Android on the device; audio is not recorded or stored and is not sent anywhere by Wellseen. Android may download its speech model for your language the first time. Writing help on Android (polishing a note, a note from a photo, the report summary and wording a letter) would run only with the on-device model built into some Android phones (Gemini Nano through Android AICore), never a cloud model; the current version does not include it yet.</p>
 
 <h2 id="purchases">Purchases</h2>
-<p>Wellseen Pro is sold through Apple's in-app purchase system. Payment is handled by Apple under Apple's own terms and privacy policy. The app never sees your payment details or your Apple Account. It receives only the status of your purchase (which Pro plan is active and until when) from Apple on your device, and uses it to unlock Pro features. Nothing about your purchase is stored anywhere else or sent to me. Restore Purchases asks Apple for purchases already made with your Apple Account. Pro subscriptions follow Apple's standard <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noreferrer">Licensed Application End User License Agreement</a>.</p>
-<p><strong>Android:</strong> Wellseen Pro is sold through Google Play's billing system under your Google Account and Google's own terms and privacy policy. The app never sees your payment details. It asks Google Play on your device which Pro plan you have, keeps only the name of that plan on the device so Pro works at once when the app opens, and sends nothing about your purchase to me. There is no Wellseen account and no server.</p>
+<p>Wellseen Pro is sold through Apple's in-app purchase system. Payment is handled by Apple under Apple's own terms and privacy policy. The app never sees your payment details or your Apple Account. It receives only the status of your purchase (which Pro plan is active and until when) from Apple on your device, and uses it to unlock Pro features. Restore Purchases asks Apple for purchases already made with your Apple Account. Pro subscriptions follow Apple's standard <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noreferrer">Licensed Application End User License Agreement</a>. For unshared use, nothing about your purchase is sent to me. Only when a host starts a new shared inspection does the app send Apple's signed purchase transaction to the sync service once to verify Wellseen Pro without an account; the raw transaction is not stored.</p>
+<p><strong>Android:</strong> Wellseen Pro is sold through Google Play's billing system under your Google Account and Google's own terms and privacy policy. The app never sees your payment details. It asks Google Play on your device which Pro plan you have and keeps only the name of that plan on the device so Pro works at once when the app opens. There is no Wellseen account. Only when a host starts a new shared inspection does the app send the Google Play purchase token to the sync service once to verify Wellseen Pro with Google Play; the raw token is not stored.</p>
 
 <h2 id="keeping-your-data-safe">Keeping your data safe</h2>
-<p>Wellseen keeps its data in the app's private storage, which other apps cannot read, and your device's own lock and encryption protect it. A signed report is stored as it was signed and is not changed afterwards.</p>
+<p>Wellseen keeps its local data in the app's private storage, which other apps cannot read, and your device's own lock and encryption protect it. A signed report is stored as it was signed and is not changed afterwards. For opt-in shared inspections, all network traffic is encrypted in transit (HTTPS/TLS and WSS), protected by revocable per-device tokens stored in iOS Keychain or Android Keystore, and kept in EU Cloudflare infrastructure only until the host taps Stop Sharing or 30 days of inactivity pass.</p>
 
 <h2 id="how-long-data-is-kept-and-how-to-delete-it">How long data is kept and how to delete it</h2>
-<p>Your data stays on your device until you delete it. You can delete inspections, photos and templates in the app. Deleting the app removes everything it stored on that device; on Android, so does clearing the app's storage in Settings. Files you have shared or exported are not removed: delete them where you keep them.</p>
+<p>Your local data stays on your device until you delete it. You can delete inspections, photos and templates in the app. Deleting the app removes everything it stored on that device; on Android, so does clearing the app's storage in Settings. Files you have shared or exported are not removed: delete them where you keep them.</p>
+<p>For an opt-in shared inspection, the temporary cloud copy on Cloudflare is deleted automatically after <strong>30 days of inactivity</strong>, or immediately when the host taps <strong>Stop Sharing</strong>. Removing the cloud copy never deletes any participant's local copy.</p>
 
 <h2 id="email">If you email me</h2>
 <p>If you write to me for support, I receive your email address and what you send, and use it only to answer you. I keep the conversation in my email account for as long as it is useful for helping you, and delete it on request.</p>
 
 <h2 id="rights">Your rights</h2>
-<p>Because the app collects nothing, I hold no data about you unless you email me. For anything you have sent me, you can ask for a copy, a correction or deletion by writing to the address below. You can also complain to the Norwegian Data Protection Authority, <a href="https://www.datatilsynet.no/en/" rel="noreferrer">Datatilsynet</a>.</p>
+<p>For unshared inspections, I hold no data about you. For an opt-in shared inspection, the host can delete the temporary cloud copy immediately with Stop Sharing, and it otherwise deletes itself after 30 days of inactivity; because Wellseen has no user accounts, I cannot identify which shared inspection belongs to you unless you provide details. For anything you have sent me, or any question about your rights under GDPR, you can ask for a copy, a correction or deletion by writing to the address below. You can also complain to the Norwegian Data Protection Authority, <a href="https://www.datatilsynet.no/en/" rel="noreferrer">Datatilsynet</a>.</p>
 
 <h2 id="children">Children</h2>
-<p>Wellseen is not directed at children and collects no data from anyone.</p>
+<p>Wellseen is not directed at children and does not knowingly collect data from children.</p>
 
 <h2 id="changes">Changes</h2>
 <p>If this policy changes, the new version will be posted here with a new date at the top.</p>
