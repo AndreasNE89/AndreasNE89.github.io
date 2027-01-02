@@ -120,23 +120,27 @@
       <code>extensionpay.com</code>, for the optional paid upgrade described below.
     </p>
     <p>
-      <strong>Uninstall survey (only if you use it).</strong> When you remove
-      TagSentry, Chrome opens a short optional survey on
-      <code>ext-feedback.andreas-nelvik-engebretsen.workers.dev</code>, run by the
-      developer. It receives only what you choose to submit there, plus the
-      extension name, its version and the language of your browser&rsquo;s
-      interface, which are part of the page address. Like any web page, it also
-      receives your IP address and the standard headers your browser sends; the IP
-      address is used only to limit how many answers can be sent per minute and is
-      never stored with an answer. You can close the page without sending anything.
+      <strong>Uninstall survey &amp; optional feedback (only if you use them).</strong>
+      When you remove TagSentry, your browser opens a short optional survey at
+      <code>ext-feedback.andreas-nelvik-engebretsen.workers.dev/bye</code>, and
+      Settings / the popup include an optional “Send feedback” / “Something&rsquo;s
+      off?” link to <code>/feedback</code> on the same Worker run by the developer.
+      They receive only what you choose to submit there, plus the extension name
+      (and on Chromium browsers, the extension version and browser UI language in
+      the query string; on Firefox, version and UI language are omitted). Like any
+      web page, the Worker also receives your IP address and standard browser
+      headers; the IP address is used only to rate-limit submissions per minute
+      and is never stored with an answer. You can close the page without sending
+      anything.
     </p>
     <p>
-      <strong>On-device counters.</strong> TagSentry counts how many reports you
-      have exported, and remembers whether you opened the review link and whether you
-      closed the Pro prompt in the DevTools panel, in
-      <code>chrome.storage.local</code>. It uses them only to show a one-line review
-      request on the 3rd to 5th exported report, and to not repeat the Pro prompt.
-      They are never sent anywhere.
+      <strong>On-device counters.</strong> TagSentry stores local counters in
+      <code>chrome.storage.local</code>: exported report count, whether you opened
+      the review link, whether you dismissed the Pro prompt in the DevTools panel,
+      and a local rating-card state (<code>rateCard.v1</code>: install timestamp,
+      active-day win count, and dismiss/later/done state) used to decide when to
+      show an optional in-popup rating card after 7 days and 5 active days. These
+      values stay strictly on your device and are never sent anywhere.
     </p>
 
     <h2>Payments (TagSentry Pro)</h2>
@@ -156,11 +160,16 @@
     <p>
       The ExtensionPay library is bundled into the extension and is active for all
       users, not only buyers. On load it records an ExtensionPay install identifier;
-      when you open the options page or a report, or when you copy or save data in the
-      DevTools panel (until you close the Pro prompt there), TagSentry asks it whether this
-      installation is paid, and once an ExtensionPay API key exists for you (created
-      the first time you start a purchase or use "Already paid? Restore") that check
-      is an HTTPS request to <code>extensionpay.com</code>. The library stores the
+      TagSentry asks it whether this installation is paid when you open Settings,
+      a report tab, or the DevTools panel, when you start a Multi-Step Journey
+      recording, when you click a Pro action (saving a tracking spec, exporting a
+      Journey JSON, or copying a dev ticket while Pro is not yet active), or after
+      you copy/save data in the DevTools panel (until you dismiss the one-time Pro
+      prompt). While an unlock/restore tab is open, Settings and report tabs also
+      re-check on focus/visibility or on a short bounded poll. Once an ExtensionPay
+      API key exists for you (created the first time you start a purchase or use
+      "Already paid? Restore") that check is an HTTPS request to
+      <code>extensionpay.com</code>. The library stores the
       install identifier, the API key, and the ExtensionPay user record — which
       includes the email address you paid with — in your browser&rsquo;s
       <em>synced</em> extension storage (<code>chrome.storage.sync</code> in

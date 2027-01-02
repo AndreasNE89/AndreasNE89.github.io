@@ -174,12 +174,12 @@
       </div>
 
       <h1>Privacy policy</h1>
-      <p class="meta">Effective 1 January 2027. Tamis was previously called X Country Block.</p>
+      <p class="meta">Effective 2 January 2027. Tamis was previously called X Country Block.</p>
 
       <div class="summary">
         <ul>
           <li>Tamis runs in your browser, with no analytics and no account. Its only server checks Focus mode purchases, and only when you buy or restore.</li>
-          <li>It reads data X loads into your tab and, when country or region filtering is active, makes rate-limited requests directly to X's own About-this-account endpoint for visible accounts that lack a cached country signal (cached locally for 30 days).</li>
+          <li>It reads data X loads into your tab and, when country, region, VPN/inaccurate-location, or bio-vs-X mismatch filtering is active, makes rate-limited requests directly to X's own About-this-account endpoint for visible accounts that lack a cached country or location-accuracy signal (cached locally for 30 days).</li>
           <li>Everything it stores stays on your device and is removed when you uninstall it.</li>
           <li>Focus mode is paid once through Stripe. Stripe handles the payment details.</li>
           <li>The optional feedback page and uninstall survey receive only what you choose to send, plus the extension name, version and language. No identifiers.</li>
@@ -190,9 +190,10 @@
       <p>
         On x.com and twitter.com, Tamis reads data that X loads into the page: the responses
         to X's own requests for posts and profiles, and the posts on screen. When you are signed in and
-        have country or region picks active, Tamis also sends rate-limited requests directly from your
-        tab to X's own About-this-account GraphQL endpoint (<code>AboutAccountQuery</code>) for visible
-        authors that do not yet have a cached "Account based in" signal, stopping automatically if X
+        have country or region picks, or the VPN/inaccurate-location or bio-vs-X mismatch rules active,
+        Tamis also sends rate-limited requests directly from your tab to X's own About-this-account
+        GraphQL endpoint (<code>AboutAccountQuery</code>) for visible authors that do not yet have a
+        cached "Account based in" or location-accuracy signal, stopping automatically if X
         returns a rate limit. From these responses it uses each post's
         language and place tag, and for each author the handle, profile location, account language,
         the "Account based in" or "Connected via" line that X shows under About this account, and
@@ -244,8 +245,10 @@
           <strong>Rate-card counters:</strong> when Tamis was installed, on how many days it hid or
           highlighted at least one post (with the dates of the last 10 of them), and whether you rated it,
           sent feedback or chose “Not now”. These decide when to ask, once, whether you are enjoying
-          Tamis. During a Focus mode trial it also counts on how many days “Show only” was used, so the
-          trial's last screen can say so. They stay on your device and are never sent anywhere.
+          Tamis. During a Tamis Pro trial it also counts on how many days any Pro feature (Focus mode,
+          saved presets, or Pro filter rules) acted, so the trial's last screen can say so. None of these
+          counters are updated from private or incognito windows, and they stay on your device and are
+          never sent anywhere.
         </li>
       </ul>
 
